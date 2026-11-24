@@ -1,4 +1,7 @@
 <script>
+    import * as m from '$lib/paraglide/messages.js';
+    import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
+    import { Globe } from 'lucide-svelte';
     // Get cars, brands, and filters from the server.
     let { data } = $props();
 
@@ -36,16 +39,35 @@
 
 <!-- Set the browser tab title and page description. -->
 <svelte:head>
-    <title>Find a car | RideExchange</title>
+    <title>{m.browse_page_title()}</title>
     <meta
         name="description"
-        content="Search available rental cars across Albania."
+       content={m.browse_meta_description()}
     />
 </svelte:head>
 
 <!-- Main page container. -->
 <div class="min-h-screen bg-gray-50 px-4 py-8 sm:px-8">
     <div class="mx-auto max-w-7xl">
+
+    <div class="mb-4 flex justify-end">
+    <div class="flex items-center gap-1 rounded-full border border-gray-200 bg-white p-1.5 shadow-md">
+        <Globe size={18} class="mx-2 text-gray-500" />
+
+        {#each ['en', 'de', 'sq'] as lang}
+            <button
+                type="button"
+                onclick={() => setLocale(lang)}
+                class="cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200
+                    {getLocale() === lang
+                        ? 'bg-[#cc0000] text-white shadow-sm'
+                        : 'text-gray-600 hover:bg-red-50 hover:text-red-600'}"
+            >
+                {lang.toUpperCase()}
+            </button>
+        {/each}
+    </div>
+</div>
 
         <!-- Page heading and view selection. -->
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -55,11 +77,11 @@
                 </p>
 
                 <h1 class="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">
-                    Find your car
+                  	{m.browse_title()}
                 </h1>
 
                 <p class="mt-2 text-gray-600">
-                    Search available cars across Albania.
+                   	{m.browse_subtitle()}
                 </p>
             </div>
 
@@ -73,7 +95,7 @@
                             : 'text-gray-600 hover:bg-gray-100'
                     }`}
                 >
-                    Grid view
+                   	{m.browse_grid_view()}
                 </a>
 
                 <a
@@ -84,7 +106,7 @@
                             : 'text-gray-600 hover:bg-gray-100'
                     }`}
                 >
-                    Map view
+                  {m.browse_map_view()}
                 </a>
             </div>
         </div>
@@ -97,10 +119,10 @@
             <div class="flex items-center justify-between gap-3">
                 <div>
                     <h2 class="text-lg font-semibold text-gray-900">
-                        Filters
+                     	{m.browse_filters()}
                     </h2>
                     <p class="mt-1 text-sm text-gray-500">
-                        Narrow down the available cars.
+                     	{m.browse_filters_description()}
                     </p>
                 </div>
 
@@ -110,7 +132,7 @@
                     onclick={() => filtersOpen = !filtersOpen}
                     class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
-                    {filtersOpen ? 'Hide filters' : 'Show filters'}
+                   {filtersOpen ? m.browse_hide_filters() : m.browse_show_filters()}
                 </button>
             </div>
 
@@ -121,13 +143,13 @@
                     <!-- Filter by location. -->
                     <div>
                         <label for="location" class="mb-1 block text-sm font-medium text-gray-700">
-                            Location
+                           {m.browse_location()}
                         </label>
                         <input
                             id="location"
                             name="location"
                             value={data.filters.location}
-                            placeholder="e.g. Shkoder"
+                           placeholder={m.browse_location_placeholder()}
                             class="w-full rounded-lg border-gray-300"
                         />
                     </div>
@@ -135,7 +157,7 @@
                     <!-- Filter by car brand. -->
                     <div>
                         <label for="brand" class="mb-1 block text-sm font-medium text-gray-700">
-                            Brand
+                           	{m.browse_brand()}
                         </label>
                         <!-- List the available car brands. -->
                         <select
@@ -143,10 +165,10 @@
                             name="brand"
                             class="w-full rounded-lg border-gray-300"
                         >
-                            <option value="">All brands</option>
+                            <option value="">{m.browse_all_brands()}</option>
                             {#each data.brands as brand}
                                 <option
-            value={brand}
+                                    value={brand}
                                     selected={data.filters.brand === brand}
                                 >
                                     {brand}
@@ -158,7 +180,7 @@
                     <!-- Set the minimum daily rental price. -->
                     <div>
                         <label for="minPrice" class="mb-1 block text-sm font-medium text-gray-700">
-                            Minimum price (€ / day)
+                          	{m.browse_min_price()}
                         </label>
                         <input
                             id="minPrice"
@@ -167,7 +189,7 @@
                             min="0"
                             step="0.01"
                             value={data.filters.minPrice}
-                            placeholder="No minimum"
+                            placeholder={m.browse_no_minimum()}
                             class="w-full rounded-lg border-gray-300"
                         />
                     </div>
@@ -175,7 +197,7 @@
                     <!-- Set the maximum daily rental price. -->
                     <div>
                         <label for="maxPrice" class="mb-1 block text-sm font-medium text-gray-700">
-                            Maximum price (€ / day)
+                          	{m.browse_max_price()}
                         </label>
                         <input
                             id="maxPrice"
@@ -184,7 +206,7 @@
                             min="0"
                             step="0.01"
                             value={data.filters.maxPrice}
-                            placeholder="No maximum"
+                            placeholder={m.browse_no_maximum()}
                             class="w-full rounded-lg border-gray-300"
                         />
                     </div>
@@ -192,7 +214,7 @@
                     <!-- Filter by minimum number of seats. -->
                     <div>
                         <label for="seats" class="mb-1 block text-sm font-medium text-gray-700">
-                            Minimum seats
+                            {m.browse_min_seats()}
                         </label>
                         <!-- Offer common minimum seat-count filters. -->
                         <select
@@ -200,14 +222,14 @@
                             name="seats"
                             class="w-full rounded-lg border-gray-300"
                         >
-                            <option value="">Any number</option>
+                            <option value="">{m.browse_any_number()}</option>
 
                             {#each [2, 4, 5, 7, 8] as seatCount}
                                 <option
                                     value={seatCount}
                                     selected={data.filters.seats === String(seatCount)}
                                 >
-                                    {seatCount}+ seats
+                                {seatCount}+ {m.browse_seats()}
                                 </option>
                             {/each}
                         </select>
@@ -216,7 +238,7 @@
                     <!-- Filter by production year. -->
                     <div>
                         <label for="year" class="mb-1 block text-sm font-medium text-gray-700">
-                            From year
+                         {m.browse_from_year()}
                         </label>
                         <input
                             id="year"
@@ -225,7 +247,7 @@
                             min="1900"
                             max="2155"
                             value={data.filters.year}
-                            placeholder="e.g. 2018"
+                            placeholder={m.browse_year_placeholder()}
                             class="w-full rounded-lg border-gray-300"
                         />
                     </div>
@@ -233,7 +255,7 @@
                     <!-- Choose how the results are sorted. -->
                     <div>
                         <label for="sort" class="mb-1 block text-sm font-medium text-gray-700">
-                            Sort by
+                           	{m.browse_sort_by()}
                         </label>
                         <select
                             id="sort"
@@ -241,16 +263,16 @@
                             class="w-full rounded-lg border-gray-300"
                         >
                             <option value="recommended" selected={data.filters.sort === 'recommended'}>
-                                Recommended
+                             	{m.browse_recommended()}
                             </option>
                             <option value="price_asc" selected={data.filters.sort === 'price_asc'}>
-                                Price: low to high
+                              	{m.browse_price_asc()}
                             </option>
                             <option value="price_desc" selected={data.filters.sort === 'price_desc'}>
-                                Price: high to low
+                             	{m.browse_price_desc()}
                             </option>
                             <option value="year_desc" selected={data.filters.sort === 'year_desc'}>
-                                Newest year
+                              {m.browse_newest_year()}
                             </option>
                         </select>
                     </div>
@@ -269,13 +291,13 @@
                         type="submit"
                         class="rounded-lg bg-red-700 px-5 py-2.5 font-semibold text-white hover:bg-red-800"
                     >
-                        Apply filters
+                    {m.browse_apply_filters()}
                     </button>
 
                     <a href="browse" 
                     class="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-700 hover:bg-gray-50"
                     >
-                        Reset
+                    {m.browse_reset()}
                     </a>
                 </div>
             {/if}
@@ -284,12 +306,13 @@
         <!-- Display the number of matching cars. -->
         <div class="mt-7 flex items-center justify-between">
             <h2 class="text-xl font-semibold text-gray-900">
-                Available cars
+                {m.browse_available_cars()}
             </h2>
 
             <p class="text-sm text-gray-500">
-                {data.cars.length}
-                {data.cars.length === 1 ? 'car' : 'cars'} found
+                {data.cars.length === 1
+                ? m.browse_result_single()
+                : m.browse_results({ count: data.cars.length })}
             </p>
         </div>
 
@@ -297,18 +320,18 @@
         {#if data.cars.length === 0}
             <div class="mt-5 rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-14 text-center">
                 <h3 class="text-lg font-semibold text-gray-900">
-                    No cars found
+                 	{m.browse_no_cars()}
                 </h3>
 
                 <p class="mt-2 text-gray-500">
-                    Try changing or clearing your filters.
+                   	{m.browse_no_cars_description()}
                 </p>
 
                 <a
                     href="/browse"
                     class="mt-5 inline-block rounded-lg bg-red-700 px-5 py-2.5 font-semibold text-white hover:bg-red-800"
                 >
-                    Clear filters
+                 	{m.browse_clear_filters()}
                 </a>
             </div>
 
@@ -319,7 +342,7 @@
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                     <!-- Embed the map centered on the selected location. -->
                     <iframe
-                        title="Map showing the searched car location"
+                        title={m.browse_map_title()}
                         src={mapUrl}
                         class="h-[480px] w-full border-0"
                         loading="lazy"
@@ -327,7 +350,7 @@
                     ></iframe>
 
                     <div class="border-t border-gray-200 p-4 text-sm text-gray-500">
-                        Map centered on {mapLocation}.
+                       {m.browse_map_centered({ location: mapLocation })}
                     </div>
                 </div>
 
@@ -345,7 +368,7 @@
                                 />
                             {:else}
                                 <div class="flex h-24 w-28 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs text-gray-400">
-                                    No image
+                                  {m.browse_no_image()}
                                 </div>
                             {/if}
 
@@ -360,7 +383,7 @@
                                 </p>
 
                                 <p class="mt-2 font-bold text-red-700">
-                                    €{car.price_per_day} / day
+                                    €{car.price_per_day} {m.browse_per_day()}
                                 </p>
 
                                 <!-- Open the car's location in Google Maps. -->
@@ -370,13 +393,13 @@
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    Open location ↗
+                                   {m.browse_open_location()} ↗
                                 </a>
                                 <a
                                     href={`/booking?auto_id=${car.id}`}
                                     class="mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
-                                    Book now
+                                {m.browse_book_now()}
                                 </a>
                             </div>
                         </article>
@@ -400,7 +423,7 @@
                             />
                         {:else}
                             <div class="flex h-52 items-center justify-center bg-gray-100 text-sm text-gray-400">
-                                No image available
+                             {m.browse_no_image_available()}
                             </div>
                         {/if}
 
@@ -413,7 +436,7 @@
 
                                 <!-- Display the availability status. -->
                                 <span class="shrink-0 rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
-                                    Available
+                                   {m.browse_available()}
                                 </span>
                             </div>
 
@@ -424,7 +447,7 @@
                             <!-- Display the car's year, seat count, and color. -->
                             <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-600">
                                 <span>{car.production_year}</span>
-                                <span>{car.number_of_seats} seats</span>
+                                <span>{car.number_of_seats} {m.browse_seats()}</span>
                                 <span>{car.color}</span>
                             </div>
 
@@ -433,7 +456,7 @@
                                 <p class="text-lg font-bold text-red-700">
                                     €{car.price_per_day}
                                     <span class="text-sm font-normal text-gray-500">
-                                        / day
+                                       	{m.browse_per_day()}
                                     </span>
                                 </p>
 
@@ -443,13 +466,13 @@
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    View location ↗
+                                  	{m.browse_view_location()} ↗
                                 </a>
                                  <a
                                     href={`/booking?auto_id=${car.id}`}
                                      class="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
-                                     Book now
+                                     {m.browse_book_now()}
                                 </a>
                             </div>
                         </div>
