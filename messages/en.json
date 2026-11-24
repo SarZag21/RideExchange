@@ -38,3 +38,14 @@
   "login_error_invalid": "Invalid email, username or password."
 
 }
+{
+    "guide_title": "How RideExchange works",
+    "guide_subtitle": "Renting a car has never been easier. Find the perfect vehicle, book your trip and explore Albania at your own pace.",
+    "renters": "FOR RENTERS",
+    "renters_title": "Rent a car in 5 easy steps",
+    "create_account": "Create an account",
+    "find_car": "Find your car",
+    "choose_dates": "Choose your dates",
+    "complete_booking": "Complete your booking",
+    "enjoy_journey": "Enjoy your journey"
+}

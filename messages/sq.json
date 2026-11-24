@@ -39,3 +39,14 @@
 
 
 }
+{
+    "guide_title": "Si funksionon RideExchange",
+    "guide_subtitle": "Marrja me qira e një makine nuk ka qenë kurrë më e lehtë. Gjeni automjetin e duhur, rezervoni udhëtimin tuaj dhe eksploroni Shqipërinë me ritmin tuaj.",
+    "renters": "PËR QIRAMARRËSIT",
+    "renters_title": "Merrni një makinë me qira në 5 hapa të thjeshtë",
+    "create_account": "Krijoni një llogari",
+    "find_car": "Gjeni makinën tuaj",
+    "choose_dates": "Zgjidhni datat",
+    "complete_booking": "Përfundoni rezervimin",
+    "enjoy_journey": "Shijoni udhëtimin tuaj"
+}
