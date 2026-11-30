@@ -1,7 +1,10 @@
 <script>
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
     import { Trash2, MapPin, Upload, CalendarDays } from 'lucide-svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data, form } = $props();
+    
 
     // Speichert die ausgewählten Verfügbarkeitsdaten.
     let availableFrom = $state('');
@@ -152,7 +155,7 @@
                 {#each [
                     { id: 'available_from', label: 'Available From' },
                     { id: 'available_until', label: 'Available Until' }
-                ] as field}
+                ] as field (field.id)}
                     <div>
                         <label for={field.id} class="block font-medium text-gray-700">
                             {field.label}
@@ -197,7 +200,7 @@
             Save Changes
         </button>
             <a
-                href="/cars"
+               href={resolve('/cars')}
                 class="rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-700 hover:bg-gray-100"
             >
                 Cancel
@@ -227,7 +230,7 @@
                 <!-- Zeigt das Fahrzeugbild an. -->
                 <img
                     src={image.image_url}
-                    alt="Car photo"
+                    alt={`${data.car.brand_name} ${data.car.type}`}
                     class="h-40 w-full object-cover transition-transform duration-300 hover:scale-105"
                 />
 
