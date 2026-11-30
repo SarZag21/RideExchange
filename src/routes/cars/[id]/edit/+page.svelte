@@ -1,7 +1,22 @@
 <script>
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
     import { Trash2, MapPin, Upload, CalendarDays } from 'lucide-svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data, form } = $props();
+    
+
+    // Speichert die ausgewählten Verfügbarkeitsdaten.
+    let availableFrom = $state('');
+    let availableUntil = $state('');
+
+    // Prüft, ob das Enddatum vor dem Startdatum liegt.
+    let invalidDates = $derived(
+        Boolean(availableFrom && availableUntil && availableUntil < availableFrom)
+    );
+
+    // Steuert die Anzeige der Löschbestätigung.
+    let showDeleteConfirmation = $state(false);
 </script>
 
 <svelte:head>
@@ -53,7 +68,50 @@
                 </span>
                 <span class="text-sm text-gray-600"> / day</span>
             </div>
+            </div>
 
+            <!-- Erstellt einen separaten Bereich zum Löschen des Fahrzeugs. -->
+            <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 p-6">
+                <div class="mb-3 flex items-center gap-2 text-red-700">
+                    <Trash2 size={22} />
+                    <h2 class="text-lg font-semibold">Delete Vehicle</h2>
+                </div>
+
+                <!-- Informiert den Benutzer über das endgültige Löschen. -->
+                <p class="mb-4 text-sm text-gray-600">
+                    Permanently remove this car from RideExchange.
+                    This action cannot be undone.
+                </p>
+
+                <!-- Erstellt den Button zum Löschen des Fahrzeugs. -->
+                <button
+                    type="button"
+                    onclick={() => showDeleteConfirmation = true}
+                    class="flex w-full items-center justify-center gap-2 rounded-lg border border-red-600 px-4 py-3 font-semibold text-red-700 transition-colors hover:bg-red-100"
+                >
+                    <Trash2 size={18} />
+                    Delete Vehicle
+                </button>
+
+                <!-- Zeigt eine Sicherheitsabfrage vor dem Löschen an. -->
+                {#if showDeleteConfirmation}
+                    <div class="mt-4 rounded-lg border border-red-200 bg-white p-4">
+                        <p class="text-sm font-medium text-gray-900">
+                            Are you sure you want to delete this vehicle?
+                        </p>
+                        <div class="mt-3 flex gap-2">
+                            <button type="button" disabled
+                                class="rounded-lg bg-red-700 px-3 py-2 text-sm text-white disabled:opacity-50">
+                                Confirm Delete
+                            </button>
+                            <button type="button"
+                                onclick={() => showDeleteConfirmation = false}
+                                class="rounded-lg border px-3 py-2 text-sm">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                {/if}
             </div>
         </aside>
 
@@ -143,7 +201,7 @@
                 {#each [
                     { id: 'available_from', label: 'Available From' },
                     { id: 'available_until', label: 'Available Until' }
-                ] as field}
+                ] as field (field.id)}
                     <div>
                         <label for={field.id} class="block font-medium text-gray-700">
                             {field.label}
@@ -152,24 +210,43 @@
                             id={field.id}
                             name={field.id}
                             type="date"
+                            value={field.id === 'available_from' ? availableFrom : availableUntil}
+                            min={field.id === 'available_until' ? availableFrom || undefined : undefined}
+                            oninput={(event) => {
+                                if (field.id === 'available_from') {
+                                    availableFrom = event.currentTarget.value;
+                                } else {
+                                    availableUntil = event.currentTarget.value;
+                                }
+                            }}
                             required
                             class="mt-2 w-full rounded-lg border border-gray-300 bg-white p-3"
                         />
                     </div>
                 {/each}
             </div>
+
+              <!-- Zeigt einen Fehler bei ungültigen Daten an. -->
+            {#if invalidDates}
+                <p class="mt-3 text-sm text-red-600">
+                    End date cannot be before start date.
+                </p>
+            {/if}
         </div>
 
         <!-- Speichert die Änderungen oder bricht die Bearbeitung ab. -->
         <div class="flex gap-4 pt-4 md:col-span-2">
-            <button
-                type="submit"
-                class="rounded-lg bg-red-700 px-6 py-3 font-semibold text-white hover:bg-red-800"
-            >
-                Save Changes
-            </button>
+
+        <!-- Deaktiviert den Button bei ungültigen Datumsangaben. -->
+        <button
+            type="submit"
+            disabled={invalidDates}
+            class="rounded-lg bg-red-700 px-6 py-3 font-semibold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+            Save Changes
+        </button>
             <a
-                href="/cars"
+               href={resolve('/cars')}
                 class="rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-700 hover:bg-gray-100"
             >
                 Cancel
@@ -199,7 +276,7 @@
                 <!-- Zeigt das Fahrzeugbild an. -->
                 <img
                     src={image.image_url}
-                    alt="Car photo"
+                    alt={`${data.car.brand_name} ${data.car.type}`}
                     class="h-40 w-full object-cover transition-transform duration-300 hover:scale-105"
                 />
 

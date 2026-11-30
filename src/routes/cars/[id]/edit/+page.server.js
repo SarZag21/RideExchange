@@ -43,6 +43,54 @@ export async function load({ params, locals }) {
 }
 
 export const actions = {
+// Bereitet das Löschen eines Fahrzeugs vor.
+deleteCar: async ({ locals, params }) => {
+    // Prüft, ob der Benutzer angemeldet ist.
+    if (!locals.user) redirect(303, '/login');
+
+    const connection = await pool.getConnection();
+
+    try {
+        // Startet eine Datenbanktransaktion.
+        await connection.beginTransaction();
+
+        // Prüft den Besitzer und sperrt das Fahrzeug.
+        const [cars] = await connection.execute(
+            'SELECT id FROM autos WHERE id = ? AND user_id = ? FOR UPDATE',
+            [params.id, locals.user.id]
+        );
+
+        if (cars.length === 0) {
+            await connection.rollback();
+            return fail(404, { deleteError: 'Car not found.' });
+        }
+
+        // Prüft, ob Buchungen vorhanden sind.
+        const [bookings] = await connection.execute(
+            'SELECT id FROM bookings WHERE auto_id = ? LIMIT 1',
+            [params.id]
+        );
+
+        if (bookings.length > 0) {
+            await connection.rollback();
+            return fail(409, {
+                deleteError: 'This vehicle cannot be deleted because it has bookings.'
+            });
+        }
+
+        // Verhindert das Löschen während der Entwicklung.
+        await connection.rollback();
+        return fail(501, { deleteError: 'Deletion not implemented yet.' });
+
+    } catch (err) {
+        await connection.rollback();
+        console.error('Vehicle deletion failed:', err);
+        return fail(500, { deleteError: 'Vehicle deletion failed.' });
+    } finally {
+        // Gibt die Datenbankverbindung wieder frei.
+        connection.release();
+    }
+},
     addPhotos: async ({ request, locals, params }) => {
         // Prüft, ob der Benutzer angemeldet ist.
         if (!locals.user) redirect(303, '/login');
