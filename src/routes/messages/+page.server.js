@@ -122,3 +122,180 @@ export async function load({ locals, url }) {
     };
 }
 
+
+export const actions = {
+    // Creates a new conversation or opens an existing one.
+    startConversation: async ({ request, locals }) => {
+        // Checks if the user is logged in.
+        if (!locals.user) {
+            throw redirect(303, '/login');
+        }
+
+        const formData = await request.formData();
+        const receiverId = Number(formData.get('receiverId'));
+        const currentUserId = locals.user.id;
+
+        // Checks whether the selected receiver is valid.
+        if (!receiverId || receiverId === currentUserId) {
+            return fail(400, {
+                startError: 'Please select a valid user.'
+            });
+        }
+
+        // Checks whether the selected user exists.
+        const [receiver] = await pool.execute(
+            'SELECT id FROM users WHERE id = ?',
+            [receiverId]
+        );
+
+        if (receiver.length === 0) {
+            return fail(404, {
+                startError: 'User not found.'
+            });
+        }
+
+        // Creates a database connection for the transaction.
+        const connection = await pool.getConnection();
+
+        try {
+            // Starts a transaction to prevent incomplete conversations.
+            await connection.beginTransaction();
+
+            // Checks if a conversation between these two users already exists.
+            const [existingChats] = await connection.execute(
+                `SELECT cm1.conversation_id
+                FROM conversation_members cm1
+                JOIN conversation_members cm2
+                    ON cm1.conversation_id = cm2.conversation_id
+                WHERE cm1.user_id = ?
+                AND cm2.user_id = ?
+                GROUP BY cm1.conversation_id
+                HAVING COUNT(DISTINCT cm1.user_id) = 2`,
+                [currentUserId, receiverId]
+            );
+
+            let conversationId;
+
+            // Reuses an existing conversation if one was found.
+            if (existingChats.length > 0) {
+                conversationId = existingChats[0].conversation_id;
+            } else {
+                // Creates a new conversation.
+                const [conversationResult] = await connection.execute(
+                    'INSERT INTO conversations () VALUES ()'
+                );
+
+                conversationId = conversationResult.insertId;
+
+                // Adds the current user to the conversation.
+                await connection.execute(
+                    `INSERT INTO conversation_members
+                    (conversation_id, user_id)
+                    VALUES (?, ?)`,
+                    [conversationId, currentUserId]
+                );
+
+                // Adds the selected receiver to the conversation.
+                await connection.execute(
+                    `INSERT INTO conversation_members
+                    (conversation_id, user_id)
+                    VALUES (?, ?)`,
+                    [conversationId, receiverId]
+                );
+            }
+
+            // Saves all changes made during the transaction.
+            await connection.commit();
+
+            // Opens the conversation.
+            throw redirect(
+                303,
+                `/messages?conversation=${conversationId}`
+            );
+        } catch (error) {
+            // Rolls back database changes if something went wrong.
+            await connection.rollback();
+
+            // Redirects should not be treated as database errors.
+            if (error.status === 303) {
+                throw error;
+            }
+
+            console.error('Conversation creation error:', error);
+
+            return fail(500, {
+                startError: 'Could not start the conversation.'
+            });
+        } finally {
+            // Releases the connection back to the pool.
+            connection.release();
+        }
+    },
+
+    // Sends a message to the selected conversation.
+    sendMessage: async ({ request, locals, url }) => {
+        // Checks whether the user is logged in.
+        if (!locals.user) {
+            throw redirect(303, '/login');
+        }
+
+        const formData = await request.formData();
+
+        const conversationId = Number(
+            formData.get('conversationId')
+        );
+
+        // Removes unnecessary spaces from the message.
+        const messageText = formData
+            .get('message')
+            ?.toString()
+            .trim();
+
+        const currentUserId = locals.user.id;
+
+        // Checks whether the message is empty.
+        if (!messageText) {
+            return fail(400, {
+                messageError: 'Please enter a message.'
+            });
+        }
+
+        // Prevents messages that are too long.
+        if (messageText.length > 2000) {
+            return fail(400, {
+                messageError: 'The message cannot exceed 2000 characters.'
+            });
+        }
+
+        // Checks whether the user belongs to this conversation.
+        const [membership] = await pool.execute(
+            `SELECT conversation_id
+            FROM conversation_members
+            WHERE conversation_id = ?
+            AND user_id = ?`,
+            [conversationId, currentUserId]
+        );
+
+        // Stops users from sending messages to unauthorized chats.
+        if (membership.length === 0) {
+            return fail(403, {
+                messageError: 'You do not have access to this conversation.'
+            });
+        }
+
+        // Saves the new message in the database.
+        await pool.execute(
+            `INSERT INTO messages
+            (conversation_id, sender_id, message_text)
+            VALUES (?, ?, ?)`,
+            [conversationId, currentUserId, messageText]
+        );
+
+        // Returns to the same conversation after sending.
+        throw redirect(
+            303,
+            `/messages?conversation=${conversationId}`
+        );
+    }
+};
+
