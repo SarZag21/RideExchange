@@ -161,8 +161,9 @@ export const actions = {
             // Starts a transaction to prevent incomplete conversations.
             await connection.beginTransaction();
 
-            // Checks if a conversation between these two users already exists.
-            const [existingChats] = await connection.execute(
+            
+            // Checks whether a conversation between these two users already exists.
+        const [existingChats] = await connection.execute(
                 `SELECT cm1.conversation_id
                 FROM conversation_members cm1
                 JOIN conversation_members cm2
@@ -170,10 +171,13 @@ export const actions = {
                 WHERE cm1.user_id = ?
                 AND cm2.user_id = ?
                 GROUP BY cm1.conversation_id
-                HAVING COUNT(DISTINCT cm1.user_id) = 2`,
+                HAVING (
+                    SELECT COUNT(*)
+                    FROM conversation_members cm3
+                    WHERE cm3.conversation_id = cm1.conversation_id
+                ) = 2`,
                 [currentUserId, receiverId]
             );
-
             let conversationId;
 
             // Reuses an existing conversation if one was found.
