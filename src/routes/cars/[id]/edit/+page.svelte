@@ -92,7 +92,15 @@
                     <Trash2 size={18} />
                     Delete Vehicle
                 </button>
-
+                <!-- Zeigt Fehlermeldungen beim Löschen des Fahrzeugs an. -->
+                {#if form?.deleteError}
+                    <div
+                        role="alert"
+                        class="mt-4 rounded-lg border border-red-300 bg-white p-3 text-sm text-red-700"
+                    >
+                        {form.deleteError}
+                    </div>
+                {/if}
                 <!-- Zeigt eine Sicherheitsabfrage vor dem Löschen an. -->
                 {#if showDeleteConfirmation}
                     <div class="mt-4 rounded-lg border border-red-200 bg-white p-4">
