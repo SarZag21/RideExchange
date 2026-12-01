@@ -99,17 +99,26 @@
                         <p class="text-sm font-medium text-gray-900">
                             Are you sure you want to delete this vehicle?
                         </p>
-                        <div class="mt-3 flex gap-2">
-                            <button type="button" disabled
-                                class="rounded-lg bg-red-700 px-3 py-2 text-sm text-white disabled:opacity-50">
+                      <div class="mt-3 flex gap-2">
+                        <!-- Sendet die Löschanfrage an den Server. -->
+                        <form method="POST" action="?/deleteCar">
+                            <button
+                                type="submit"
+                                class="rounded-lg bg-red-700 px-3 py-2 text-sm text-white hover:bg-red-800"
+                            >
                                 Confirm Delete
                             </button>
-                            <button type="button"
-                                onclick={() => showDeleteConfirmation = false}
-                                class="rounded-lg border px-3 py-2 text-sm">
-                                Cancel
-                            </button>
-                        </div>
+                        </form>
+
+                        <!-- Bricht den Löschvorgang ab. -->
+                        <button
+                            type="button"
+                            onclick={() => showDeleteConfirmation = false}
+                            class="rounded-lg border px-3 py-2 text-sm"
+                        >
+                            Cancel
+                        </button>
+                    </div>
                     </div>
                 {/if}
             </div>
