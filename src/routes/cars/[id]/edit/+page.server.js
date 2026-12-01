@@ -78,9 +78,35 @@ deleteCar: async ({ locals, params }) => {
             });
         }
 
-        // Verhindert das Löschen während der Entwicklung.
-        await connection.rollback();
-        return fail(501, { deleteError: 'Deletion not implemented yet.' });
+        // Lädt die Bild-URLs des Fahrzeugs für die spätere Löschung.
+        const [images] = await connection.execute(
+            'SELECT image_url FROM auto_images WHERE auto_id = ?',
+            [params.id]
+        );
+
+        // Löscht die zugehörigen Bildeinträge aus der Datenbank.
+        await connection.execute(
+            'DELETE FROM auto_images WHERE auto_id = ?',
+            [params.id]
+        );
+
+       // Löscht das Fahrzeug des angemeldeten Benutzers.
+        const [result] = await connection.execute(
+            'DELETE FROM autos WHERE id = ? AND user_id = ?',
+            [params.id, locals.user.id]
+        );
+
+        // Prüft, ob genau ein Fahrzeug gelöscht wurde.
+        if (result.affectedRows !== 1) {
+            await connection.rollback();
+            return fail(500, {
+                deleteError: 'Vehicle could not be deleted.'
+            });
+        }
+
+    // Verhindert das endgültige Löschen bis zur Blob-Integration.
+    await connection.rollback();
+    return fail(501, { deleteError: 'Vehicle deletion is not enabled yet.' });
 
     } catch (err) {
         await connection.rollback();
