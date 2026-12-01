@@ -49,6 +49,8 @@ deleteCar: async ({ locals, params }) => {
     if (!locals.user) redirect(303, '/login');
 
     const connection = await pool.getConnection();
+    // Speichert die Bild-URLs für die spätere Löschung aus Vercel Blob.
+    let imageUrls = [];
 
     try {
         // Startet eine Datenbanktransaktion.
@@ -83,6 +85,8 @@ deleteCar: async ({ locals, params }) => {
             'SELECT image_url FROM auto_images WHERE auto_id = ?',
             [params.id]
         );
+        // Extrahiert die URLs aller Fahrzeugbilder.
+        imageUrls = images.map((image) => image.image_url);
 
         // Löscht die zugehörigen Bildeinträge aus der Datenbank.
         await connection.execute(
@@ -104,9 +108,8 @@ deleteCar: async ({ locals, params }) => {
             });
         }
 
-    // Verhindert das endgültige Löschen bis zur Blob-Integration.
-    await connection.rollback();
-    return fail(501, { deleteError: 'Vehicle deletion is not enabled yet.' });
+        // Bestätigt die Änderungen in der Datenbank.
+        await connection.commit();
 
     } catch (err) {
         await connection.rollback();
@@ -116,6 +119,21 @@ deleteCar: async ({ locals, params }) => {
         // Gibt die Datenbankverbindung wieder frei.
         connection.release();
     }
+
+    // Löscht die Fahrzeugbilder aus Vercel Blob.
+    if (imageUrls.length > 0) {
+        try {
+            await del(imageUrls, {
+                token: BLOB_READ_WRITE_TOKEN
+            });
+        } catch (err) {
+            // Protokolliert Fehler beim Löschen der Bilddateien.
+            console.error('Vehicle image cleanup failed:', imageUrls, err);
+        }
+    }
+
+    // Leitet nach dem Löschen zur Fahrzeugübersicht weiter.
+    redirect(303, '/cars');
 },
     addPhotos: async ({ request, locals, params }) => {
         // Prüft, ob der Benutzer angemeldet ist.
