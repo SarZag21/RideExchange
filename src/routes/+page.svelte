@@ -112,9 +112,6 @@
     </div>
 </section>
 
-
-
-
 <section class="mx-auto mt-14 max-w-6xl px-8">
     <div class="rounded-2xl bg-red-700 px-8 py-12 text-center text-white">
         <h2 class="text-3xl font-bold">
@@ -144,7 +141,7 @@
     </div>
 </section>
 
-
+</main>
   
 
 <footer class="mt-20 border-t border-gray-200 bg-gray-50">

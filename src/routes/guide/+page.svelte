@@ -1,219 +1,283 @@
 
-<main class="mx-auto max-w-6xl px-8 py-20">
+<script>
+    import * as m from '$lib/paraglide/messages.js';
+</script>
 
-  <!-- Introduction -->
-  <div class="text-center">
-    <p class="mb-4 font-medium text-red-700">YOUR JOURNEY STARTS HERE</p>
+<main class="min-h-screen bg-white text-slate-900">
 
-    <h1 class="text-5xl font-bold">
-      How RideExchange works
-    </h1>
+    <!-- Hero section -->
+    <section class="bg-gray-50 px-6 py-24">
+        <div class="mx-auto max-w-5xl text-center">
 
-    <p class="mx-auto mt-5 max-w-2xl text-lg text-gray-500">
-      Renting a car has never been easier. Find the perfect vehicle,
-      book your trip and explore Albania at your own pace.
-    </p>
-  </div>
+            <p class="mb-5 text-sm font-bold tracking-[0.25em] text-red-700">
+                {m.guide_intro_label()}
+            </p>
 
-  <!-- Main steps -->
-  <section class="mt-20">
-    <div class="mb-10 text-center">
-      <p class="font-medium text-red-700">FOR RENTERS</p>
-      <h2 class="mt-2 text-3xl font-bold">Rent a car in 5 easy steps</h2>
-      <p class="mt-3 text-gray-500">
-        Everything you need to know about booking your next ride.
-      </p>
-    </div>
+            <h1 class="text-4xl font-bold tracking-tight md:text-6xl">
+                {m.guide_title()}
+            </h1>
 
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-500 md:text-lg">
+                {m.guide_subtitle()}
+            </p>
 
-      <!-- Step 1 -->
-      <div class="rounded-xl border border-gray-200 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-        <p class="text-4xl">👤</p>
-        <p class="mt-5 text-sm font-semibold text-red-700">STEP 01</p>
-        <h3 class="mt-2 text-xl font-bold">Create an account</h3>
-        <p class="mt-3 leading-relaxed text-gray-500">
-          Register on RideExchange to get started. Create your personal
-          account and log in to access all platform features.
-        </p>
-      </div>
+            <div class="mt-9 flex justify-center">
+                <a href="/cars"
+                    class="rounded-lg bg-red-700 px-8 py-4 font-semibold text-white shadow-lg shadow-red-700/20 transition hover:-translate-y-1 hover:bg-red-800">
+                    {m.explore_cars()} →
+                </a>
+            </div>
 
-      <!-- Step 2 -->
-      <div class="rounded-xl border border-gray-200 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-        <p class="text-4xl">🔍</p>
-        <p class="mt-5 text-sm font-semibold text-red-700">STEP 02</p>
-        <h3 class="mt-2 text-xl font-bold">Find your car</h3>
-        <p class="mt-3 leading-relaxed text-gray-500">
-          Browse available vehicles and discover cars that match your
-          needs. Compare prices, locations and vehicle details.
-        </p>
-      </div>
+        </div>
+    </section>
 
-      <!-- Step 3 -->
-      <div class="rounded-xl border border-gray-200 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-        <p class="text-4xl">📅</p>
-        <p class="mt-5 text-sm font-semibold text-red-700">STEP 03</p>
-        <h3 class="mt-2 text-xl font-bold">Choose your dates</h3>
-        <p class="mt-3 leading-relaxed text-gray-500">
-          Select when you want to pick up and return the vehicle.
-          Check the booking details before continuing.
-        </p>
-      </div>
 
-      <!-- Step 4 -->
-      <div class="rounded-xl border border-gray-200 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-        <p class="text-4xl">💳</p>
-        <p class="mt-5 text-sm font-semibold text-red-700">STEP 04</p>
-        <h3 class="mt-2 text-xl font-bold">Complete your booking</h3>
-        <p class="mt-3 leading-relaxed text-gray-500">
-          Review your reservation and complete the payment process.
-          Once confirmed, you can view your booking details.
-        </p>
-      </div>
+    <!-- Renter section -->
+    <section class="mx-auto max-w-6xl px-6 py-24">
 
-      <!-- Step 5 -->
-      <div class="rounded-xl border border-gray-200 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-        <p class="text-4xl">🚗</p>
-        <p class="mt-5 text-sm font-semibold text-red-700">STEP 05</p>
-        <h3 class="mt-2 text-xl font-bold">Enjoy your journey</h3>
-        <p class="mt-3 leading-relaxed text-gray-500">
-          Meet the car owner, collect the vehicle and start exploring.
-          Return the car at the agreed time and location.
-        </p>
-      </div>
+        <div class="mb-14 text-center">
+            <p class="text-sm font-bold tracking-widest text-red-700">
+                {m.renters()}
+            </p>
 
-      <!-- Bonus step -->
-      <div class="rounded-xl border border-gray-200 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-        <p class="text-4xl">⭐</p>
-        <p class="mt-5 text-sm font-semibold text-red-700">AFTER YOUR TRIP</p>
-        <h3 class="mt-2 text-xl font-bold">Share your experience</h3>
-        <p class="mt-3 leading-relaxed text-gray-500">
-          Leave a review and share your experience with the community.
-          Your feedback helps other users make better decisions.
-        </p>
-      </div>
+            <h2 class="mt-3 text-3xl font-bold md:text-4xl">
+                {m.renters_title()}
+            </h2>
 
-    </div>
-  </section>
+            <p class="mx-auto mt-4 max-w-xl leading-7 text-gray-500">
+                {m.renters_description()}
+            </p>
+        </div>
 
-  <!-- Owner section -->
-  <section class="mt-28 rounded-2xl bg-gray-50 px-8 py-16">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-    <div class="text-center">
-      <p class="font-medium text-red-700">FOR CAR OWNERS</p>
-      <h2 class="mt-2 text-3xl font-bold">
-        Share your car with others
-      </h2>
-      <p class="mx-auto mt-4 max-w-2xl text-gray-500">
-        Turn your vehicle into an opportunity. List your car on
-        RideExchange and connect with people looking for a ride.
-      </p>
-    </div>
+            <!-- Step 1 -->
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-4xl">👤</span>
+                    <span class="text-4xl font-bold text-gray-100">01</span>
+                </div>
+                <p class="mt-7 text-xs font-bold tracking-widest text-red-700">
+                    {m.step_01()}
+                </p>
+                <h3 class="mt-2 text-xl font-bold">{m.create_account()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.create_account_description()}
+                </p>
+            </div>
 
-    <div class="mt-12 grid gap-10 md:grid-cols-3">
+            <!-- Step 2 -->
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-4xl">🔍</span>
+                    <span class="text-4xl font-bold text-gray-100">02</span>
+                </div>
+                <p class="mt-7 text-xs font-bold tracking-widest text-red-700">
+                    {m.step_02()}
+                </p>
+                <h3 class="mt-2 text-xl font-bold">{m.find_car()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.find_car_description()}
+                </p>
+            </div>
 
-      <div class="text-center">
-        <p class="text-4xl">📝</p>
-        <h3 class="mt-4 text-lg font-bold">1. List your vehicle</h3>
-        <p class="mt-3 text-gray-500">
-          Add your car's information, including its brand, model,
-          production year, location and daily rental price.
-        </p>
-      </div>
+            <!-- Step 3 -->
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-4xl">📅</span>
+                    <span class="text-4xl font-bold text-gray-100">03</span>
+                </div>
+                <p class="mt-7 text-xs font-bold tracking-widest text-red-700">
+                    {m.step_03()}
+                </p>
+                <h3 class="mt-2 text-xl font-bold">{m.choose_dates()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.choose_dates_description()}
+                </p>
+            </div>
 
-      <div class="text-center">
-        <p class="text-4xl">📩</p>
-        <h3 class="mt-4 text-lg font-bold">2. Manage bookings</h3>
-        <p class="mt-3 text-gray-500">
-          Keep track of your vehicle's bookings and stay informed
-          about upcoming rentals.
-        </p>
-      </div>
+            <!-- Step 4 -->
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-4xl">💳</span>
+                    <span class="text-4xl font-bold text-gray-100">04</span>
+                </div>
+                <p class="mt-7 text-xs font-bold tracking-widest text-red-700">
+                    {m.step_04()}
+                </p>
+                <h3 class="mt-2 text-xl font-bold">{m.complete_booking()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.complete_booking_description()}
+                </p>
+            </div>
 
-      <div class="text-center">
-        <p class="text-4xl">🤝</p>
-        <h3 class="mt-4 text-lg font-bold">3. Share your car</h3>
-        <p class="mt-3 text-gray-500">
-          Arrange the vehicle handover with the renter and make
-          your car available to the RideExchange community.
-        </p>
-      </div>
+            <!-- Step 5 -->
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-4xl">🚗</span>
+                    <span class="text-4xl font-bold text-gray-100">05</span>
+                </div>
+                <p class="mt-7 text-xs font-bold tracking-widest text-red-700">
+                    {m.step_05()}
+                </p>
+                <h3 class="mt-2 text-xl font-bold">{m.enjoy_journey()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.enjoy_journey_description()}
+                </p>
+            </div>
 
-    </div>
+            <!-- Bonus -->
+            <div class="rounded-2xl border border-red-100 bg-red-50/50 p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-4xl">⭐</span>
+                    <span class="text-4xl font-bold text-red-100">06</span>
+                </div>
+                <p class="mt-7 text-xs font-bold tracking-widest text-red-700">
+                    {m.after_trip()}
+                </p>
+                <h3 class="mt-2 text-xl font-bold">{m.share_experience()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.share_experience_description()}
+                </p>
+            </div>
 
-    <div class="mt-12 text-center">
-      <a
-        href="/register"
-        class="inline-block rounded-lg bg-red-700 px-7 py-3 font-medium text-white transition hover:bg-red-800"
-      >
-        Become an owner →
-      </a>
-    </div>
+        </div>
+    </section>
 
-  </section>
 
-  <!-- Safety section -->
-  <section class="mt-24">
-    <div class="text-center">
-      <p class="font-medium text-red-700">DRIVE WITH CONFIDENCE</p>
-      <h2 class="mt-2 text-3xl font-bold">
-        A better experience for everyone
-      </h2>
-    </div>
+    <!-- Car owners -->
+    <section class="bg-gray-50 px-6 py-24">
 
-    <div class="mt-10 grid gap-8 md:grid-cols-3">
+        <div class="mx-auto max-w-6xl">
 
-      <div class="text-center">
-        <p class="text-3xl">🔒</p>
-        <h3 class="mt-3 font-bold">Secure accounts</h3>
-        <p class="mt-2 text-sm text-gray-500">
-          Your personal account gives you access to your own
-          bookings and vehicle information.
-        </p>
-      </div>
+            <div class="text-center">
+                <p class="text-sm font-bold tracking-widest text-red-700">
+                    {m.car_owners()}
+                </p>
 
-      <div class="text-center">
-        <p class="text-3xl">📋</p>
-        <h3 class="mt-3 font-bold">Clear information</h3>
-        <p class="mt-2 text-sm text-gray-500">
-          Review vehicle details, rental prices and booking
-          information before making a reservation.
-        </p>
-      </div>
+                <h2 class="mt-3 text-3xl font-bold md:text-4xl">
+                    {m.owner_title()}
+                </h2>
 
-      <div class="text-center">
-        <p class="text-3xl">🛠️</p>
-        <h3 class="mt-3 font-bold">Report damages</h3>
-        <p class="mt-2 text-sm text-gray-500">
-          Use the damage report feature to document any
-          vehicle damage that needs attention.
-        </p>
-      </div>
+                <p class="mx-auto mt-5 max-w-2xl leading-8 text-gray-500">
+                    {m.owner_description()}
+                </p>
+            </div>
 
-    </div>
-  </section>
+            <div class="mt-16 grid gap-12 md:grid-cols-3">
 
-  <!-- Final call to action -->
-  <section class="mt-24 rounded-2xl bg-black px-8 py-16 text-center text-white">
-    <h2 class="text-3xl font-bold">
-      Ready to hit the road?
-    </h2>
+                <div class="text-center">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
+                        📝
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold">{m.list_vehicle()}</h3>
+                    <p class="mt-3 leading-7 text-gray-500">
+                        {m.list_vehicle_description()}
+                    </p>
+                </div>
 
-    <p class="mx-auto mt-4 max-w-xl text-gray-300">
-      Discover available vehicles and find the perfect car
-      for your next journey.
-    </p>
+                <div class="text-center">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
+                        📩
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold">{m.manage_bookings()}</h3>
+                    <p class="mt-3 leading-7 text-gray-500">
+                        {m.manage_bookings_description()}
+                    </p>
+                </div>
 
-    <a
-      href="/browse"
-      class="mt-8 inline-block rounded-lg bg-red-700 px-7 py-3 font-medium text-white transition hover:bg-red-800"
-    >
-      Explore cars →
-    </a>
-  </section>
+                <div class="text-center">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
+                        🤝
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold">{m.share_car()}</h3>
+                    <p class="mt-3 leading-7 text-gray-500">
+                        {m.share_car_description()}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mt-14 text-center">
+                <a href="/register"
+                    class="inline-block rounded-lg bg-red-700 px-8 py-4 font-semibold text-white transition hover:bg-red-800">
+                    {m.become_owner()} →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Safety -->
+    <section class="mx-auto max-w-6xl px-6 py-24">
+
+        <div class="text-center">
+            <p class="text-sm font-bold tracking-widest text-red-700">
+                {m.drive_confidence()}
+            </p>
+
+            <h2 class="mt-3 text-3xl font-bold md:text-4xl">
+                {m.safety_title()}
+            </h2>
+        </div>
+
+        <div class="mt-14 grid gap-10 md:grid-cols-3">
+
+            <div class="text-center">
+                <span class="text-4xl">🔒</span>
+                <h3 class="mt-5 text-lg font-bold">{m.secure_accounts()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.secure_accounts_description()}
+                </p>
+            </div>
+
+            <div class="text-center">
+                <span class="text-4xl">📋</span>
+                <h3 class="mt-5 text-lg font-bold">{m.clear_information()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.clear_information_description()}
+                </p>
+            </div>
+
+            <div class="text-center">
+                <span class="text-4xl">🛠️</span>
+                <h3 class="mt-5 text-lg font-bold">{m.report_damages()}</h3>
+                <p class="mt-3 leading-7 text-gray-500">
+                    {m.report_damages_description()}
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Final CTA -->
+    <section class="px-6 pb-24">
+        <div class="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-black px-8 py-16 text-center text-white md:py-20">
+
+            <p class="text-sm font-bold tracking-widest text-red-500">
+                RIDEEXCHANGE
+            </p>
+
+            <h2 class="mt-4 text-3xl font-bold md:text-4xl">
+                {m.final_title()}
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-xl leading-8 text-gray-300">
+                {m.final_description()}
+            </p>
+
+            <a href="/cars"
+                class="mt-9 inline-block rounded-lg bg-red-700 px-8 py-4 font-semibold text-white transition hover:bg-red-800">
+                {m.explore_cars()} →
+            </a>
+
+        </div>
+    </section>
 
 </main>
 
-<footer class="mt-16 border-t border-gray-200 px-8 py-6 text-center text-sm text-gray-400">
-  © 2026 RideExchange. All rights reserved.
+<footer class="border-t border-gray-200 bg-gray-50 px-6 py-8 text-center text-sm text-gray-400">
+    {m.footer_copyright()}
 </footer>

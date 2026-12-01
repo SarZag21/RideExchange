@@ -1,10 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"hello_world": "Hello, {name} from de!",
-
-
-
-
   "register_home": "Zur Startseite",
   "register_get_started": "Jetzt starten",
   "register_welcome": "Werde Teil von RideExchange und starte mit uns durch!",
@@ -24,7 +20,6 @@
   "register_error_password_length": "Das Passwort muss mindestens 8 Zeichen lang sein.",
   "register_error_password_spaces": "Das Passwort darf keine Leerzeichen enthalten.",
   "register_error_exists": "Benutzername oder E-Mail-Adresse existiert bereits.",
-
   "login_title": "Anmelden",
   "login_welcome": "Willkommen zurück",
   "login_subtitle": "Melde dich bei deinem Konto an",
@@ -37,8 +32,7 @@
   "login_create_account": "Konto erstellen",
   "login_error_required": "Bitte fülle alle Pflichtfelder aus.",
   "login_error_invalid": "Ungültige E-Mail-Adresse, Benutzername oder Passwort.",
-
- "profile_title": "Mein Profil",
+  "profile_title": "Mein Profil",
   "profile_subtitle": "Verwalte deine persönlichen Daten",
   "profile_change_photo": "Foto ändern",
   "profile_photo_format": "JPG oder PNG (max. 2 MB)",
@@ -51,7 +45,6 @@
   "profile_save": "Änderungen speichern",
   "profile_error_photo_type": "Nur JPG- und PNG-Bilder sind erlaubt.",
   "profile_error_photo_size": "Das Bild muss kleiner als 2 MB sein.",
-
   "browse_page_title": "Auto finden | RideExchange",
   "browse_meta_description": "Suche verfügbare Mietwagen in ganz Albanien.",
   "browse_title": "Finde dein Auto",
@@ -66,7 +59,6 @@
   "browse_location_placeholder": "z. B. Shkodra",
   "browse_brand": "Marke",
   "browse_all_brands": "Alle Marken",
-
   "browse_min_price": "Mindestpreis (€ / Tag)",
   "browse_max_price": "Höchstpreis (€ / Tag)",
   "browse_no_minimum": "Kein Mindestpreis",
@@ -83,7 +75,6 @@
   "browse_newest_year": "Neuestes Baujahr",
   "browse_apply_filters": "Filter anwenden",
   "browse_reset": "Zurücksetzen",
-
   "browse_available_cars": "Verfügbare Fahrzeuge",
   "browse_results": "{count} Fahrzeuge gefunden",
   "browse_result_single": "1 Fahrzeug gefunden",
@@ -99,8 +90,6 @@
   "browse_view_location": "Standort anzeigen",
   "browse_book_now": "Jetzt buchen",
   "browse_available": "Verfügbar",
-
-
   "cars_title": "Meine Fahrzeuge",
   "cars_subtitle": "Verwalte deine eingetragenen Fahrzeuge",
   "cars_add": "Fahrzeug hinzufügen",
@@ -113,8 +102,53 @@
   "cars_color": "Farbe",
   "cars_seats": "Sitzplätze",
   "cars_per_day": "/ Tag",
-  "cars_edit": "Fahrzeug bearbeiten"
+  "cars_edit": "Fahrzeug bearbeiten",
+  "guide_intro_label": "DEINE REISE BEGINNT HIER",
+  "guide_title": "So funktioniert RideExchange",
+  "guide_subtitle": "Ein Auto zu mieten war noch nie so einfach. Finde das passende Fahrzeug, buche deine Reise und erkunde Albanien in deinem eigenen Tempo.",
+  "renters": "FÜR MIETER",
+  "renters_title": "Miete ein Auto in 5 einfachen Schritten",
+  "renters_description": "Folge diesen einfachen Schritten, um loszulegen.",
+  "step_01": "SCHRITT 01",
+  "create_account": "Konto erstellen",
+  "create_account_description": "Registriere dich kostenlos und erstelle dein persönliches RideExchange-Konto.",
+  "step_02": "SCHRITT 02",
+  "find_car": "Finde dein Auto",
+  "find_car_description": "Durchsuche verfügbare Fahrzeuge und wähle das passende Auto für deine Bedürfnisse.",
+  "step_03": "SCHRITT 03",
+  "choose_dates": "Wähle deine Reisedaten",
+  "choose_dates_description": "Wähle deinen gewünschten Mietzeitraum und prüfe die Verfügbarkeit.",
+  "step_04": "SCHRITT 04",
+  "complete_booking": "Buchung abschließen",
+  "complete_booking_description": "Überprüfe deine Buchungsdetails und schließe deine Reservierung ab.",
+  "step_05": "SCHRITT 05",
+  "enjoy_journey": "Genieße deine Reise",
+  "enjoy_journey_description": "Hol dein Auto ab und genieße deine Reise durch Albanien.",
+  "after_trip": "NACH DEINER REISE",
+  "share_experience": "Teile deine Erfahrung",
+  "share_experience_description": "Hinterlasse eine Bewertung und teile deine Erfahrungen mit der Community.",
+  "car_owners": "FÜR AUTO-BESITZER",
+  "owner_title": "Teile dein Auto mit anderen",
+  "owner_description": "Mach dein Fahrzeug zu einer Einnahmequelle, indem du es über RideExchange vermietest.",
+  "list_vehicle": "Fahrzeug inserieren",
+  "list_vehicle_description": "Füge Fahrzeugdetails, Fotos und Mietinformationen hinzu.",
+  "manage_bookings": "Buchungen verwalten",
+  "manage_bookings_description": "Behalte Buchungsanfragen im Blick und verwalte deine Reservierungen.",
+  "share_car": "Teile dein Auto",
+  "share_car_description": "Stelle dein Fahrzeug zur Verfügung und verdiene Geld mit Vermietungen.",
+  "become_owner": "Vermieter werden",
+  "drive_confidence": "DEINE SICHERHEIT IST WICHTIG",
+  "safety_title": "Sicher unterwegs",
+  "secure_accounts": "Sichere Konten",
+  "secure_accounts_description": "Deine Kontoinformationen werden durch eine sichere Authentifizierung geschützt.",
+  "clear_information": "Klare Informationen",
+  "clear_information_description": "Überprüfe Fahrzeugdetails und Buchungsinformationen vor der Bestätigung.",
+  "report_damages": "Schäden melden",
+  "report_damages_description": "Melde Fahrzeugschäden nach einer Miete über unser Schadensmeldesystem.",
+  "final_title": "Bereit für deine nächste Reise?",
+  "final_description": "Entdecke verfügbare Autos und finde das perfekte Fahrzeug für dein nächstes Abenteuer.",
+  "explore_cars": "Autos entdecken",
+  "footer_copyright": "© 2026 RideExchange. Alle Rechte vorbehalten."
 }
-
 
 
