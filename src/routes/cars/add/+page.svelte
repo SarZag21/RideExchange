@@ -1,4 +1,7 @@
 <script>
+    // Importiert die lokalisierten Texte der Seite.
+    import * as m from '$lib/paraglide/messages.js';
+    // Importiert das Kalendersymbol für die Datumsfelder.
     import { CalendarDays } from 'lucide-svelte';
     // Importiert die Sidebar für die Navigation.
     import Sidebar from '$lib/components/sidebar.svelte';
@@ -43,7 +46,7 @@
 </script>
 
 <svelte:head>
-    <title>Add Car</title>
+    <title>	{m.add_car_title()} </title>
 </svelte:head>
 
 <!-- Erstellt das Layout mit Sidebar und Hauptbereich. -->
@@ -55,11 +58,11 @@
 
             <!-- Zeigt die Überschrift der Seite an. -->
             <h1 class="text-3xl font-bold text-gray-900">
-                Add Car
+                {m.add_car_title()}
             </h1>
 
             <p class="mt-2 text-gray-600">
-                List a new vehicle on RideExchange
+                {m.add_car_subtitle()}
             </p>
 
 
@@ -78,13 +81,13 @@
     <!-- Eingabefeld für die Automarke. -->
     <div>
         <label for="brand" class="block font-medium text-gray-700">
-            Brand
+            	{m.add_car_brand()}
         </label>
         <input
             id="brand"
             name="brand"
             type="text"
-            placeholder="e.g. BMW"
+            placeholder={m.add_car_brand_placeholder()}
             required
             class="mt-2 w-full rounded-xl border border-gray-300 p-3"
         />
@@ -93,13 +96,13 @@
     <!-- Eingabefeld für das Automodell. -->
     <div>
         <label for="type" class="block font-medium text-gray-700">
-            Model
+            	{m.add_car_model()}
         </label>
         <input
             id="type"
             name="type"
             type="text"
-            placeholder="e.g. 320d"
+            placeholder={m.add_car_model_placeholder()}
             required
             class="mt-2 w-full rounded-xl border border-gray-300 p-3"
         />
@@ -113,7 +116,7 @@
     <!-- Eingabefeld für das Baujahr. -->
     <div>
         <label for="production_year" class="block font-medium text-gray-700">
-            Production Year
+            {m.add_car_year()}
         </label>
         <input
             id="production_year"
@@ -129,13 +132,13 @@
     <!-- Eingabefeld für die Autofarbe. -->
     <div>
         <label for="color" class="block font-medium text-gray-700">
-            Color
+            {m.add_car_color()}
         </label>
         <input
             id="color"
             name="color"
             type="text"
-            placeholder="e.g. Black"
+            placeholder={m.add_car_color_placeholder()}
             required
             class="mt-2 w-full rounded-xl border border-gray-300 p-3"
         />
@@ -148,7 +151,7 @@
 <!-- Eingabefeld für die Anzahl der Sitzplätze. -->
 <div>
     <label for="number_of_seats" class="block font-medium text-gray-700">
-        Number of Seats
+     	{m.add_car_seats()}
     </label>
     <input
         id="number_of_seats"
@@ -164,13 +167,13 @@
 <!-- Eingabefeld für den Standort. -->
 <div>
     <label for="location" class="block font-medium text-gray-700">
-        Location
+     	{m.add_car_location()}
     </label>
     <input
         id="location"
         name="location"
         type="text"
-        placeholder="e.g. Shkoder"
+        placeholder={m.add_car_location_placeholder()}
         required
         class="mt-2 w-full rounded-xl border border-gray-300 p-3"
     />
@@ -180,7 +183,7 @@
 <!-- Eingabefeld für den Tagespreis. -->
 <div>
     <label for="price_per_day" class="block font-medium text-gray-700">
-        Price per Day (€)
+	{m.add_car_price()} 
     </label>
     <!-- Erlaubt Tagespreise ab 5,01 € mit zwei Dezimalstellen. -->
     <input
