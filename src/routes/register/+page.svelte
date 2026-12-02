@@ -1,11 +1,15 @@
 <script>
-     import * as m from '$lib/paraglide/messages.js';
-     import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
-     import { Globe } from 'lucide-svelte';
+    // Importiert die lokalisierten Texte der Seite.
+    import * as m from '$lib/paraglide/messages.js';
+
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
+
     // $props() enthält die vom Server zurückgegebenen Daten.
     // form enthält mögliche Fehlermeldungen aus +page.server.js.
     let { form } = $props();
 </script>
+
 <!-- Erstellt den Hintergrund und zentriert den Registrierungsbereich. -->
 <div class="min-h-screen bg-grey-50 flex items-center justify-center p-6"> 
 
@@ -25,7 +29,7 @@
     <div class="relative z-10 flex flex-col h-full">
 
       <!-- Link zur Startseite -->
-    <a href="/" class="text-gray-700 hover:text-[#BF0030]">
+   <a href={resolve('/')} class="text-gray-700 hover:text-[#BF0030]">
        {m.register_home()}
     </a>
 
@@ -49,7 +53,7 @@
            {m.register_existing_account()}
         </p>
         <a
-            href="/login"
+            href={resolve('/login')}
             class="mt-3 border-2 border-[#BF0030] text-[#BF0030]
                    px-12 py-3 rounded-xl hover:bg-[#BF0030]
                    hover:text-white"
