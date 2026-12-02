@@ -212,10 +212,10 @@
         </div>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {#each [
-            { id: 'available_from', label: m.add_car_available_from() },
-            { id: 'available_until', label: m.add_car_available_until() }
-        ] as field}
+            {#each [
+                { id: 'available_from', label: m.add_car_available_from() },
+                { id: 'available_until', label: m.add_car_available_until() }
+            ] as field (field.id)}
                 <div>
                     <label for={field.id} class="block font-medium text-gray-700">
                         {field.label}
@@ -278,7 +278,7 @@
 <!-- Zeigt die ausgewählten Autobilder als Vorschau an. -->
 {#if imagePreviews.length > 0}
     <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {#each imagePreviews as image}
+        {#each imagePreviews as image (image)}
             <img
                 src={image}
                 alt={m.add_car_preview()}
