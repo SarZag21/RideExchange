@@ -148,5 +148,19 @@
   "final_title": "Ready for your next journey?",
   "final_description": "Discover available cars and find the perfect ride for your next adventure.",
   "explore_cars": "Explore cars",
-  "footer_copyright": "© 2026 RideExchange. All rights reserved."
+  "footer_copyright": "© 2026 RideExchange. All rights reserved.",
+
+  "add_car_title": "Add Car",
+  "add_car_subtitle": "List a new vehicle on RideExchange",
+  "add_car_brand": "Brand",
+  "add_car_brand_placeholder": "e.g. BMW",
+  "add_car_model": "Model",
+  "add_car_model_placeholder": "e.g. 320d",
+  "add_car_year": "Production Year",
+  "add_car_color": "Color",
+  "add_car_color_placeholder": "e.g. Black",
+  "add_car_seats": "Number of Seats",
+  "add_car_location": "Location",
+  "add_car_location_placeholder": "e.g. Shkoder",
+  "add_car_price": "Price per Day (€)"
 }

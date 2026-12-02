@@ -148,7 +148,21 @@
   "final_title": "Bereit für deine nächste Reise?",
   "final_description": "Entdecke verfügbare Autos und finde das perfekte Fahrzeug für dein nächstes Abenteuer.",
   "explore_cars": "Autos entdecken",
-  "footer_copyright": "© 2026 RideExchange. Alle Rechte vorbehalten."
+  "footer_copyright": "© 2026 RideExchange. Alle Rechte vorbehalten.",
+
+  "add_car_title": "Fahrzeug hinzufügen",
+  "add_car_subtitle": "Biete ein neues Fahrzeug auf RideExchange an",
+  "add_car_brand": "Marke",
+  "add_car_brand_placeholder": "z. B. BMW",
+  "add_car_model": "Modell",
+  "add_car_model_placeholder": "z. B. 320d",
+  "add_car_year": "Baujahr",
+  "add_car_color": "Farbe",
+  "add_car_color_placeholder": "z. B. Schwarz",
+  "add_car_seats": "Anzahl der Sitzplätze",
+  "add_car_location": "Standort",
+  "add_car_location_placeholder": "z. B. Shkodra",
+  "add_car_price": "Preis pro Tag (€)"
 }
 
 

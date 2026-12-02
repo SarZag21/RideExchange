@@ -160,5 +160,20 @@
   "final_title": "Gati për udhëtimin tënd të radhës?",
   "final_description": "Zbulo makinat e disponueshme dhe gjej makinën e përsosur për aventurën tënde të radhës.",
   "explore_cars": "Eksploro makinat",
-  "footer_copyright": "© 2026 RideExchange. Të gjitha të drejtat e rezervuara."
+  "footer_copyright": "© 2026 RideExchange. Të gjitha të drejtat e rezervuara.",
+
+
+  "add_car_title": "Shto makinë",
+  "add_car_subtitle": "Listo një makinë të re në RideExchange",
+  "add_car_brand": "Marka",
+  "add_car_brand_placeholder": "p.sh. BMW",
+  "add_car_model": "Modeli",
+  "add_car_model_placeholder": "p.sh. 320d",
+  "add_car_year": "Viti i prodhimit",
+  "add_car_color": "Ngjyra",
+  "add_car_color_placeholder": "p.sh. E zezë",
+  "add_car_seats": "Numri i vendeve",
+  "add_car_location": "Vendndodhja",
+  "add_car_location_placeholder": "p.sh. Shkodër",
+  "add_car_price": "Çmimi për ditë (€)"
 }
