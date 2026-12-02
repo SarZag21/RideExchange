@@ -207,19 +207,19 @@
                 <CalendarDays class="h-6 w-6 text-red-700" />
                 <div>
                     <h3 class="font-semibold text-gray-900">
-                        Availability Period
+                       	{m.add_car_availability()}
                     </h3>
                     <p class="text-sm text-gray-600">
-                        Select the dates when your car is available for rent.
+                        {m.add_car_availability_description()}
                     </p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {#each [
-                    { id: 'available_from', label: 'Available From' },
-                    { id: 'available_until', label: 'Available Until' }
-                ] as field (field.id)}
+             {#each [
+                { id: 'available_from', label: m.add_car_available_from() },
+                { id: 'available_until', label: m.add_car_available_until() }
+            ] as field (field.id)}
                     <div>
                         <label for={field.id} class="block font-medium text-gray-700">
                             {field.label}
@@ -247,7 +247,7 @@
               <!-- Zeigt einen Fehler bei ungültigen Daten an. -->
             {#if invalidDates}
                 <p class="mt-3 text-sm text-red-600">
-                    End date cannot be before start date.
+                   	{m.add_car_invalid_dates()}
                 </p>
             {/if}
         </div>
