@@ -175,5 +175,17 @@
   "add_car_seats": "Numri i vendeve",
   "add_car_location": "Vendndodhja",
   "add_car_location_placeholder": "p.sh. Shkodër",
-  "add_car_price": "Çmimi për ditë (€)"
+  "add_car_price": "Çmimi për ditë (€)",
+
+  "add_car_availability": "Periudha e disponueshmërisë",
+  "add_car_availability_description": "Zgjidh datat kur makina jote është e disponueshme për qira.",
+  "add_car_available_from": "E disponueshme nga",
+  "add_car_available_until": "E disponueshme deri më",
+  "add_car_invalid_dates": "Data e përfundimit nuk mund të jetë para datës së fillimit.",
+  "add_car_pictures": "Fotografitë e makinës (maks. 7)",
+  "add_car_pictures_description": "Mund të zgjedhësh deri në 7 fotografi të makinës.",
+  "add_car_image_error": "Mund të ngarkosh maksimumi 7 fotografi.",
+  "add_car_preview": "Pamja paraprake e makinës",
+  "add_car_success": "Makina u ruajt me sukses!",
+  "add_car_save": "Ruaj makinën"
 }

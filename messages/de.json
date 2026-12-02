@@ -162,7 +162,19 @@
   "add_car_seats": "Anzahl der Sitzplätze",
   "add_car_location": "Standort",
   "add_car_location_placeholder": "z. B. Shkodra",
-  "add_car_price": "Preis pro Tag (€)"
+  "add_car_price": "Preis pro Tag (€)",
+
+  "add_car_availability": "Verfügbarkeitszeitraum",
+  "add_car_availability_description": "Wähle den Zeitraum, in dem dein Fahrzeug zur Vermietung verfügbar ist.",
+  "add_car_available_from": "Verfügbar ab",
+  "add_car_available_until": "Verfügbar bis",
+  "add_car_invalid_dates": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+  "add_car_pictures": "Fahrzeugbilder (max. 7)",
+  "add_car_pictures_description": "Du kannst bis zu 7 Bilder deines Fahrzeugs auswählen.",
+  "add_car_image_error": "Du kannst maximal 7 Bilder hochladen.",
+  "add_car_preview": "Fahrzeugvorschau",
+  "add_car_success": "Fahrzeug erfolgreich gespeichert!",
+  "add_car_save": "Fahrzeug speichern"
 }
 
 

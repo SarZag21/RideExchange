@@ -162,5 +162,17 @@
   "add_car_seats": "Number of Seats",
   "add_car_location": "Location",
   "add_car_location_placeholder": "e.g. Shkoder",
-  "add_car_price": "Price per Day (€)"
+  "add_car_price": "Price per Day (€)",
+
+  "add_car_availability": "Availability Period",
+  "add_car_availability_description": "Select the dates when your car is available for rent.",
+  "add_car_available_from": "Available From",
+  "add_car_available_until": "Available Until",
+  "add_car_invalid_dates": "End date cannot be before start date.",
+  "add_car_pictures": "Car Pictures (max. 7)",
+  "add_car_pictures_description": "You can select up to 7 pictures of your car.",
+  "add_car_image_error": "You can upload a maximum of 7 pictures.",
+  "add_car_preview": "Car preview",
+  "add_car_success": "Car saved successfully!",
+  "add_car_save": "Save Car"
 }
