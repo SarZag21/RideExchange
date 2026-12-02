@@ -2,8 +2,8 @@
     // Importiert die Sidebar für die Navigation.
     import Sidebar from '$lib/components/sidebar.svelte';
     import * as m from '$lib/paraglide/messages.js';
-    import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
-    import { Globe } from 'lucide-svelte';
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
 
     // Erhält die Daten aus +page.server.js.
     let { data } = $props();
@@ -23,11 +23,6 @@
     <main class="flex-1 px-8 py-10">
 
         <div class="mx-auto max-w-6xl">
-
-            <div class="mb-4 flex justify-end">
-   
-</div>
-
             <!-- Zeigt die Überschrift und den Button nebeneinander an. -->
             <div class="flex items-center justify-between">
 
@@ -43,7 +38,7 @@
 
                 <!--  Öffnet die Seite zum Hinzufügen eines Autos. -->
                 <a
-                    href="/cars/add"
+                   href={resolve('/cars/add')}
                     class="flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800"
                 >	
                 + {m.cars_add()}
@@ -114,7 +109,7 @@
 
                     <!-- Öffnet die Bearbeitungsseite des eigenen Fahrzeugs. -->
                     <a
-                        href={`/cars/${car.id}/edit`}
+                        href={resolve('/cars/[id]/edit', { id: String(car.id) })}
                         class="mt-4 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                     >
                        	{m.cars_edit()}
