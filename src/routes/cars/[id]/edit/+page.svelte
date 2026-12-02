@@ -277,13 +277,13 @@
 <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
     <!-- Zeigt den Titel und die Anzahl der Bilder an. -->
     <div class="mb-4 flex items-center justify-between gap-4">
-        <h2 class="text-xl font-bold text-gray-900">Car Photos</h2>
+        <h2 class="text-xl font-bold text-gray-900">{m.edit_car_photos()}</h2>
         <span class="rounded-full bg-red-50 px-3 py-1 text-sm font-semibold text-red-700">
-            {data.images.length} / 7 Photos
+           {data.images.length} / 7 {m.edit_car_photos_count()}
         </span>
     </div>
         <p class="mb-5 text-sm text-gray-600">
-            Manage the photos of your car.
+       	    {m.edit_car_manage_photos()}
         </p>
 
         {#if data.images.length > 0}
@@ -308,7 +308,7 @@
 
                     <button
                         type="submit"
-                        aria-label="Delete photo"
+                        aria-label={m.edit_car_delete_photo()}
                         class="group rounded-full bg-white/90 p-2
                             text-red-600 shadow-md transition-all
                             duration-200 hover:scale-110
@@ -325,7 +325,7 @@
         {/each}
         </div>
         {:else}
-            <p class="text-gray-500">No photos available.</p>
+            <p class="text-gray-500">{m.edit_car_no_photos()}</p>
         {/if}
     </section>
 
@@ -336,12 +336,13 @@
 <div class="mb-5 flex flex-wrap items-center gap-3 border-b border-gray-200 pb-4">
         <Upload size={22} class="text-red-700" />
         <h2 class="text-lg font-bold text-gray-900 sm:text-xl">
-            Add New Photos
+          	{m.edit_car_add_photos()}
         </h2>
         <!-- Zeigt die Anzahl der freien Bildplätze an. -->
         <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600 sm:ml-auto">
-        {7 - data.images.length}
-        {7 - data.images.length === 1 ? 'photo' : 'photos'} remaining
+       {7 - data.images.length === 1
+        ? m.edit_car_remaining_single()
+        : m.edit_car_remaining({ count: 7 - data.images.length })}
         </span>
     </div>
     <!-- Sendet die ausgewählten Bilder an den Server. -->
@@ -365,7 +366,7 @@
 
         <!-- Zeigt die Regeln für die Bilder an. -->
         <p class="mt-2 text-sm text-gray-500">
-            Maximum 7 photos per car. JPG or PNG, up to 2 MB each.
+           	{m.edit_car_photo_rules()}
         </p>
 
         <!-- Erstellt den Button zum Hochladen. -->
@@ -375,7 +376,7 @@
         >
         <!-- Zeigt ein Symbol im Upload-Button an. -->
         <Upload size={18} />
-            Upload Photos
+         	{m.edit_car_upload()}
         </button>
     </form>
 </section>
