@@ -174,5 +174,21 @@
   "add_car_image_error": "You can upload a maximum of 7 pictures.",
   "add_car_preview": "Car preview",
   "add_car_success": "Car saved successfully!",
-  "add_car_save": "Save Car"
+  "add_car_save": "Save Car",
+
+
+  "edit_car_information": "Vehicle Information",
+  "edit_car_save": "Save Changes",
+  "edit_car_cancel": "Cancel",
+  "edit_car_photos": "Car Photos",
+  "edit_car_photos_count": "Photos",
+  "edit_car_manage_photos": "Manage the photos of your car.",
+  "edit_car_photo": "Car photo",
+  "edit_car_delete_photo": "Delete photo",
+  "edit_car_no_photos": "No photos available.",
+  "edit_car_add_photos": "Add New Photos",
+  "edit_car_remaining_single": "1 photo remaining",
+  "edit_car_remaining": "{count} photos remaining",
+  "edit_car_photo_rules": "Maximum 7 photos per car. JPG or PNG, up to 2 MB each.",
+  "edit_car_upload": "Upload Photos"
 }

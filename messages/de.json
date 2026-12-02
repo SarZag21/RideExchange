@@ -174,7 +174,23 @@
   "add_car_image_error": "Du kannst maximal 7 Bilder hochladen.",
   "add_car_preview": "Fahrzeugvorschau",
   "add_car_success": "Fahrzeug erfolgreich gespeichert!",
-  "add_car_save": "Fahrzeug speichern"
+  "add_car_save": "Fahrzeug speichern",
+
+
+  "edit_car_information": "Fahrzeuginformationen",
+  "edit_car_save": "Änderungen speichern",
+  "edit_car_cancel": "Abbrechen",
+  "edit_car_photos": "Fahrzeugbilder",
+  "edit_car_photos_count": "Fotos",
+  "edit_car_manage_photos": "Verwalte die Bilder deines Fahrzeugs.",
+  "edit_car_photo": "Fahrzeugbild",
+  "edit_car_delete_photo": "Foto löschen",
+  "edit_car_no_photos": "Keine Fotos verfügbar.",
+  "edit_car_add_photos": "Neue Fotos hinzufügen",
+  "edit_car_remaining_single": "Noch 1 Foto möglich",
+  "edit_car_remaining": "Noch {count} Fotos möglich",
+  "edit_car_photo_rules": "Maximal 7 Fotos pro Fahrzeug. JPG oder PNG, bis zu 2 MB pro Bild.",
+  "edit_car_upload": "Fotos hochladen"
 }
 
 
