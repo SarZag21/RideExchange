@@ -32,7 +32,7 @@
         imagePreviews = [];
 
         if (files.length > 7) {
-            imageError = 'You can upload a maximum of 7 pictures.';
+            imageError = m.add_car_image_error();
             event.currentTarget.value = '';
         } else {
     imageError = '';
@@ -203,19 +203,19 @@
             <CalendarDays class="h-6 w-6 text-red-700" />
             <div>
                 <h2 class="font-semibold text-gray-900">
-                    Availability Period
+                   {m.add_car_availability()}
                 </h2>
                 <p class="text-sm text-gray-600">
-                    Select the dates when your car is available for rent.
+                    {m.add_car_availability_description()}
                 </p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {#each [
-                { id: 'available_from', label: 'Available From' },
-                { id: 'available_until', label: 'Available Until' }
-            ] as field}
+          {#each [
+            { id: 'available_from', label: m.add_car_available_from() },
+            { id: 'available_until', label: m.add_car_available_until() }
+        ] as field}
                 <div>
                     <label for={field.id} class="block font-medium text-gray-700">
                         {field.label}
@@ -242,7 +242,7 @@
             <!-- Zeigt einen Fehler bei ungültigen Daten an. -->
             {#if invalidDates}
                 <p class="mt-3 text-sm text-red-600">
-                    End date cannot be before start date.
+                    {m.add_car_invalid_dates()}
                 </p>
             {/if}
     </div>
@@ -250,7 +250,7 @@
 <!-- Ermöglicht das Hochladen von bis zu sieben Autobildern. -->
 <div>
     <label for="car_images" class="block font-medium text-gray-700">
-        Car Pictures (max. 7)
+      {m.add_car_pictures()}
     </label>
 
    <!-- Erlaubt mehrere Bilder und prüft ihre Anzahl bei der Auswahl. -->
@@ -265,7 +265,7 @@
     />
 
     <p class="mt-2 text-sm text-gray-500">
-        You can select up to 7 pictures of your car.
+       {m.add_car_pictures_description()}
     </p>
     
 <!-- Zeigt eine Fehlermeldung bei mehr als sieben Bildern an. -->
@@ -281,7 +281,7 @@
         {#each imagePreviews as image}
             <img
                 src={image}
-                alt="Car preview"
+                alt={m.add_car_preview()}
                 class="h-32 w-full rounded-xl object-cover"
             />
         {/each}
@@ -302,7 +302,7 @@
 
     {#if form?.success}
         <p class="text-sm text-green-700">
-            Car saved successfully!
+          	{m.add_car_success()}
         </p>
     {/if}
 
@@ -312,7 +312,7 @@
     disabled={!!imageError || !!invalidDates}
     class="w-full rounded-xl bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
 >
-    Save Car
+	{m.add_car_save()}
 </button>
 
 </form>
