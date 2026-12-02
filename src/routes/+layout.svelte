@@ -1,4 +1,6 @@
 <script>
+    import { Globe } from 'lucide-svelte';
+    import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
     import './layout.css';
     import favicon from '$lib/assets/favicon.svg';
      import { Menu, X } from 'lucide-svelte';
@@ -13,7 +15,7 @@
 </svelte:head>
 
 <!-- Hält Logo und Menü in einer Zeile. -->
-<header class="flex items-center justify-between gap-3 border-b border-gray-100 bg-white px-4 py-3 shadow-sm sm:px-8">
+<header class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-white px-4 py-3 shadow-sm sm:px-8">
     <a href="/" class="text-2xl font-bold tracking-tight text-red-700 flex items-center gap-2">
     <img
         src="/images/RideExchange_logo_clean_transparent.png"
@@ -47,7 +49,25 @@
         <a href="/guide"  onclick={() => menuOpen = false} class="font-medium transition hover:text-red-700">
             Guide
         </a>
+        <div class="flex items-center gap-1 rounded-full border border-gray-200 bg-white p-1 shadow-sm">
+    <Globe size={18} class="mx-2 text-gray-500" />
 
+    {#each ['en', 'de', 'sq'] as lang}
+        <button
+            type="button"
+            onclick={() => {
+                setLocale(lang);
+                menuOpen = false;
+            }}
+            class="rounded-full px-3 py-2 text-xs font-semibold transition
+                {getLocale() === lang
+                    ? 'bg-red-700 text-white'
+                    : 'text-gray-600 hover:bg-red-50 hover:text-red-700'}"
+        >
+            {lang.toUpperCase()}
+        </button>
+    {/each}
+</div>
         {#if data.user}
             <form method="POST" action="/logout">
                 <button
@@ -72,6 +92,8 @@
                 Register
             </a>
         {/if}
+       
     </nav>
+    
 </header>
 {@render children()}
