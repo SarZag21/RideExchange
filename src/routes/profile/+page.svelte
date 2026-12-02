@@ -2,9 +2,8 @@
     import * as m from '$lib/paraglide/messages.js';
     // Importiert die Sidebar für die Navigation im Benutzerkonto
     import Sidebar from '$lib/components/sidebar.svelte';
-    // Importiert die Icons für die Fotobuttons.
-    import { Upload, Pencil, Globe  } from 'lucide-svelte';
-    import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
+    // Importiert das Symbol zum Ändern des Profilbildes.
+    import { Pencil } from 'lucide-svelte';
    
     // data enthält die Benutzerdaten aus +page.server.js.
     // form enthält mögliche Fehlermeldungen nach dem Speichern
