@@ -1,8 +1,12 @@
 <script>
-import * as m from '$lib/paraglide/messages.js';
-let { form } = $props();
-import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
-import { Globe } from 'lucide-svelte';
+    // Importiert die lokalisierten Texte der Seite.
+    import * as m from '$lib/paraglide/messages.js';
+
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
+
+    // Enthält die Rückmeldung der Server-Aktion.
+    let { form } = $props();
 </script>
 
 <!-- Legt den Titel "Login" für den Browser-Tab fest. -->
@@ -119,7 +123,7 @@ style="background-image: url('/images/car-bg.png');"
   {m.login_no_account()}
 
     <a
-        href="/register"
+        href={resolve('/register')}
         class="font-semibold text-red-700 hover:text-red-800 hover:underline"
     >
       	{m.login_create_account()}
