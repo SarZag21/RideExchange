@@ -190,5 +190,10 @@
   "edit_car_remaining_single": "1 photo remaining",
   "edit_car_remaining": "{count} photos remaining",
   "edit_car_photo_rules": "Maximum 7 photos per car. JPG or PNG, up to 2 MB each.",
-  "edit_car_upload": "Upload Photos"
+  "edit_car_upload": "Upload Photos",
+
+  "edit_car_delete": "Delete Vehicle",
+  "edit_car_delete_description": "Permanently remove this car from RideExchange. This action cannot be undone.",
+  "edit_car_delete_confirmation": "Are you sure you want to delete this vehicle?",
+  "edit_car_confirm_delete": "Confirm Delete"
 }

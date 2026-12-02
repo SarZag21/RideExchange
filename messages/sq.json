@@ -203,5 +203,10 @@
   "edit_car_remaining_single": "Mund të shtosh edhe 1 fotografi",
   "edit_car_remaining": "Mund të shtosh edhe {count} fotografi",
   "edit_car_photo_rules": "Maksimumi 7 fotografi për makinë. JPG ose PNG, deri në 2 MB secila.",
-  "edit_car_upload": "Ngarko fotografitë"
+  "edit_car_upload": "Ngarko fotografitë",
+
+  "edit_car_delete": "Fshi makinën",
+  "edit_car_delete_description": "Hiqe përgjithmonë këtë makinë nga RideExchange. Ky veprim nuk mund të zhbëhet.",
+  "edit_car_delete_confirmation": "Je i sigurt që dëshiron ta fshish këtë makinë?",
+  "edit_car_confirm_delete": "Konfirmo fshirjen"
 }

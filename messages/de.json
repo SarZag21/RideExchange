@@ -190,7 +190,12 @@
   "edit_car_remaining_single": "Noch 1 Foto möglich",
   "edit_car_remaining": "Noch {count} Fotos möglich",
   "edit_car_photo_rules": "Maximal 7 Fotos pro Fahrzeug. JPG oder PNG, bis zu 2 MB pro Bild.",
-  "edit_car_upload": "Fotos hochladen"
+  "edit_car_upload": "Fotos hochladen",
+
+  "edit_car_delete": "Fahrzeug löschen",
+  "edit_car_delete_description": "Entferne dieses Fahrzeug dauerhaft von RideExchange. Diese Aktion kann nicht rückgängig gemacht werden.",
+  "edit_car_delete_confirmation": "Möchtest du dieses Fahrzeug wirklich löschen?",
+  "edit_car_confirm_delete": "Löschen bestätigen"
 }
 
 

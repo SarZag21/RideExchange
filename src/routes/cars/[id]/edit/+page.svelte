@@ -1,4 +1,6 @@
 <script>
+    // Importiert die lokalisierten Texte der Seite.
+    import * as m from '$lib/paraglide/messages.js';
     // Importiert die Funktion zur Auflösung interner Routen.
     import { resolve } from '$app/paths';
     import { Trash2, MapPin, Upload, CalendarDays } from 'lucide-svelte';
