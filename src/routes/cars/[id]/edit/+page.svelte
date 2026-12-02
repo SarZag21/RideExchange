@@ -148,14 +148,14 @@
     <form method="POST" action="?/saveCar" class="grid grid-cols-1 gap-5 md:grid-cols-2">
         <!-- Zeigt die aktuelle Fahrzeugmarke an. -->
         <div>
-            <label for="brand">Brand</label>
+            <label for="brand">	{m.add_car_brand()}</label>
             <input id="brand" name="brand"
                 value={data.car.brand_name}
                 class="w-full rounded-lg border p-3" />
         </div>
         <!-- Zeigt das aktuelle Fahrzeugmodell an. -->
         <div>
-            <label for="type">Model</label>
+            <label for="type">{m.add_car_model()}</label>
             <input id="type" name="type"
                 value={data.car.type}
                 class="w-full rounded-lg border p-3" />
@@ -163,14 +163,14 @@
 
         <!-- Zeigt das aktuelle Baujahr an. -->
         <div>
-            <label for="production_year">Production Year</label>
+            <label for="production_year">{m.add_car_year()}</label>
             <input id="production_year" name="production_year"
                 type="number" value={data.car.production_year}
                 class="w-full rounded-lg border p-3" />
         </div>
         <!-- Zeigt die aktuelle Fahrzeugfarbe an. -->
         <div>
-            <label for="color">Color</label>
+            <label for="color">{m.add_car_color()}</label>
             <input id="color" name="color"
                 value={data.car.color}
                 class="w-full rounded-lg border p-3" />
@@ -178,7 +178,7 @@
 
         <!-- Zeigt die aktuelle Anzahl der Sitzplätze an. -->
         <div>
-            <label for="number_of_seats">Number of Seats</label>
+            <label for="number_of_seats">{m.add_car_seats()}</label>
             <input id="number_of_seats" name="number_of_seats"
                 type="number" min="1"
                 value={data.car.number_of_seats}
@@ -186,7 +186,7 @@
         </div>
         <!-- Zeigt den aktuellen Standort des Fahrzeugs an. -->
         <div>
-            <label for="location">Location</label>
+            <label for="location">{m.add_car_location()}</label>
             <input id="location" name="location"
                 value={data.car.location}
                 class="w-full rounded-lg border p-3" />
@@ -194,7 +194,7 @@
 
        <!-- Zeigt den Mietpreis über beide Spalten an. -->
         <div class="md:col-span-2">
-            <label for="price_per_day">Price per Day (€)</label>
+            <label for="price_per_day">	{m.add_car_price()}</label>
             <input id="price_per_day" name="price_per_day"
                 type="number" min="0.01" step="0.01"
                 value={data.car.price_per_day}
@@ -261,13 +261,13 @@
             disabled={invalidDates}
             class="rounded-lg bg-red-700 px-6 py-3 font-semibold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
-            Save Changes
+            	{m.edit_car_save()}
         </button>
             <a
                href={resolve('/cars')}
                 class="rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-700 hover:bg-gray-100"
             >
-                Cancel
+               	{m.edit_car_cancel()}
             </a>
         </div>
     </form>
