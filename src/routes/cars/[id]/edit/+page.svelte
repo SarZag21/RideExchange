@@ -22,12 +22,12 @@
 </script>
 
 <svelte:head>
-    <title>Edit Car</title>
+    <title>{m.cars_edit()}</title>
 </svelte:head>
 
 <!-- Erstellt den Hauptbereich der Bearbeitungsseite. -->
 <div class="mx-auto max-w-7xl px-6 py-10">
-    <h1 class="mb-6 text-3xl font-bold">Edit Car</h1>
+    <h1 class="mb-6 text-3xl font-bold">{m.cars_edit()}</h1>
 
     <!-- Erstellt ein responsives Layout mit zwei Spalten. -->
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -40,13 +40,13 @@
             {#if data.images.length > 0}
                 <img
                     src={data.images[0].image_url}
-                    alt="Vehicle preview"
+                    alt={m.add_car_preview()}
                     class="h-64 w-full rounded-xl object-cover"
                 />
             {:else}
                 <!-- Zeigt einen Hinweis, wenn kein Bild vorhanden ist. -->
                 <div class="flex h-64 items-center justify-center rounded-xl bg-gray-100">
-                    <p class="text-sm text-gray-500">No photo available</p>
+                    <p class="text-sm text-gray-500">{m.cars_no_image()}</p>
                 </div>
             {/if}
             <!-- Zeigt den Namen des Fahrzeugs an. -->
@@ -56,7 +56,7 @@
 
             <!-- Zeigt Baujahr und Sitzplätze an. -->
             <p class="mt-2 text-sm text-gray-600">
-                {data.car.production_year} · {data.car.number_of_seats} Seats
+                {data.car.production_year} · {data.car.number_of_seats} {m.cars_seats()}
             </p>
             <!-- Zeigt den Standort mit einem Symbol an. -->
             <p class="mt-3 flex items-center gap-2 text-sm text-gray-600">
@@ -68,7 +68,7 @@
                 <span class="text-2xl font-bold text-red-700">
                     € {Number(data.car.price_per_day).toFixed(2)}
                 </span>
-                <span class="text-sm text-gray-600"> / day</span>
+                <span class="text-sm text-gray-600">{m.cars_per_day()}</span>
             </div>
             </div>
 
@@ -76,13 +76,12 @@
             <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 p-6">
                 <div class="mb-3 flex items-center gap-2 text-red-700">
                     <Trash2 size={22} />
-                    <h2 class="text-lg font-semibold">Delete Vehicle</h2>
+                    <h2 class="text-lg font-semibold">{m.edit_car_delete()}</h2>
                 </div>
 
                 <!-- Informiert den Benutzer über das endgültige Löschen. -->
                 <p class="mb-4 text-sm text-gray-600">
-                    Permanently remove this car from RideExchange.
-                    This action cannot be undone.
+                {m.edit_car_delete_description()}
                 </p>
 
                 <!-- Erstellt den Button zum Löschen des Fahrzeugs. -->
@@ -92,7 +91,7 @@
                     class="flex w-full items-center justify-center gap-2 rounded-lg border border-red-600 px-4 py-3 font-semibold text-red-700 transition-colors hover:bg-red-100"
                 >
                     <Trash2 size={18} />
-                    Delete Vehicle
+                    	{m.edit_car_delete()}
                 </button>
                 <!-- Zeigt Fehlermeldungen beim Löschen des Fahrzeugs an. -->
                 {#if form?.deleteError}
@@ -107,7 +106,7 @@
                 {#if showDeleteConfirmation}
                     <div class="mt-4 rounded-lg border border-red-200 bg-white p-4">
                         <p class="text-sm font-medium text-gray-900">
-                            Are you sure you want to delete this vehicle?
+                         	{m.edit_car_delete_confirmation()}
                         </p>
                       <div class="mt-3 flex gap-2">
                         <!-- Sendet die Löschanfrage an den Server. -->
@@ -116,7 +115,7 @@
                                 type="submit"
                                 class="rounded-lg bg-red-700 px-3 py-2 text-sm text-white hover:bg-red-800"
                             >
-                                Confirm Delete
+                             	{m.edit_car_confirm_delete()}
                             </button>
                         </form>
 
@@ -126,7 +125,7 @@
                             onclick={() => showDeleteConfirmation = false}
                             class="rounded-lg border px-3 py-2 text-sm"
                         >
-                            Cancel
+                       	{m.edit_car_cancel()}
                         </button>
                     </div>
                     </div>
@@ -141,7 +140,7 @@
 
             <!-- Zeigt die Überschrift der Fahrzeugdaten an. -->
             <h2 class="mb-6 border-b border-gray-200 pb-4 text-xl font-bold text-gray-900">
-                Vehicle Information
+                	{m.edit_car_information()}
             </h2>
 
       
