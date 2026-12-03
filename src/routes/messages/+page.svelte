@@ -1,5 +1,8 @@
 
 <script>
+    // Imports the messaging functions from the paraglide library.
+    import * as m from '$lib/paraglide/messages.js';
+
     // Imports the account sidebar.
     import Sidebar from '$lib/components/sidebar.svelte';
 
