@@ -1,7 +1,28 @@
 
 <script>
-    // Imports the messaging functions from the paraglide library.
-    import * as m from '$lib/paraglide/messages.js';
+    import { messages_page_title } from '$lib/paraglide/messages/messages_page_title.js';
+import { messages_title } from '$lib/paraglide/messages/messages_title.js';
+import { messages_subtitle } from '$lib/paraglide/messages/messages_subtitle.js';
+import { messages_conversations } from '$lib/paraglide/messages/messages_conversations.js';
+import { messages_new_chat } from '$lib/paraglide/messages/messages_new_chat.js';
+import { messages_select_user } from '$lib/paraglide/messages/messages_select_user.js';
+import { messages_start } from '$lib/paraglide/messages/messages_start.js';
+import { messages_empty } from '$lib/paraglide/messages/messages_empty.js';
+import { messages_start_chatting } from '$lib/paraglide/messages/messages_start_chatting.js';
+import { messages_conversation } from '$lib/paraglide/messages/messages_conversation.js';
+import { messages_profile_alt } from '$lib/paraglide/messages/messages_profile_alt.js';
+import { messages_no_messages } from '$lib/paraglide/messages/messages_no_messages.js';
+import { messages_first } from '$lib/paraglide/messages/messages_first.js';
+import { messages_placeholder } from '$lib/paraglide/messages/messages_placeholder.js';
+import { messages_send } from '$lib/paraglide/messages/messages_send.js';
+import { messages_empty_title } from '$lib/paraglide/messages/messages_empty_title.js';
+import { messages_empty_description } from '$lib/paraglide/messages/messages_empty_description.js';
+import { messages_error_invalid_user } from '$lib/paraglide/messages/messages_error_invalid_user.js';
+import { messages_error_user_not_found } from '$lib/paraglide/messages/messages_error_user_not_found.js';
+import { messages_error_start_failed } from '$lib/paraglide/messages/messages_error_start_failed.js';
+import { messages_error_empty } from '$lib/paraglide/messages/messages_error_empty.js';
+import { messages_error_too_long } from '$lib/paraglide/messages/messages_error_too_long.js';
+import { messages_error_no_access } from '$lib/paraglide/messages/messages_error_no_access.js';
 
     // Imports the account sidebar.
     import Sidebar from '$lib/components/sidebar.svelte';
