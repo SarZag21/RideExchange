@@ -139,23 +139,24 @@ export const actions = {
         // Speichert die ID der Automarke.
         const brandId = result.insertId;
 
-        // Speichert das Auto in der Datenbank.
-        const [carResult] = await pool.execute(
-            `INSERT INTO autos
-            (color, production_year, type, number_of_seats, user_id, price_per_day, location, brand_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-             [
-                carColor,
-                year,
-                modelName,
-                seats,
-                locals.user.id,
-                price,
-                carLocation,
-                brandId
-
-            ]
-        );
+    // Speichert das Auto inklusive Verfügbarkeitszeitraum in der Datenbank.
+    const [carResult] = await pool.execute(
+        `INSERT INTO autos
+        (color, production_year, type, number_of_seats, user_id, price_per_day, location, brand_id, available_from, available_until)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+            carColor,
+            year,
+            modelName,
+            seats,
+            locals.user.id,
+            price,
+            carLocation,
+            brandId,
+            availableFrom,
+            availableUntil
+        ]
+    );
         // Speichert die ID des neu hinzugefügten Autos.
         const carId = carResult.insertId;
 
