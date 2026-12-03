@@ -4,7 +4,6 @@ import pool from '$lib/server/database.js';
 import { put, del } from '@vercel/blob';
 // Liest den Blob-Token auf dem Server.
 import { BLOB_READ_WRITE_TOKEN } from '$env/static/private';
-
 // Verarbeitet das Formular zum Hinzufügen eines Autos.
 export const actions = {
     default: async ({ request, locals }) => {
@@ -24,6 +23,9 @@ export const actions = {
         const number_of_seats = formData.get('number_of_seats');
         const location = formData.get('location');
         const price_per_day = formData.get('price_per_day');
+        // Liest den Verfügbarkeitszeitraum aus dem Formular.
+        const availableFrom = formData.get('available_from');
+        const availableUntil = formData.get('available_until');
 
         // Liest alle ausgewählten Autobilder aus dem Formular.
         const images = formData.getAll('car_images').filter(
@@ -66,6 +68,29 @@ export const actions = {
         ) {
             return fail(400, {
                 error: 'Please fill in all fields.'
+            });
+        }
+
+        // Prüft das Datumsformat und die Gültigkeit des Datums.
+        function isValidDate(value) {
+            if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+                return false;
+            }
+
+            const date = new Date(`${value}T00:00:00Z`);
+            return !Number.isNaN(date.getTime()) &&
+                date.toISOString().slice(0, 10) === value &&
+                value >= '1000-01-01';
+        }
+
+        // Prüft, ob der Verfügbarkeitszeitraum gültig ist.
+        if (
+            !isValidDate(availableFrom) ||
+            !isValidDate(availableUntil) ||
+            availableUntil < availableFrom
+        ) {
+            return fail(400, {
+                error: 'Please enter a valid availability period.'
             });
         }
 
