@@ -326,16 +326,18 @@ deleteCar: async ({ locals, params }) => {
         // Speichert die ID der ausgewählten Marke.
         const brandId = brandResult.insertId;
 
-        // Aktualisiert die Fahrzeugdaten in der Datenbank.
+    // Aktualisiert die Fahrzeugdaten inklusive Verfügbarkeitszeitraum.
         await pool.execute(
             `UPDATE autos
-             SET brand_id = ?, type = ?, production_year = ?,
-                 color = ?, number_of_seats = ?, location = ?,
-                 price_per_day = ?
-             WHERE id = ? AND user_id = ?`,
+            SET brand_id = ?, type = ?, production_year = ?,
+                color = ?, number_of_seats = ?, location = ?,
+                price_per_day = ?, available_from = ?, available_until = ?
+            WHERE id = ? AND user_id = ?`,
             [
                 brandId, type, productionYear, color,
-                seats, location, price, params.id, locals.user.id
+                seats, location, price,
+                availableFrom, availableUntil,
+                params.id, locals.user.id
             ]
         );
         
