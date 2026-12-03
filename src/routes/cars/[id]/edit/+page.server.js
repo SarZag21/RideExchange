@@ -50,7 +50,7 @@ deleteCar: async ({ locals, params }) => {
 
     const connection = await pool.getConnection();
     // Speichert die Bild-URLs für die spätere Löschung aus Vercel Blob.
-    let imageUrls = [];
+    let imageUrls;
 
     try {
         // Startet eine Datenbanktransaktion.
@@ -301,7 +301,7 @@ deleteCar: async ({ locals, params }) => {
                 message: 'Please enter a valid availability period.'
             });
         }
-        
+
         // Prüft, ob das Fahrzeug dem angemeldeten Benutzer gehört.
         const [cars] = await pool.execute(
             `SELECT id FROM autos
