@@ -1,29 +1,6 @@
 
 <script>
-    import { messages_page_title } from '$lib/paraglide/messages/messages_page_title.js';
-import { messages_title } from '$lib/paraglide/messages/messages_title.js';
-import { messages_subtitle } from '$lib/paraglide/messages/messages_subtitle.js';
-import { messages_conversations } from '$lib/paraglide/messages/messages_conversations.js';
-import { messages_new_chat } from '$lib/paraglide/messages/messages_new_chat.js';
-import { messages_select_user } from '$lib/paraglide/messages/messages_select_user.js';
-import { messages_start } from '$lib/paraglide/messages/messages_start.js';
-import { messages_empty } from '$lib/paraglide/messages/messages_empty.js';
-import { messages_start_chatting } from '$lib/paraglide/messages/messages_start_chatting.js';
-import { messages_conversation } from '$lib/paraglide/messages/messages_conversation.js';
-import { messages_profile_alt } from '$lib/paraglide/messages/messages_profile_alt.js';
-import { messages_no_messages } from '$lib/paraglide/messages/messages_no_messages.js';
-import { messages_first } from '$lib/paraglide/messages/messages_first.js';
-import { messages_placeholder } from '$lib/paraglide/messages/messages_placeholder.js';
-import { messages_send } from '$lib/paraglide/messages/messages_send.js';
-import { messages_empty_title } from '$lib/paraglide/messages/messages_empty_title.js';
-import { messages_empty_description } from '$lib/paraglide/messages/messages_empty_description.js';
-import { messages_error_invalid_user } from '$lib/paraglide/messages/messages_error_invalid_user.js';
-import { messages_error_user_not_found } from '$lib/paraglide/messages/messages_error_user_not_found.js';
-import { messages_error_start_failed } from '$lib/paraglide/messages/messages_error_start_failed.js';
-import { messages_error_empty } from '$lib/paraglide/messages/messages_error_empty.js';
-import { messages_error_too_long } from '$lib/paraglide/messages/messages_error_too_long.js';
-import { messages_error_no_access } from '$lib/paraglide/messages/messages_error_no_access.js';
-
+import * as m from '$lib/paraglide/messages.js';
     // Imports the account sidebar.
     import Sidebar from '$lib/components/sidebar.svelte';
 
@@ -38,7 +15,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
 </script>
 
 <svelte:head>
-    <title>Messages | RideExchange</title>
+    <title>{m.messages_title()} | RideExchange</title>
 </svelte:head>
 
 <!-- Creates the main account layout. -->
@@ -54,11 +31,11 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
 
             <!-- Page heading. -->
             <h1 class="text-3xl font-bold text-gray-900">
-                Messages
+                {m.messages_title()}
             </h1>
 
             <p class="mt-2 text-gray-600">
-                Communicate with car owners and renters.
+                {m.messages_subtitle()}
             </p>
 
             <!-- Main chat layout with conversations and messages. -->
@@ -73,7 +50,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                     <div class="border-b border-gray-200 p-5">
 
                         <h2 class="text-lg font-semibold text-gray-900">
-                            Your conversations
+                            {m.messages_conversations()}
                         </h2>
 
                         <!-- Form to start a conversation with another user. -->
@@ -86,7 +63,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                 for="receiverId"
                                 class="block text-sm font-medium text-gray-700"
                             >
-                                Start a new chat
+                                {m.messages_new_chat()}
                             </label>
 
                             <!-- Selects the user who should receive the message. -->
@@ -98,7 +75,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                     px-3 py-2 text-sm"
                             >
                                 <option value="">
-                                    Select a user
+                                    {m.messages_select_user()}
                                 </option>
 
                                 {#each data.users as user}
@@ -115,14 +92,18 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                     text-sm font-medium text-white
                                     transition hover:bg-red-800"
                             >
-                                Start conversation
+                                {m.messages_start()}
                             </button>
                         </form>
 
                         <!-- Displays an error if a conversation cannot be started. -->
                         {#if form?.startError}
                             <p class="mt-3 text-sm text-red-700">
-                                {form.startError}
+                                {form.startError === 'invalidUser'
+                                    ? m.messages_error_invalid_user()
+                                    : form.startError === 'userNotFound'
+                                        ? m.messages_error_user_not_found()
+                                        : m.messages_error_start_failed()}
                             </p>
                         {/if}
                     </div>
@@ -132,7 +113,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
 
                         {#if data.conversations.length === 0}
                             <div class="p-6 text-center text-sm text-gray-500">
-                                You don't have any conversations yet.
+                                {m.messages_empty()}
                             </div>
                         {:else}
                             {#each data.conversations as conversation}
@@ -172,7 +153,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
 
                                         <p class="mt-1 truncate text-sm text-gray-500">
                                             {conversation.last_message
-                                                ?? 'Start chatting'}
+                                                ?? m.messages_start_chatting()}
                                         </p>
                                     </div>
                                 </a>
@@ -212,7 +193,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                 </h2>
 
                                 <p class="text-sm text-gray-500">
-                                    RideExchange conversation
+                                    {m.messages_conversation()}
                                 </p>
                             </div>
                         </div>
@@ -227,11 +208,11 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                     <MessageSquare size={40} />
 
                                     <p class="mt-3">
-                                        No messages yet.
+                                        {m.messages_no_messages()}
                                     </p>
 
                                     <p class="text-sm">
-                                        Send the first message!
+                                        {m.messages_first()}
                                     </p>
                                 </div>
                             {:else}
@@ -285,7 +266,11 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                         <!-- Displays message validation errors. -->
                         {#if form?.messageError}
                             <p class="px-5 text-sm text-red-700">
-                                {form.messageError}
+                                {form.messageError === 'emptyMessage'
+                                    ? m.messages_error_empty()
+                                    : form.messageError === 'messageTooLong'
+                                        ? m.messages_error_too_long()
+                                        : m.messages_error_no_access()}
                             </p>
                         {/if}
 
@@ -311,7 +296,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                 required
                                 maxlength="2000"
                                 rows="2"
-                                placeholder="Write your message..."
+                                placeholder={m.messages_placeholder()}
                                 class="max-h-32 min-h-12 flex-1 resize-y
                                     rounded-xl border border-gray-300
                                     px-4 py-3 text-sm outline-none
@@ -326,7 +311,7 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                                     items-center justify-center rounded-xl
                                     bg-red-700 text-white transition
                                     hover:bg-red-800"
-                                aria-label="Send message"
+                                aria-label={m.messages_send()}
                             >
                                 <Send size={20} />
                             </button>
@@ -345,12 +330,11 @@ import { messages_error_no_access } from '$lib/paraglide/messages/messages_error
                             </div>
 
                             <h2 class="mt-5 text-xl font-semibold text-gray-900">
-                                Your messages
+                                {m.messages_empty_title()}
                             </h2>
 
                             <p class="mt-2 max-w-sm text-gray-500">
-                                Select a conversation or start a new chat
-                                with another RideExchange user.
+                                {m.messages_empty_description()}
                             </p>
                         </div>
 

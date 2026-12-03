@@ -195,5 +195,27 @@
   "edit_car_delete": "Delete Vehicle",
   "edit_car_delete_description": "Permanently remove this car from RideExchange. This action cannot be undone.",
   "edit_car_delete_confirmation": "Are you sure you want to delete this vehicle?",
-  "edit_car_confirm_delete": "Confirm Delete"
+  "edit_car_confirm_delete": "Confirm Delete",
+
+  "messages_title": "Messages",
+"messages_subtitle": "Communicate with car owners and renters.",
+"messages_conversations": "Your conversations",
+"messages_new_chat": "Start a new chat",
+"messages_select_user": "Select a user",
+"messages_start": "Start conversation",
+"messages_empty": "You don't have any conversations yet.",
+"messages_start_chatting": "Start chatting",
+"messages_conversation": "RideExchange conversation",
+"messages_no_messages": "No messages yet.",
+"messages_first": "Send the first message!",
+"messages_placeholder": "Write your message...",
+"messages_send": "Send message",
+"messages_empty_title": "Your messages",
+"messages_empty_description": "Select a conversation or start a new chat with another RideExchange user.",
+"messages_error_user": "Please select a valid user.",
+"messages_error_not_found": "User not found.",
+"messages_error_start": "Could not start the conversation.",
+"messages_error_empty": "Please enter a message.",
+"messages_error_length": "The message cannot exceed 2000 characters.",
+"messages_error_access": "You do not have access to this conversation."
 }

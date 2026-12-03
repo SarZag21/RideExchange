@@ -208,5 +208,27 @@
   "edit_car_delete": "Fshi makinën",
   "edit_car_delete_description": "Hiqe përgjithmonë këtë makinë nga RideExchange. Ky veprim nuk mund të zhbëhet.",
   "edit_car_delete_confirmation": "Je i sigurt që dëshiron ta fshish këtë makinë?",
-  "edit_car_confirm_delete": "Konfirmo fshirjen"
+  "edit_car_confirm_delete": "Konfirmo fshirjen",
+  "messages_title": "Mesazhet",
+"messages_subtitle": "Komuniko me pronarët e makinave dhe qiramarrësit.",
+"messages_conversations": "Bisedat e tua",
+"messages_new_chat": "Fillo një bisedë të re",
+"messages_select_user": "Zgjidh një përdorues",
+"messages_start": "Fillo bisedën",
+"messages_empty": "Nuk ke ende asnjë bisedë.",
+"messages_start_chatting": "Fillo bisedën",
+"messages_conversation": "Bisedë në RideExchange",
+"messages_no_messages": "Ende nuk ka mesazhe.",
+"messages_first": "Dërgo mesazhin e parë!",
+"messages_placeholder": "Shkruaj mesazhin tënd...",
+"messages_send": "Dërgo mesazhin",
+"messages_empty_title": "Mesazhet e tua",
+"messages_empty_description": "Zgjidh një bisedë ose fillo një bisedë të re me një përdorues tjetër të RideExchange.",
+"messages_error_user": "Të lutem zgjidh një përdorues të vlefshëm.",
+"messages_error_not_found": "Përdoruesi nuk u gjet.",
+"messages_error_start": "Biseda nuk mund të fillohej.",
+"messages_error_empty": "Të lutem shkruaj një mesazh.",
+"messages_error_length": "Mesazhi nuk mund të jetë më i gjatë se 2000 karaktere.",
+"messages_error_access": "Nuk ke qasje në këtë bisedë."
+
 }

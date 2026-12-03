@@ -138,7 +138,7 @@ export const actions = {
         // Checks whether the selected receiver is valid.
         if (!receiverId || receiverId === currentUserId) {
             return fail(400, {
-                startError: 'Please select a valid user.'
+                startError: 'invalidUser'
             });
         }
 
@@ -150,7 +150,7 @@ export const actions = {
 
         if (receiver.length === 0) {
             return fail(404, {
-                startError: 'User not found.'
+                startError: 'userNotFound'
             });
         }
 
@@ -228,7 +228,7 @@ export const actions = {
             console.error('Conversation creation error:', error);
 
             return fail(500, {
-                startError: 'Could not start the conversation.'
+                startError: 'startFailed'
             });
         } finally {
             // Releases the connection back to the pool.
@@ -260,14 +260,14 @@ export const actions = {
         // Checks whether the message is empty.
         if (!messageText) {
             return fail(400, {
-                messageError: 'Please enter a message.'
+                messageError: 'emptyMessage'
             });
         }
 
         // Prevents messages that are too long.
         if (messageText.length > 2000) {
             return fail(400, {
-                messageError: 'The message cannot exceed 2000 characters.'
+                messageError: 'messageTooLong'
             });
         }
 
@@ -283,7 +283,7 @@ export const actions = {
         // Stops users from sending messages to unauthorized chats.
         if (membership.length === 0) {
             return fail(403, {
-                messageError: 'You do not have access to this conversation.'
+                messageError: 'noAccess'
             });
         }
 

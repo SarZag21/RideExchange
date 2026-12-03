@@ -195,7 +195,29 @@
   "edit_car_delete": "Fahrzeug löschen",
   "edit_car_delete_description": "Entferne dieses Fahrzeug dauerhaft von RideExchange. Diese Aktion kann nicht rückgängig gemacht werden.",
   "edit_car_delete_confirmation": "Möchtest du dieses Fahrzeug wirklich löschen?",
-  "edit_car_confirm_delete": "Löschen bestätigen"
+  "edit_car_confirm_delete": "Löschen bestätigen",
+
+  "messages_title": "Nachrichten",
+"messages_subtitle": "Kommuniziere mit Autobesitzern und Mietern.",
+"messages_conversations": "Deine Unterhaltungen",
+"messages_new_chat": "Neuen Chat starten",
+"messages_select_user": "Benutzer auswählen",
+"messages_start": "Unterhaltung starten",
+"messages_empty": "Du hast noch keine Unterhaltungen.",
+"messages_start_chatting": "Chat starten",
+"messages_conversation": "RideExchange-Unterhaltung",
+"messages_no_messages": "Noch keine Nachrichten.",
+"messages_first": "Sende die erste Nachricht!",
+"messages_placeholder": "Schreibe deine Nachricht...",
+"messages_send": "Nachricht senden",
+"messages_empty_title": "Deine Nachrichten",
+"messages_empty_description": "Wähle eine Unterhaltung aus oder starte einen neuen Chat mit einem anderen RideExchange-Benutzer.",
+"messages_error_user": "Bitte wähle einen gültigen Benutzer aus.",
+"messages_error_not_found": "Benutzer nicht gefunden.",
+"messages_error_start": "Die Unterhaltung konnte nicht gestartet werden.",
+"messages_error_empty": "Bitte gib eine Nachricht ein.",
+"messages_error_length": "Die Nachricht darf maximal 2000 Zeichen enthalten.",
+"messages_error_access": "Du hast keinen Zugriff auf diese Unterhaltung."
 }
 
 
