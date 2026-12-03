@@ -265,6 +265,10 @@ deleteCar: async ({ locals, params }) => {
         const seats = Number(formData.get('number_of_seats'));
         const location = String(formData.get('location') ?? '').trim();
         const price = Number(formData.get('price_per_day'));
+        // Liest den bearbeiteten Verfügbarkeitszeitraum.
+        const availableFrom = formData.get('available_from');
+        const availableUntil = formData.get('available_until');
+
 
         // Prüft, ob alle Eingaben gültig sind.
         if (!brand || !type || !color || !location ||
@@ -274,6 +278,30 @@ deleteCar: async ({ locals, params }) => {
             !Number.isFinite(price) || price <= 0) {
             return fail(400, { message: 'Invalid car details' });
         }
+
+        // Prüft das Datumsformat und die Gültigkeit des Datums.
+        function isValidDate(value) {
+            if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+                return false;
+            }
+
+            const date = new Date(`${value}T00:00:00Z`);
+            return !Number.isNaN(date.getTime()) &&
+                date.toISOString().slice(0, 10) === value &&
+                value >= '1000-01-01';
+        }
+
+        // Prüft, ob der Verfügbarkeitszeitraum gültig ist.
+        if (
+            !isValidDate(availableFrom) ||
+            !isValidDate(availableUntil) ||
+            availableUntil < availableFrom
+        ) {
+            return fail(400, {
+                message: 'Please enter a valid availability period.'
+            });
+        }
+        
         // Prüft, ob das Fahrzeug dem angemeldeten Benutzer gehört.
         const [cars] = await pool.execute(
             `SELECT id FROM autos
