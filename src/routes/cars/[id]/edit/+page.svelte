@@ -8,9 +8,14 @@
     let { data, form } = $props();
     
 
-    // Speichert die ausgewählten Verfügbarkeitsdaten.
+    // Speichert die vorhandenen Verfügbarkeitsdaten.
     let availableFrom = $state('');
     let availableUntil = $state('');
+    // Übernimmt die gespeicherten Daten des Fahrzeugs.
+    $effect(() => {
+        availableFrom = data.car.available_from_input ?? '';
+        availableUntil = data.car.available_until_input ?? '';
+    });
 
     // Prüft, ob das Enddatum vor dem Startdatum liegt.
     let invalidDates = $derived(

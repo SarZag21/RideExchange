@@ -11,12 +11,14 @@ export async function load({ params, locals }) {
         redirect(303, '/login');
     }
 
-    // Sucht das Auto anhand der ID und des Besitzers.
+    // Lädt das Fahrzeug mit formatierten Verfügbarkeitsdaten.
     const [cars] = await pool.execute(
-        `SELECT autos.*, brands.name AS brand_name
-         FROM autos
-         JOIN brands ON autos.brand_id = brands.id
-         WHERE autos.id = ? AND autos.user_id = ?`,
+        `SELECT autos.*, brands.name AS brand_name,
+        DATE_FORMAT(autos.available_from, '%Y-%m-%d') AS available_from_input,
+        DATE_FORMAT(autos.available_until, '%Y-%m-%d') AS available_until_input
+        FROM autos
+        JOIN brands ON autos.brand_id = brands.id
+        WHERE autos.id = ? AND autos.user_id = ?`,
         [params.id, locals.user.id]
     );
 
