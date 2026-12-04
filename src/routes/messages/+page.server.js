@@ -44,10 +44,23 @@ export async function load({ locals, url }) {
             ON cm.conversation_id = c.id
         LEFT JOIN messages m
             ON m.conversation_id = c.id
-        WHERE cm.user_id = ?
+        WHERE WHERE cm.user_id = ?
+        AND EXISTS (
+            SELECT 1
+            FROM conversation_members cm2
+            JOIN bookings b
+                ON (
+                    (b.renter_id = ? AND b.rentee_id = cm2.user_id)
+                    OR
+                    (b.rentee_id = ? AND b.renter_id = cm2.user_id)
+                )
+            WHERE cm2.conversation_id = c.id
+            AND cm2.user_id != ?
+            AND b.start_date <= CURRENT_DATE()
+        )
         GROUP BY c.id
         ORDER BY last_message_date DESC`,
-        [userId, userId, userId]
+        [userId, userId, userId, userId, userId, userId]
     );
 
   
