@@ -12,56 +12,56 @@ export async function load({ locals, url }) {
     const userId = locals.user.id;
 
     // Gets all conversations belonging to the current user.
-    const [conversations] = await pool.execute(
-        `SELECT
-            c.id,
-            MAX(m.created_at) AS last_message_date,
-            (
-                SELECT m2.message_text
-                FROM messages m2
-                WHERE m2.conversation_id = c.id
-                ORDER BY m2.created_at DESC, m2.id DESC
-                LIMIT 1
-            ) AS last_message,
-            (
-                SELECT u2.username
-                FROM conversation_members cm2
-                JOIN users u2 ON u2.id = cm2.user_id
-                WHERE cm2.conversation_id = c.id
-                AND cm2.user_id != ?
-                LIMIT 1
-            ) AS other_username,
-            (
-                SELECT u2.profile_image
-                FROM conversation_members cm2
-                JOIN users u2 ON u2.id = cm2.user_id
-                WHERE cm2.conversation_id = c.id
-                AND cm2.user_id != ?
-                LIMIT 1
-            ) AS other_profile_image
-        FROM conversations c
-        JOIN conversation_members cm
-            ON cm.conversation_id = c.id
-        LEFT JOIN messages m
-            ON m.conversation_id = c.id
-        WHERE WHERE cm.user_id = ?
-        AND EXISTS (
-            SELECT 1
+const [conversations] = await pool.execute(
+    `SELECT
+        c.id,
+        MAX(m.created_at) AS last_message_date,
+        (
+            SELECT m2.message_text
+            FROM messages m2
+            WHERE m2.conversation_id = c.id
+            ORDER BY m2.created_at DESC, m2.id DESC
+            LIMIT 1
+        ) AS last_message,
+        (
+            SELECT u2.username
             FROM conversation_members cm2
-            JOIN bookings b
-                ON (
-                    (b.renter_id = ? AND b.rentee_id = cm2.user_id)
-                    OR
-                    (b.rentee_id = ? AND b.renter_id = cm2.user_id)
-                )
+            JOIN users u2 ON u2.id = cm2.user_id
             WHERE cm2.conversation_id = c.id
             AND cm2.user_id != ?
-            AND b.start_date <= CURRENT_DATE()
-        )
-        GROUP BY c.id
-        ORDER BY last_message_date DESC`,
-        [userId, userId, userId, userId, userId, userId]
-    );
+            LIMIT 1
+        ) AS other_username,
+        (
+            SELECT u2.profile_image
+            FROM conversation_members cm2
+            JOIN users u2 ON u2.id = cm2.user_id
+            WHERE cm2.conversation_id = c.id
+            AND cm2.user_id != ?
+            LIMIT 1
+        ) AS other_profile_image
+    FROM conversations c
+    JOIN conversation_members cm
+        ON cm.conversation_id = c.id
+    LEFT JOIN messages m
+        ON m.conversation_id = c.id
+    WHERE cm.user_id = ?
+    AND EXISTS (
+        SELECT 1
+        FROM conversation_members cm3
+        JOIN bookings b
+            ON (
+                (b.renter_id = ? AND b.rentee_id = cm3.user_id)
+                OR
+                (b.rentee_id = ? AND b.renter_id = cm3.user_id)
+            )
+        WHERE cm3.conversation_id = c.id
+        AND cm3.user_id != ?
+        AND b.start_date <= CURRENT_DATE()
+    )
+    GROUP BY c.id
+    ORDER BY last_message_date DESC`,
+    [userId, userId, userId, userId, userId, userId]
+);
 
   
     // Gets only users who have already started a rental with the current user.
