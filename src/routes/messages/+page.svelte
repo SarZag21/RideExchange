@@ -114,14 +114,14 @@ import * as m from '$lib/paraglide/messages.js';
 
                         <!-- Displays an error if a conversation cannot be started. -->
                         {#if form?.startError}
-                            <p class="mt-3 text-sm text-red-700">
-                                {form.startError === 'invalidUser'
-                                    ? m.messages_error_invalid_user()
-                                    : form.startError === 'userNotFound'
-                                        ? m.messages_error_user_not_found()
-                                        : m.messages_error_start_failed()}
-                            </p>
-                        {/if}
+                        <p class="mt-3 text-sm text-red-700">
+                            {form.startError === 'invalidUser'
+                                ? m.messages_error_user()
+                                : form.startError === 'userNotFound'
+                                    ? m.messages_error_not_found()
+                                    : m.messages_error_start()}
+                        </p>
+                    {/if}
                     </div>
 
                     <!-- Displays all existing conversations. -->
