@@ -75,14 +75,34 @@ export async function load({ locals, url }) {
 
     // Loads messages only if a conversation was selected.
     if (selectedId) {
-        // Checks whether the current user belongs to this conversation.
-        const [membership] = await pool.execute(
-            `SELECT conversation_id
-            FROM conversation_members
-            WHERE conversation_id = ?
-            AND user_id = ?`,
-            [selectedId, userId]
-        );
+       // Checks whether the current user and the other participant
+// have a valid booking relationship.
+    const [membership] = await pool.execute(
+        `SELECT cm1.conversation_id
+        FROM conversation_members cm1
+        JOIN conversation_members cm2
+            ON cm1.conversation_id = cm2.conversation_id
+        JOIN bookings b
+            ON (
+                (b.renter_id = cm1.user_id
+                AND b.rentee_id = cm2.user_id)
+                OR
+                (b.rentee_id = cm1.user_id
+                AND b.renter_id = cm2.user_id)
+            )
+        WHERE cm1.conversation_id = ?
+        AND cm1.user_id = ?
+        AND cm2.user_id != ?
+        AND b.start_date <= CURRENT_DATE()
+        LIMIT 1`,
+        [conversationId, currentUserId, currentUserId]
+    );
+
+    if (membership.length === 0) {
+        return fail(403, {
+            messageError: 'noAccess'
+        });
+    }
 
         // Prevents access to conversations belonging to other users.
         if (membership.length > 0) {
