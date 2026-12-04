@@ -162,6 +162,26 @@ export const actions = {
             });
         }
 
+        // Checks whether the two users have a booking relationship.
+        const [booking] = await pool.execute(
+            `SELECT id
+            FROM bookings
+            WHERE (
+                (renter_id = ? AND rentee_id = ?)
+                OR
+                (rentee_id = ? AND renter_id = ?)
+            )
+            AND start_date <= CURRENT_DATE()
+            LIMIT 1`,
+            [currentUserId, receiverId, currentUserId, receiverId]
+        );
+
+        if (booking.length === 0) {
+            return fail(403, {
+                startError: 'notEligible'
+            });
+        }
+
         // Creates a database connection for the transaction.
         const connection = await pool.getConnection();
 
