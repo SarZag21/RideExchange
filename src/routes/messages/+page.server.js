@@ -50,13 +50,21 @@ export async function load({ locals, url }) {
         [userId, userId, userId]
     );
 
-    // Gets all users that the current user can start a chat with.
+  
+    // Gets only users who have already started a rental with the current user.
     const [users] = await pool.execute(
-        `SELECT id, username, profile_image
-        FROM users
-        WHERE id != ?
-        ORDER BY username ASC`,
-        [userId]
+        `SELECT DISTINCT u.id, u.username, u.profile_image
+        FROM users u
+        JOIN bookings b
+            ON (
+                (b.renter_id = ? AND b.rentee_id = u.id)
+                OR
+                (b.rentee_id = ? AND b.renter_id = u.id)
+            )
+        WHERE u.id != ?
+        AND b.start_date <= CURRENT_DATE()
+        ORDER BY u.username ASC`,
+        [userId, userId, userId]
     );
 
     // Reads the selected conversation from the URL.
