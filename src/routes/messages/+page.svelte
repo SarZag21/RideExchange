@@ -12,6 +12,13 @@ import * as m from '$lib/paraglide/messages.js';
 
     // Stores the currently selected message.
     let messageText = $state('');
+
+    // Stores the username of the selected user.
+    let selectedUsername = $state('');
+    // Finds the selected user based on the username.
+    let selectedUser = $derived(
+        data.users.find(user => user.username === selectedUsername)
+    );
 </script>
 
 <svelte:head>
@@ -67,23 +74,32 @@ import * as m from '$lib/paraglide/messages.js';
                             </label>
 
                             <!-- Selects the user who should receive the message. -->
-                            <select
-                                id="receiverId"
-                                name="receiverId"
+                            <input
+                                type="text"
+                                id="receiverUsername"
+                                list="eligibleUsers"
+                                bind:value={selectedUsername}
+                                placeholder="Search for a user..."
+                                autocomplete="off"
                                 required
                                 class="w-full rounded-lg border border-gray-300
-                                    px-3 py-2 text-sm"
-                            >
-                                <option value="">
-                                    {m.messages_select_user()}
-                                </option>
+                                    px-3 py-2 text-sm focus:border-blue-500
+                                    focus:outline-none focus:ring-1 focus:ring-blue-500"
+                            />
 
+                            <!-- Displays only users who have a booking relationship. -->
+                            <datalist id="eligibleUsers">
                                 {#each data.users as user}
-                                    <option value={user.id}>
-                                        {user.username}
-                                    </option>
+                                    <option value={user.username}></option>
                                 {/each}
-                            </select>
+                            </datalist>
+
+                            <!-- Sends the selected user's ID to the backend. -->
+                            <input
+                                type="hidden"
+                                name="receiverId"
+                                value={selectedUser?.id ?? ''}
+                            />
 
                             <!-- Starts or opens the conversation. -->
                             <button
