@@ -359,18 +359,18 @@
                     {#each data.cars as car (car.id)}
                         <article class="flex gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
 
-                            <!-- Show the car image or a placeholder. -->
-                            {#if car.url_image}
-                                <img
-                                    src={car.url_image}
-                                    alt={`${car.brand_name} ${car.type}`}
-                                    class="h-24 w-28 rounded-lg object-cover"
-                                />
-                            {:else}
-                                <div class="flex h-24 w-28 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs text-gray-400">
-                                  {m.browse_no_image()}
-                                </div>
-                            {/if}
+                            <!-- Displays the first available car image or a placeholder. -->
+                    {#if car.first_image || car.url_image}
+                        <img
+                            src={car.first_image || car.url_image}
+                            alt={`${car.brand_name} ${car.type}`}
+                            class="h-24 w-28 rounded-lg object-cover"
+                        />
+                    {:else}
+                        <div class="flex h-24 w-28 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs text-gray-400">
+                            {m.browse_no_image()}
+                        </div>
+                    {/if}
 
                             <!-- Display basic car details and a link to its location. -->
                             <div class="min-w-0 flex-1">
@@ -414,18 +414,19 @@
                 {#each data.cars as car (car.id)}
                     <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
 
-                        <!-- Show the car image or a placeholder if no image exists. -->
-                        {#if car.url_image}
-                            <img
-                                src={car.url_image}
-                                alt={`${car.brand_name} ${car.type}`}
-                                class="h-52 w-full object-cover"
-                            />
-                        {:else}
-                            <div class="flex h-52 items-center justify-center bg-gray-100 text-sm text-gray-400">
-                             {m.browse_no_image_available()}
-                            </div>
-                        {/if}
+                    
+                       <!-- Displays the first available car image or a placeholder. -->
+                {#if car.first_image || car.url_image}
+                    <img
+                        src={car.first_image || car.url_image}
+                        alt={`${car.brand_name} ${car.type}`}
+                        class="h-52 w-full object-cover"
+                    />
+                {:else}
+                    <div class="flex h-52 items-center justify-center bg-gray-100 text-sm text-gray-400">
+                        {m.browse_no_image_available()}
+                    </div>
+                {/if}
 
                         <!-- Car information displayed inside the card. -->
                         <div class="p-5">

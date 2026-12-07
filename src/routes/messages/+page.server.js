@@ -1,5 +1,6 @@
 
 import { redirect, fail } from '@sveltejs/kit';
+// Imports the database connection pool.
 import pool from '$lib/server/database.js';
 
 // Loads all conversations and the selected conversation.
@@ -8,11 +9,10 @@ export async function load({ locals, url }) {
     if (!locals.user) {
         throw redirect(303, '/login');
     }
-
     const userId = locals.user.id;
 
     // Gets all conversations belonging to the current user.
-const [conversations] = await pool.execute(
+    const [conversations] = await pool.execute(
     `SELECT
         c.id,
         MAX(m.created_at) AS last_message_date,
@@ -88,8 +88,8 @@ const [conversations] = await pool.execute(
 
     // Loads messages only if a conversation was selected.
     if (selectedId) {
-       // Checks whether the current user and the other participant
-// have a valid booking relationship.
+    // Checks whether the current user and the other participant
+    // have a valid booking relationship.
     const [membership] = await pool.execute(
         `SELECT cm1.conversation_id
         FROM conversation_members cm1
@@ -111,12 +111,12 @@ const [conversations] = await pool.execute(
         [conversationId, currentUserId, currentUserId]
     );
 
+    // Stops users from accessing conversations they don't belong to.
     if (membership.length === 0) {
         return fail(403, {
             messageError: 'noAccess'
         });
     }
-
         // Prevents access to conversations belonging to other users.
         if (membership.length > 0) {
             // Gets the other participant of the selected conversation.
