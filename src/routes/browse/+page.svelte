@@ -251,6 +251,33 @@
                             class="w-full rounded-lg border-gray-300"
                         />
                     </div>
+                    <!-- Filters vehicles by the pickup date. -->
+            <div>
+                <label for="startDate" class="mb-1 block text-sm font-medium text-gray-700">
+                    {m.browse_pickup_date()}
+                </label>
+                <input
+                    id="startDate"
+                    name="startDate"
+                    type="date"
+                    value={data.filters.startDate}
+                    class="w-full rounded-lg border-gray-300"
+                />
+            </div>
+
+            <!-- Filters vehicles by the return date. -->
+            <div>
+                <label for="endDate" class="mb-1 block text-sm font-medium text-gray-700">
+                    {m.browse_return_date()}
+                </label>
+                <input
+                    id="endDate"
+                    name="endDate"
+                    type="date"
+                    value={data.filters.endDate}
+                    class="w-full rounded-lg border-gray-300"
+                />
+            </div>
 
                     <!-- Choose how the results are sorted. -->
                     <div>

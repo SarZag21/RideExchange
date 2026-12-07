@@ -217,7 +217,9 @@
 "messages_error_start": "Die Unterhaltung konnte nicht gestartet werden.",
 "messages_error_empty": "Bitte gib eine Nachricht ein.",
 "messages_error_length": "Die Nachricht darf maximal 2000 Zeichen enthalten.",
-"messages_error_access": "Du hast keinen Zugriff auf diese Unterhaltung."
+"messages_error_access": "Du hast keinen Zugriff auf diese Unterhaltung.",
+"browse_pickup_date": "Abholdatum",
+"browse_return_date": "Rückgabedatum"
 }
 
 

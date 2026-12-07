@@ -217,5 +217,7 @@
 "messages_error_start": "Could not start the conversation.",
 "messages_error_empty": "Please enter a message.",
 "messages_error_length": "The message cannot exceed 2000 characters.",
-"messages_error_access": "You do not have access to this conversation."
+"messages_error_access": "You do not have access to this conversation.",
+"browse_pickup_date": "Pickup date",
+"browse_return_date": "Return date"
 }

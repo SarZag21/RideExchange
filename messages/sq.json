@@ -229,6 +229,8 @@
 "messages_error_start": "Biseda nuk mund të fillohej.",
 "messages_error_empty": "Të lutem shkruaj një mesazh.",
 "messages_error_length": "Mesazhi nuk mund të jetë më i gjatë se 2000 karaktere.",
-"messages_error_access": "Nuk ke qasje në këtë bisedë."
+"messages_error_access": "Nuk ke qasje në këtë bisedë.",
+"browse_pickup_date": "Data e marrjes",
+"browse_return_date": "Data e kthimit"
 
 }
