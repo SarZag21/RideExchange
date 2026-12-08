@@ -368,7 +368,10 @@
                 <!-- Display matching cars next to the map. -->
                 <div class="space-y-3">
                     {#each data.cars as car (car.id)}
-                        <article class="flex gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                    
+             <article
+                id={`vehicle-${car.id}`}
+                class="flex gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300">
 
                             <!-- Displays the first available car image or a placeholder. -->
                     {#if car.first_image || car.url_image}

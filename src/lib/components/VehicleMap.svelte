@@ -95,16 +95,30 @@
                 iconAnchor: [40, 16]
             });
 
-            // Creates the popup using safe text content.
-            const popup = document.createElement('div');
-            popup.textContent = `${car.brand_name} ${car.type} – ${car.location}`;
-
             // Adds the marker to the vehicle marker layer.
             leaflet.marker(coordinates, {
                 icon: priceIcon
             })
                 .addTo(markerLayer)
-                .bindPopup(popup);
+                .on('click', () => {
+                     // Finds the corresponding vehicle card.
+        const card = document.getElementById(`vehicle-${car.id}`);
+
+        if (!card) return;
+
+        // Scrolls smoothly to the vehicle card.
+        card.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+        });
+            // Highlights the selected vehicle.
+        card.classList.add('ring-2', 'ring-red-700');
+
+        // Removes the highlight after three seconds.
+        setTimeout(() => {
+            card.classList.remove('ring-2', 'ring-red-700');
+        }, 3000);
+                });
         }
     });
 </script>
