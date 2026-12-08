@@ -2,6 +2,9 @@
     import { onMount } from 'svelte';
     import 'leaflet/dist/leaflet.css';
 
+    // Imports the function for finding city coordinates.
+    import { getCityCoordinates } from '$lib/cityCoordinates.js';
+
     // Receives the filtered vehicles from the browse page.
     let { cars = [] } = $props();
 
@@ -11,49 +14,44 @@
     // Stores the Leaflet map instance.
     let map;
 
+    // Stores the Leaflet library.
+    let leaflet;
+
+    // Stores the layer containing all vehicle markers.
+    let markerLayer = $state.raw(null);
+
     // Initializes the map after the component is mounted.
     onMount(() => {
         let destroyed = false;
 
         async function initializeMap() {
+
             // Imports Leaflet only in the browser.
             const L = await import('leaflet');
-            
-            // Checks whether the vehicle data is received correctly.
-            console.log('Map vehicles:', cars);
 
             if (destroyed) return;
+
+            // Stores Leaflet for updating the markers later.
+            leaflet = L;
 
             // Creates a map centered on Albania.
             map = L.map(mapContainer).setView([41.1533, 20.1683], 7);
 
-          // Adds a clean, high-resolution map background.
-       // Adds the map background with improved resolution.
-        L.tileLayer(
-            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            {
-                attribution: '&copy; OpenStreetMap contributors',
-                maxZoom: 19,
-                detectRetina: true
-            }
-        ).addTo(map);
+            // Adds the map background with improved resolution.
+            L.tileLayer(
+                'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                {
+                    attribution: '&copy; OpenStreetMap contributors',
+                    maxZoom: 19,
+                    detectRetina: true
+                }
+            ).addTo(map);
 
-        // Creates a custom red price marker.
-        const priceIcon = L.divIcon({
-            className: 'vehicle-price-marker',
-            html: '<span>€45</span>',
-            iconSize: [60, 32],
-            iconAnchor: [30, 16]
-        });
-
-        // Adds a test vehicle marker in Tirana.
-        L.marker([41.3275, 19.8187], {
-            icon: priceIcon
-        })
-            .addTo(map)
-            .bindPopup('Test vehicle – Tirana');
+            // Creates a separate layer for the vehicle markers.
+            markerLayer = L.layerGroup().addTo(map);
         }
 
+        // Starts the map initialization.
         initializeMap();
 
         // Removes the map when the component is destroyed.
@@ -61,6 +59,45 @@
             destroyed = true;
             map?.remove();
         };
+    });
+
+    // Updates the markers whenever the filtered vehicles change.
+    $effect(() => {
+
+        // Waits until the marker layer is initialized.
+        if (!markerLayer) return;
+
+        // Removes all previous vehicle markers.
+        markerLayer.clearLayers();
+
+        // Creates a marker for each matching vehicle.
+        for (const car of cars) {
+
+            // Finds the coordinates of the vehicle's city.
+            const coordinates = getCityCoordinates(car.location);
+
+            // Skips vehicles with unknown locations.
+            if (!coordinates) continue;
+
+            // Creates a marker displaying the daily rental price.
+            const priceIcon = leaflet.divIcon({
+                className: 'vehicle-price-marker',
+                html: `€${Number(car.price_per_day).toFixed(2)}`,
+                iconSize: [80, 32],
+                iconAnchor: [40, 16]
+            });
+
+            // Creates the popup using safe text content.
+            const popup = document.createElement('div');
+            popup.textContent = `${car.brand_name} ${car.type} – ${car.location}`;
+
+            // Adds the marker to the vehicle marker layer.
+            leaflet.marker(coordinates, {
+                icon: priceIcon
+            })
+                .addTo(markerLayer)
+                .bindPopup(popup);
+        }
     });
 </script>
 
@@ -71,17 +108,17 @@
 ></div>
 
 <style>
-/* Styles the vehicle price marker. */
-:global(.vehicle-price-marker) {
-    background: #b91c1c;
-    color: white;
-    border: 2px solid white;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-}
+    /* Styles the vehicle price marker. */
+    :global(.vehicle-price-marker) {
+        background: #b91c1c;
+        color: white;
+        border: 2px solid white;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
 </style>
