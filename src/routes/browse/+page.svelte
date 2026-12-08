@@ -1,6 +1,11 @@
 <script>
+    // Imports the interactive vehicle map component.
+    import VehicleMap from '$lib/components/VehicleMap.svelte';
+    // Imports the localization messages and runtime functions.
     import * as m from '$lib/paraglide/messages.js';
+    // Imports the localization functions for changing and getting the current language.
     import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
+    // Imports the globe icon for language selection.
     import { Globe } from 'lucide-svelte';
     // Get cars, brands, and filters from the server.
     let { data } = $props();
@@ -23,18 +28,6 @@
         params.set('view', view);
         return `/browse?${params.toString()}`;
     }
-
-    // Choose the map location based on the search or the first car.
-    const mapLocation = $derived(
-        data.filters.location || data.cars[0]?.location || 'Albania'
-    );
-
-    // Generate the Google Maps embed URL for the selected location.
-    const mapUrl = $derived(
-        `https://maps.google.com/maps?q=${encodeURIComponent(
-            mapLocation + ', Albania'
-        )}&output=embed`
-    );
 </script>
 
 <!-- Set the browser tab title and page description. -->
@@ -367,18 +360,9 @@
             <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
 
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                    <!-- Embed the map centered on the selected location. -->
-                    <iframe
-                        title={m.browse_map_title()}
-                        src={mapUrl}
-                        class="h-[480px] w-full border-0"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                    ></iframe>
-
-                    <div class="border-t border-gray-200 p-4 text-sm text-gray-500">
-                       {m.browse_map_centered({ location: mapLocation })}
-                    </div>
+                <!-- Displays the interactive Leaflet map. -->
+                    <!-- Passes the filtered vehicles to the map component. -->
+                <VehicleMap cars={data.cars} />
                 </div>
 
                 <!-- Display matching cars next to the map. -->
