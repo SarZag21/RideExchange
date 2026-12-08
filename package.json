@@ -36,6 +36,7 @@
 		"@vercel/blob": "^2.9.0",
 		"bcrypt": "^6.0.0",
 		"leaflet": "^1.9.4",
+		"leaflet.markercluster": "1.5.3",
 		"lib": "^5.1.0",
 		"lucide-svelte": "^1.0.1",
 		"mysql": "^2.18.1",

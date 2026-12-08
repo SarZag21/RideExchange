@@ -1,6 +1,11 @@
 <script>
+    // Imports the Svelte onMount lifecycle function.
     import { onMount } from 'svelte';
+    // Imports the Leaflet library for interactive maps.
     import 'leaflet/dist/leaflet.css';
+    // Imports the styles for marker clustering.
+    import 'leaflet.markercluster/dist/MarkerCluster.css';
+    import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 
     // Imports the function for finding city coordinates.
     import { getCityCoordinates } from '$lib/cityCoordinates.js';
@@ -26,8 +31,11 @@
 
         async function initializeMap() {
 
-            // Imports Leaflet only in the browser.
-            const L = await import('leaflet');
+            // Imports the original Leaflet object.
+            const L = (await import('leaflet')).default;
+
+            // Imports the marker clustering extension.
+            await import('leaflet.markercluster');
 
             if (destroyed) return;
 
@@ -47,8 +55,8 @@
                 }
             ).addTo(map);
 
-            // Creates a separate layer for the vehicle markers.
-            markerLayer = L.layerGroup().addTo(map);
+            // Groups nearby vehicle markers into clusters.
+            markerLayer = L.markerClusterGroup().addTo(map);
         }
 
         // Starts the map initialization.
