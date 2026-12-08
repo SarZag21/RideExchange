@@ -78,6 +78,9 @@
         // Removes all previous vehicle markers.
         markerLayer.clearLayers();
 
+        // Stores the coordinates of the matching vehicles.
+        const bounds = [];
+
         // Creates a marker for each matching vehicle.
         for (const car of cars) {
 
@@ -86,6 +89,9 @@
 
             // Skips vehicles with unknown locations.
             if (!coordinates) continue;
+
+            // Adds the vehicle location to the map boundaries.
+            bounds.push(coordinates);
 
             // Creates a marker displaying the daily rental price.
             const priceIcon = leaflet.divIcon({
@@ -119,6 +125,13 @@
             card.classList.remove('ring-2', 'ring-red-700');
         }, 3000);
                 });
+        }
+        // Adjusts the map to display all matching vehicles.
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, {
+                padding: [50, 50],
+                maxZoom: 12
+            });
         }
     });
 </script>
