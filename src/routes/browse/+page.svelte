@@ -7,6 +7,8 @@
     import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
     // Imports the globe icon for language selection.
     import { Globe } from 'lucide-svelte';
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
     // Get cars, brands, and filters from the server.
     let { data } = $props();
 
@@ -368,10 +370,15 @@
 
                             <!-- Display basic car details and a link to its location. -->
                             <div class="min-w-0 flex-1">
-                                <h3 class="font-semibold text-gray-900">
+                           <!-- Verlinkt den Fahrzeugnamen mit der Detailseite. -->
+                            <h3 class="font-semibold text-gray-900">
+                                <a
+                                    href={resolve('/cars/[id]', { id: String(car.id) })}
+                                    class="transition-colors hover:text-red-700 hover:underline"
+                                >
                                     {car.brand_name} {car.type}
-                                </h3>
-
+                                </a>
+                            </h3>
                                 <p class="mt-1 text-sm text-gray-500">
                                     {car.location} · {car.production_year}
                                 </p>
@@ -429,10 +436,15 @@
                         <!-- Car information displayed inside the card. -->
                         <div class="p-5">
                             <div class="flex items-start justify-between gap-3">
+                               <!-- Verlinkt den Fahrzeugnamen mit der Detailseite. -->
                                 <h3 class="text-xl font-semibold text-gray-900">
-                                    {car.brand_name} {car.type}
+                                    <a
+                                        href={resolve('/cars/[id]', { id: String(car.id) })}
+                                        class="transition-colors hover:text-red-700 hover:underline"
+                                    >
+                                        {car.brand_name} {car.type}
+                                    </a>
                                 </h3>
-
                                 <!-- Display the availability status. -->
                                 <span class="shrink-0 rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
                                    {m.browse_available()}
