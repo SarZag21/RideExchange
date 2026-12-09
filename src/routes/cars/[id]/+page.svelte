@@ -1,5 +1,7 @@
 <script>
     import { resolve } from '$app/paths';
+    // Importiert die Symbole für die Fahrzeugdaten.
+    import { Calendar, Armchair, Palette, MapPin } from 'lucide-svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data } = $props();
     // Speichert die verfügbaren Fahrzeugbilder.
@@ -63,12 +65,50 @@
                     {/if}
                 </section>
 
-                <!-- Bereich für die technischen Fahrzeugdaten. -->
-                <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <h2 class="text-xl font-semibold text-gray-900">
-                        Vehicle specifications
-                    </h2>
-                </section>
+               <!-- Zeigt die technischen Daten des Fahrzeugs an. -->
+            <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <h2 class="text-xl font-semibold text-gray-900">
+                    Vehicle specifications
+                </h2>
+
+                <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <!-- Zeigt das Baujahr an. -->
+                    <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-4">
+                        <Calendar class="h-6 w-6 text-red-700" />
+                        <div>
+                            <p class="text-sm text-gray-500">Production year</p>
+                            <p class="font-semibold">{data.car.production_year ?? '—'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Zeigt die Anzahl der Sitzplätze an. -->
+                    <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-4">
+                        <Armchair class="h-6 w-6 text-red-700" />
+                        <div>
+                            <p class="text-sm text-gray-500">Seats</p>
+                            <p class="font-semibold">{data.car.number_of_seats ?? '—'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Zeigt die Fahrzeugfarbe an. -->
+                    <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-4">
+                        <Palette class="h-6 w-6 text-red-700" />
+                        <div>
+                            <p class="text-sm text-gray-500">Color</p>
+                            <p class="font-semibold">{data.car.color || '—'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Zeigt den Abholstandort an. -->
+                    <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-4">
+                        <MapPin class="h-6 w-6 text-red-700" />
+                        <div>
+                            <p class="text-sm text-gray-500">Pickup location</p>
+                            <p class="font-semibold">{data.car.location || '—'}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
             </div>
 
             <!-- Bereich für Preis und Verfügbarkeit. -->
