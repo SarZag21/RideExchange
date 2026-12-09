@@ -1,5 +1,7 @@
 <script>
     import { resolve } from '$app/paths';
+    // Empfängt die Fahrzeugdaten vom Server.
+    let { data } = $props();
 </script>
 
 <!-- Erstellt die Grundstruktur der Fahrzeugdetailseite. -->
@@ -8,7 +10,7 @@
         ← Back to Browse Cars
     </a>
 
-    <h1 class="mt-6 text-3xl font-bold text-gray-900">
-        Vehicle Details
+   <h1 class="mt-6 text-3xl font-bold text-gray-900">
+    {data.car.brand_name} {data.car.type}
     </h1>
 </div>
