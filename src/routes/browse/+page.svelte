@@ -3,12 +3,10 @@
     import VehicleMap from '$lib/components/VehicleMap.svelte';
     // Imports the localization messages and runtime functions.
     import * as m from '$lib/paraglide/messages.js';
-    // Imports the localization functions for changing and getting the current language.
-    import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
-    // Imports the globe icon for language selection.
-    import { Globe } from 'lucide-svelte';
     // Importiert die Funktion zur Auflösung interner Routen.
     import { resolve } from '$app/paths';
+    // Importiert die reaktive Klasse für URL-Parameter.
+    import { SvelteURLSearchParams } from 'svelte/reactivity';
     // Get cars, brands, and filters from the server.
     let { data } = $props();
 
@@ -17,7 +15,7 @@
 
     // Build a URL for switching views while keeping the current filters.
     function buildViewUrl(view) {
-        const params = new URLSearchParams();
+       const params = new SvelteURLSearchParams();
 
         // Add all non-empty filters to the URL.
         for (const [key, value] of Object.entries(data.filters)) {
@@ -28,7 +26,7 @@
 
         // Set the selected view and return the complete URL.
         params.set('view', view);
-        return `/browse?${params.toString()}`;
+        return params.toString();
     }
 </script>
 
@@ -64,7 +62,7 @@
             <!-- Switch between grid and map views while preserving filters. -->
             <div class="flex items-center gap-2 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gray-200">
                 <a
-                    href={buildViewUrl('grid')}
+                   href={`${resolve('/browse')}?${buildViewUrl('grid')}`}
                     class={`rounded-lg px-4 py-2 text-sm font-semibold ${
                         data.filters.view === 'grid'
                             ? 'bg-red-700 text-white'
@@ -75,7 +73,7 @@
                 </a>
 
                 <a
-                    href={buildViewUrl('map')}
+                  href={`${resolve('/browse')}?${buildViewUrl('map')}`}
                     class={`rounded-lg px-4 py-2 text-sm font-semibold ${
                         data.filters.view === 'map'
                             ? 'bg-red-700 text-white'
@@ -142,7 +140,7 @@
                             class="w-full rounded-lg border-gray-300"
                         >
                             <option value="">{m.browse_all_brands()}</option>
-                            {#each data.brands as brand}
+                          {#each data.brands as brand (brand)}
                                 <option
                                     value={brand}
                                     selected={data.filters.brand === brand}
@@ -200,7 +198,7 @@
                         >
                             <option value="">{m.browse_any_number()}</option>
 
-                            {#each [2, 4, 5, 7, 8] as seatCount}
+                          {#each [2, 4, 5, 7, 8] as seatCount (seatCount)}
                                 <option
                                     value={seatCount}
                                     selected={data.filters.seats === String(seatCount)}
@@ -297,7 +295,7 @@
                     {m.browse_apply_filters()}
                     </button>
 
-                    <a href="/browse" 
+                    <a href={resolve('/browse')}
                     class="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-700 hover:bg-gray-50"
                     >
                     {m.browse_reset()}
@@ -331,7 +329,7 @@
                 </p>
 
                 <a
-                    href="/browse"
+                    href={resolve('/browse')}
                     class="mt-5 inline-block rounded-lg bg-red-700 px-5 py-2.5 font-semibold text-white hover:bg-red-800"
                 >
                  	{m.browse_clear_filters()}
@@ -348,7 +346,7 @@
             </div>
 
                <!-- Displays matching vehicles in a scrollable list. -->
-            <div class="space-y-3 lg:max-h-[600px] lg:overflow-y-auto lg:pr-2">
+            <div class="space-y-3 lg:max-h-150 lg:overflow-y-auto lg:pr-2">
                     {#each data.cars as car (car.id)}
                     
              <article
@@ -401,7 +399,7 @@
                                    {m.browse_open_location()} ↗
                                 </a>
                                 <a
-                                    href={`/booking?auto_id=${car.id}`}
+                                    href={`${resolve('/booking')}?auto_id=${car.id}`}
                                     class="mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                 {m.browse_book_now()}
@@ -480,7 +478,7 @@
                                   	{m.browse_view_location()} ↗
                                 </a>
                                  <a
-                                    href={`/booking?auto_id=${car.id}`}
+                                   href={`${resolve('/booking')}?auto_id=${car.id}`}
                                      class="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                      {m.browse_book_now()}
