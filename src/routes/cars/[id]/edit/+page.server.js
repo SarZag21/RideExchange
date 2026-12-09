@@ -266,6 +266,11 @@ deleteCar: async ({ locals, params }) => {
         const color = String(formData.get('color') ?? '').trim();
         const seats = Number(formData.get('number_of_seats'));
         const location = String(formData.get('location') ?? '').trim();
+        // Liest die Koordinaten des Abholstandorts.
+        const lat = String(formData.get('latitude') ?? '').trim();
+        const lng = String(formData.get('longitude') ?? '').trim();
+        const latitude = lat === '' ? null : Number(lat);
+        const longitude = lng === '' ? null : Number(lng);
         const price = Number(formData.get('price_per_day'));
         // Liest den bearbeiteten Verfügbarkeitszeitraum.
         const availableFrom = formData.get('available_from');
@@ -279,6 +284,17 @@ deleteCar: async ({ locals, params }) => {
             !Number.isInteger(seats) || seats < 1 ||
             !Number.isFinite(price) || price <= 0) {
             return fail(400, { message: 'Invalid car details' });
+        }
+
+
+        // Prüft, ob beide Koordinaten fehlen oder gültig sind.
+        if (
+            !(latitude === null && longitude === null) &&
+            (latitude === null || longitude === null ||
+                !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+                Math.abs(latitude) > 90 || Math.abs(longitude) > 180)
+        ) {
+            return fail(400, { message: 'Invalid pickup location.' });
         }
 
         // Prüft das Datumsformat und die Gültigkeit des Datums.
@@ -330,12 +346,13 @@ deleteCar: async ({ locals, params }) => {
         await pool.execute(
             `UPDATE autos
             SET brand_id = ?, type = ?, production_year = ?,
-                color = ?, number_of_seats = ?, location = ?,
-                price_per_day = ?, available_from = ?, available_until = ?
+            color = ?, number_of_seats = ?, location = ?,
+            latitude = ?, longitude = ?,
+            price_per_day = ?, available_from = ?, available_until = ?
             WHERE id = ? AND user_id = ?`,
             [
                 brandId, type, productionYear, color,
-                seats, location, price,
+                seats, location, latitude, longitude, price,
                 availableFrom, availableUntil,
                 params.id, locals.user.id
             ]

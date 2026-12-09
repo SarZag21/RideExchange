@@ -4,9 +4,20 @@
     // Importiert die Funktion zur Auflösung interner Routen.
     import { resolve } from '$app/paths';
     import { Trash2, MapPin, Upload, CalendarDays } from 'lucide-svelte';
+    // Importiert die Komponente zur Standortauswahl.
+    import LocationPicker from '$lib/components/LocationPicker.svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data, form } = $props();
-    
+    // Speichert die Koordinaten des Abholstandorts.
+    let latitude = $state(null);
+    let longitude = $state(null);
+
+    // Übernimmt die bereits gespeicherten Koordinaten.
+    $effect(() => {
+        latitude = data.car.latitude == null ? null : Number(data.car.latitude);
+        longitude = data.car.longitude == null ? null : Number(data.car.longitude);
+    });
+        
 
     // Speichert die vorhandenen Verfügbarkeitsdaten.
     let availableFrom = $state('');
@@ -195,6 +206,15 @@
             <input id="location" name="location"
                 value={data.car.location}
                 class="w-full rounded-lg border p-3" />
+        </div>
+
+        <!-- Ermöglicht die Auswahl eines neuen Abholstandorts. -->
+        <div class="md:col-span-2">
+            <LocationPicker bind:latitude bind:longitude />
+
+            <!-- Übergibt die Koordinaten an den Server. -->
+            <input type="hidden" name="latitude" value={latitude ?? ''} />
+            <input type="hidden" name="longitude" value={longitude ?? ''} />
         </div>
 
        <!-- Zeigt den Mietpreis über beide Spalten an. -->
