@@ -31,5 +31,14 @@ export async function load({ params }) {
         error(404, 'Vehicle not found');
     }
 
-    return { car: cars[0] };
+    // Lädt alle Bilder des ausgewählten Fahrzeugs.
+    const [images] = await pool.execute(
+        `SELECT id, image_url
+        FROM auto_images
+        WHERE auto_id = ?
+        ORDER BY id ASC`,
+        [carId]
+    );
+
+    return { car: cars[0], images };
 }

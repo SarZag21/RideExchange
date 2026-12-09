@@ -2,6 +2,20 @@
     import { resolve } from '$app/paths';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data } = $props();
+    // Speichert die verfügbaren Fahrzeugbilder.
+    let images = $derived(
+        data.images.length > 0
+            ? data.images.map(image => image.image_url)
+            : data.car.url_image ? [data.car.url_image] : []
+    );
+
+    // Speichert das aktuell ausgewählte Bild.
+    let selectedImage = $state(0);
+
+    // Setzt die Bildauswahl beim Fahrzeugwechsel zurück.
+    $effect(() => {
+        if (data.car.id) selectedImage = 0;
+    });
 </script>
 
 <!-- Hauptcontainer der Fahrzeugdetailseite. -->
@@ -23,9 +37,30 @@
 
             <div class="space-y-6 lg:col-span-2">
 
-                <!-- Bereich für die Fahrzeugbilder. -->
-                <section class="flex min-h-80 items-center justify-center rounded-2xl border border-gray-200 bg-gray-100">
-                    <p class="text-gray-500">Vehicle gallery</p>
+             <!-- Zeigt die Fahrzeuggalerie an. -->
+                <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    {#if images.length > 0}
+                        <img src={images[selectedImage] || images[0]}
+                            alt={`${data.car.brand_name} ${data.car.type}`}
+                            class="h-80 w-full object-cover sm:h-96" />
+
+                        <!-- Ermöglicht die Auswahl weiterer Fahrzeugbilder. -->
+                        <div class="flex gap-3 overflow-x-auto p-4">
+                            {#each images as image, index (index)}
+                                <button type="button" onclick={() => selectedImage = index}
+                                    aria-label={`View image ${index + 1}`}
+                                    aria-pressed={selectedImage === index}
+                                    class={`shrink-0 overflow-hidden rounded-lg border-2 ${selectedImage === index ? 'border-red-700' : 'border-transparent'}`}>
+                                    <img src={image} alt={`Vehicle ${index + 1}`}
+                                        class="h-20 w-28 object-cover" />
+                                </button>
+                            {/each}
+                        </div>
+                    {:else}
+                        <div class="flex min-h-80 items-center justify-center bg-gray-100 text-gray-500">
+                            No image available
+                        </div>
+                    {/if}
                 </section>
 
                 <!-- Bereich für die technischen Fahrzeugdaten. -->
