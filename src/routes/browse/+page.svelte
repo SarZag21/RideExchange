@@ -314,7 +314,7 @@
                     {m.browse_apply_filters()}
                     </button>
 
-                    <a href="browse" 
+                    <a href="/browse" 
                     class="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-700 hover:bg-gray-50"
                     >
                     {m.browse_reset()}
@@ -355,18 +355,17 @@
                 </a>
             </div>
 
-        <!-- Map view: display Google Maps beside the matching cars. -->
-        {:else if data.filters.view === 'map'}
-            <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
+            <!-- Displays the interactive map beside the matching vehicles. -->
+            {:else if data.filters.view === 'map'}
+                <div class="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
 
-                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                <!-- Displays the interactive Leaflet map. -->
-                    <!-- Passes the filtered vehicles to the map component. -->
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <!-- Passes the filtered vehicles to the Leaflet map component. -->
                 <VehicleMap cars={data.cars} />
-                </div>
+            </div>
 
-                <!-- Display matching cars next to the map. -->
-                <div class="space-y-3">
+               <!-- Displays matching vehicles in a scrollable list. -->
+            <div class="space-y-3 lg:max-h-[600px] lg:overflow-y-auto lg:pr-2">
                     {#each data.cars as car (car.id)}
                     
              <article

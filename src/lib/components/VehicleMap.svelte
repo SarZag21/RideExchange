@@ -101,45 +101,57 @@
                 iconAnchor: [40, 16]
             });
 
-            // Adds the marker to the vehicle marker layer.
-            leaflet.marker(coordinates, {
-                icon: priceIcon
-            })
-                .addTo(markerLayer)
-                .on('click', () => {
-                     // Finds the corresponding vehicle card.
-        const card = document.getElementById(`vehicle-${car.id}`);
+    // Adds the marker to the vehicle marker layer.
+        leaflet.marker(coordinates, {
+        icon: priceIcon
+        })
+        .addTo(markerLayer)
+        .on('click', () => {
+            // Removes the highlight from the previously selected vehicle.
+            document.querySelectorAll('.selected-vehicle').forEach((card) => {
+                card.classList.remove(
+                    'selected-vehicle',
+                    'ring-2',
+                    'ring-red-700',
+                    'ring-inset'
+                );
+            });
 
-        if (!card) return;
+        // Finds the corresponding vehicle card.
+            const card = document.getElementById(`vehicle-${car.id}`);
 
-        // Scrolls smoothly to the vehicle card.
-        card.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest'
+            if (!card) return;
+
+            // Scrolls smoothly to the vehicle card.
+            card.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+            });
+
+            // Highlights the selected vehicle with an inner red border.
+            card.classList.add(
+                'selected-vehicle',
+                'ring-2',
+                'ring-red-700',
+                'ring-inset'
+            );
         });
-            // Highlights the selected vehicle.
-        card.classList.add('ring-2', 'ring-red-700');
+    }
 
-        // Removes the highlight after three seconds.
-        setTimeout(() => {
-            card.classList.remove('ring-2', 'ring-red-700');
-        }, 3000);
-                });
-        }
         // Adjusts the map to display all matching vehicles.
         if (bounds.length > 0) {
             map.fitBounds(bounds, {
                 padding: [50, 50],
                 maxZoom: 12
             });
-        }
-    });
+        } 
+            });
 </script>
 
 <!-- Container for the interactive vehicle map. -->
 <div
     bind:this={mapContainer}
-    class="h-[480px] w-full"
+    class="h-[480px] w-full lg:h-[600px]"
 ></div>
 
 <style>
