@@ -1,9 +1,20 @@
 <script>
     import { resolve } from '$app/paths';
     // Importiert die Symbole für die Fahrzeugdaten.
-    import { Calendar, Armchair, Palette, MapPin } from 'lucide-svelte';
+    import { Calendar, Armchair, Palette, MapPin, CalendarCheck } from 'lucide-svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data } = $props();
+    // Formatiert das Datum für die Fahrzeugdetailseite.
+    function formatDate(date) {
+        if (!date) return 'Not specified';
+
+        return new Intl.DateTimeFormat('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'UTC'
+        }).format(new Date(date));
+    }
     // Speichert die verfügbaren Fahrzeugbilder.
     let images = $derived(
         data.images.length > 0
@@ -111,13 +122,41 @@
             </section>
             </div>
 
-            <!-- Bereich für Preis und Verfügbarkeit. -->
-            <aside class="self-start rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                <h2 class="text-xl font-semibold text-gray-900">
-                    Rental information
-                </h2>
-            </aside>
+         <!-- Zeigt den Mietpreis und den Verfügbarkeitszeitraum an. -->
+        <aside class="self-start rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 class="text-xl font-semibold text-gray-900">
+                Rental information
+            </h2>
 
+            <!-- Zeigt den Mietpreis pro Tag an. -->
+            <div class="mt-5 flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-red-700">
+                    €{Number(data.car.price_per_day).toFixed(2)}
+                </span>
+                <span class="text-gray-500">/ day</span>
+            </div>
+
+            <!-- Zeigt den verfügbaren Mietzeitraum an. -->
+            <div class="mt-6 space-y-3 border-t border-gray-200 pt-5">
+                <h3 class="font-semibold text-gray-900">Availability period</h3>
+
+                <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-4">
+                    <Calendar class="h-6 w-6 text-red-700" />
+                    <div>
+                        <p class="text-sm text-gray-500">Available from</p>
+                        <p class="font-semibold">{formatDate(data.car.available_from)}</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-4">
+                    <CalendarCheck class="h-6 w-6 text-red-700" />
+                    <div>
+                        <p class="text-sm text-gray-500">Available until</p>
+                        <p class="font-semibold">{formatDate(data.car.available_until)}</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
         </div>
     </div>
 </div>
