@@ -5,6 +5,8 @@
     import { CalendarDays } from 'lucide-svelte';
     // Importiert die Sidebar für die Navigation.
     import Sidebar from '$lib/components/sidebar.svelte';
+    // Imports the interactive pickup location picker.
+    import LocationPicker from '$lib/components/LocationPicker.svelte';
     // Enthält die Rückmeldung der Server-Aktion.
     let { form } = $props();
     
@@ -17,6 +19,9 @@
     // Speichert die ausgewählten Verfügbarkeitsdaten.
     let availableFrom = $state('');
     let availableUntil = $state('');
+    // Stores the selected pickup coordinates.
+    let latitude = $state(null);
+    let longitude = $state(null);
 
     // Prüft, ob der Zeitraum gültig ist.
   let invalidDates = $derived(
@@ -164,11 +169,12 @@
     />
 </div>
 
-<!-- Eingabefeld für den Standort. -->
+<!-- Input field for the pickup address. -->
 <div>
     <label for="location" class="block font-medium text-gray-700">
-     	{m.add_car_location()}
+        {m.add_car_location()}
     </label>
+
     <input
         id="location"
         name="location"
@@ -177,6 +183,15 @@
         required
         class="mt-2 w-full rounded-xl border border-gray-300 p-3"
     />
+
+    <!-- Displays the interactive pickup location picker. -->
+    <div class="mt-4">
+        <LocationPicker bind:latitude bind:longitude />
+    </div>
+
+    <!-- Includes the selected coordinates in the submitted form. -->
+    <input type="hidden" name="latitude" value={latitude ?? ''} />
+    <input type="hidden" name="longitude" value={longitude ?? ''} />
 </div>
 </div>
 

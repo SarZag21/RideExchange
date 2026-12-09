@@ -22,6 +22,9 @@ export const actions = {
         const color = formData.get('color');
         const number_of_seats = formData.get('number_of_seats');
         const location = formData.get('location');
+        // Reads the selected pickup coordinates from the form.
+        const latitude = formData.get('latitude');
+        const longitude = formData.get('longitude');
         const price_per_day = formData.get('price_per_day');
         // Liest den Verfügbarkeitszeitraum aus dem Formular.
         const availableFrom = formData.get('available_from');
@@ -98,6 +101,25 @@ export const actions = {
         const year = Number(production_year);
         const seats = Number(number_of_seats);
         const price = Number(price_per_day);
+        // Converts the coordinates into numbers.
+        const lat = Number(latitude);
+        const lng = Number(longitude);
+
+        // Validates the selected pickup coordinates.
+        if (
+            typeof latitude !== 'string' ||
+            typeof longitude !== 'string' ||
+            latitude.trim() === '' ||
+            longitude.trim() === '' ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 || lat > 90 ||
+            lng < -180 || lng > 180
+        ) {
+            return fail(400, {
+                error: 'Please select a valid pickup location on the map.'
+            });
+        }
 
         const validYear = Number.isInteger(year) && year >= 1901 && year <= 2155;
         const validSeats = Number.isInteger(seats) && seats >= 1 && seats <= 100;
@@ -139,24 +161,28 @@ export const actions = {
         // Speichert die ID der Automarke.
         const brandId = result.insertId;
 
-    // Speichert das Auto inklusive Verfügbarkeitszeitraum in der Datenbank.
-    const [carResult] = await pool.execute(
-        `INSERT INTO autos
-        (color, production_year, type, number_of_seats, user_id, price_per_day, location, brand_id, available_from, available_until)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-            carColor,
-            year,
-            modelName,
-            seats,
-            locals.user.id,
-            price,
-            carLocation,
-            brandId,
-            availableFrom,
-            availableUntil
-        ]
-    );
+        // Saves the vehicle, availability period and pickup coordinates.
+        const [carResult] = await pool.execute(
+            `INSERT INTO autos
+            (color, production_year, type, number_of_seats,
+            user_id, price_per_day, location, brand_id,
+            available_from, available_until, latitude, longitude)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+                carColor,
+                year,
+                modelName,
+                seats,
+                locals.user.id,
+                price,
+                carLocation,
+                brandId,
+                availableFrom,
+                availableUntil,
+                lat,
+                lng
+            ]
+        );
         // Speichert die ID des neu hinzugefügten Autos.
         const carId = carResult.insertId;
 
