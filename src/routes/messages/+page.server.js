@@ -1,5 +1,5 @@
-
-import { redirect, fail } from '@sveltejs/kit';
+// This file handles the server-side logic for the messages page.
+import { redirect, fail, error } from '@sveltejs/kit';
 // Imports the database connection pool.
 import pool from '$lib/server/database.js';
 
@@ -108,7 +108,7 @@ export async function load({ locals, url }) {
         AND cm2.user_id != ?
         AND b.start_date <= CURRENT_DATE()
         LIMIT 1`,
-        [conversationId, currentUserId, currentUserId]
+        [selectedId, userId, userId]
     );
 
     // Stops users from accessing conversations they don't belong to.
@@ -341,11 +341,9 @@ export const actions = {
             [conversationId, currentUserId]
         );
 
-        // Stops users from sending messages to unauthorized chats.
+         // Prevents unauthorized access to the selected conversation.
         if (membership.length === 0) {
-            return fail(403, {
-                messageError: 'noAccess'
-            });
+            throw error(403, 'Access denied');
         }
 
         // Saves the new message in the database.
