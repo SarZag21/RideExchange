@@ -351,8 +351,7 @@
                     
              <article
                 id={`vehicle-${car.id}`}
-                class="flex gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300">
-
+               class="relative flex cursor-pointer gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300">
                             <!-- Displays the first available car image or a placeholder. -->
                     {#if car.first_image || car.url_image}
                         <img
@@ -372,7 +371,7 @@
                             <h3 class="font-semibold text-gray-900">
                                 <a
                                     href={resolve('/cars/[id]', { id: String(car.id) })}
-                                    class="transition-colors hover:text-red-700 hover:underline"
+                                    class="transition-colors hover:text-red-700 after:absolute after:inset-0 after:content-['']"
                                 >
                                     {car.brand_name} {car.type}
                                 </a>
@@ -387,7 +386,7 @@
 
                                 <!-- Open the car's location in Google Maps. -->
                                 <a
-                                    class="mt-2 inline-block text-sm font-semibold text-red-700 hover:underline"
+                                   class="relative z-10 mt-2 inline-block text-sm font-semibold text-red-700 hover:underline"
                                     href={`https://www.google.com/maps/search/?api=1&query=${
                                     car.latitude != null && car.longitude != null
                                         ? `${car.latitude},${car.longitude}`
@@ -400,7 +399,7 @@
                                 </a>
                                 <a
                                     href={`${resolve('/booking')}?auto_id=${car.id}`}
-                                    class="mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+                                    class="relative z-10 mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                 {m.browse_book_now()}
                                 </a>
@@ -415,8 +414,7 @@
             <div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
                 {#each data.cars as car (car.id)}
-                    <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-
+                <article class="relative cursor-pointer overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                     
                        <!-- Displays the first available car image or a placeholder. -->
                 {#if car.first_image || car.url_image}
@@ -437,8 +435,8 @@
                                <!-- Verlinkt den Fahrzeugnamen mit der Detailseite. -->
                                 <h3 class="text-xl font-semibold text-gray-900">
                                     <a
-                                        href={resolve('/cars/[id]', { id: String(car.id) })}
-                                        class="transition-colors hover:text-red-700 hover:underline"
+                                    href={resolve('/cars/[id]', { id: String(car.id) })}
+                                    class="transition-colors hover:text-red-700 after:absolute after:inset-0 after:content-['']"
                                     >
                                         {car.brand_name} {car.type}
                                     </a>
@@ -470,7 +468,7 @@
                                 </p>
 
                                 <a
-                                    class="text-sm font-semibold text-red-700 hover:underline"
+                                   class="relative z-10 text-sm font-semibold text-red-700 hover:underline"
                                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(car.location + ', Albania')}`}
                                     target="_blank"
                                     rel="noreferrer"
@@ -478,8 +476,8 @@
                                   	{m.browse_view_location()} ↗
                                 </a>
                                  <a
-                                   href={`${resolve('/booking')}?auto_id=${car.id}`}
-                                     class="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+                                 href={`${resolve('/booking')}?auto_id=${car.id}`}
+                                 class="relative z-10 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                      {m.browse_book_now()}
                                 </a>
