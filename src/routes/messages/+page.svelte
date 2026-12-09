@@ -1,610 +1,362 @@
+
 <script>
-    import * as m from '$lib/paraglide/messages.js';
-    import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
-    import { Globe } from 'lucide-svelte';
-    // Get cars, brands, and filters from the server.
-    let { data } = $props();
+import * as m from '$lib/paraglide/messages.js';
+    // Imports the account sidebar.
+    import Sidebar from '$lib/components/sidebar.svelte';
 
-    // Tracks failed image URLs so the next image or placeholder can be displayed.
-    let failedImages = $state({});
+    // Imports icons used in the messaging interface.
+    import { Send, MessageSquare, UserRound } from 'lucide-svelte';
 
-    function imageSource(car) {
-        return [car.first_image, car.url_image].find(
-            (url) => url && !failedImages[url],
-        );
-    }
+    // Gets data loaded by the server.
+    let { data, form } = $props();
 
-    function markImageFailed(url) {
-        if (url) failedImages[url] = true;
-    }
+    // Stores the currently selected message.
+    let messageText = $state('');
 
-    // Controls whether the filter section is visible.
-    let filtersOpen = $state(true);
-
-    // Build a URL for switching views while keeping the current filters.
-    function buildViewUrl(view) {
-        const params = new URLSearchParams();
-
-        // Add all non-empty filters to the URL.
-        for (const [key, value] of Object.entries(data.filters)) {
-            if (value !== '' && value !== null && value !== undefined) {
-                params.set(key, value);
-            }
-        }
-
-        // Set the selected view and return the complete URL.
-        params.set('view', view);
-        return `/browse?${params.toString()}`;
-    }
-
-    // Choose the map location based on the search or the first car.
-    const mapLocation = $derived(
-        data.filters.location || data.cars[0]?.location || 'Albania',
-    );
-
-    // Generate the Google Maps embed URL for the selected location.
-    const mapUrl = $derived(
-        `https://maps.google.com/maps?q=${encodeURIComponent(
-            mapLocation + ', Albania',
-        )}&output=embed`,
+    // Stores the username of the selected user.
+    let selectedUsername = $state('');
+    // Finds the selected user based on the username.
+    let selectedUser = $derived(
+        data.users.find(user => user.username === selectedUsername)
     );
 </script>
 
-<!-- Set the browser tab title and page description. -->
 <svelte:head>
-    <title>{m.browse_page_title()}</title>
-    <meta name="description" content={m.browse_meta_description()} />
+    <title>{m.messages_title()} | RideExchange</title>
 </svelte:head>
 
-<!-- Main page container. -->
-<div class="min-h-screen bg-gray-50 px-4 py-8 sm:px-8">
-    <div class="mx-auto max-w-7xl">
-        <div class="mb-4 flex justify-end">
-            <div
-                class="flex items-center gap-1 rounded-full border border-gray-200 bg-white p-1.5 shadow-md"
-            >
-                <Globe size={18} class="mx-2 text-gray-500" />
+<!-- Creates the main account layout. -->
+<div class="flex min-h-screen bg-gray-50">
 
-                {#each ['en', 'de', 'sq'] as lang}
-                    <button
-                        type="button"
-                        onclick={() => setLocale(lang)}
-                        class="cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200
-                    {getLocale() === lang
-                            ? 'bg-[#cc0000] text-white shadow-sm'
-                            : 'text-gray-600 hover:bg-red-50 hover:text-red-600'}"
-                    >
-                        {lang.toUpperCase()}
-                    </button>
-                {/each}
-            </div>
-        </div>
+    <!-- Displays the account navigation. -->
+    <Sidebar />
 
-        <!-- Page heading and view selection. -->
-        <div
-            class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-        >
-            <div>
-                <p
-                    class="text-sm font-semibold uppercase tracking-wider text-red-700"
-                >
-                    RideExchange
-                </p>
+    <!-- Main messaging content. -->
+    <main class="flex-1 px-4 py-8 sm:px-8">
 
-                <h1 class="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">
-                    {m.browse_title()}
-                </h1>
+        <div class="mx-auto max-w-7xl">
 
-                <p class="mt-2 text-gray-600">
-                    {m.browse_subtitle()}
-                </p>
-            </div>
+            <!-- Page heading. -->
+            <h1 class="text-3xl font-bold text-gray-900">
+                {m.messages_title()}
+            </h1>
 
-            <!-- Switch between grid and map views while preserving filters. -->
-            <div
-                class="flex items-center gap-2 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gray-200"
-            >
-                <a
-                    href={buildViewUrl('grid')}
-                    class={`rounded-lg px-4 py-2 text-sm font-semibold ${
-                        data.filters.view === 'grid'
-                            ? 'bg-red-700 text-white'
-                            : 'text-gray-600 hover:bg-gray-100'
-                    }`}
-                >
-                    {m.browse_grid_view()}
-                </a>
-
-                <a
-                    href={buildViewUrl('map')}
-                    class={`rounded-lg px-4 py-2 text-sm font-semibold ${
-                        data.filters.view === 'map'
-                            ? 'bg-red-700 text-white'
-                            : 'text-gray-600 hover:bg-gray-100'
-                    }`}
-                >
-                    {m.browse_map_view()}
-                </a>
-            </div>
-        </div>
-
-        <!-- Search form for filtering cars. -->
-        <form
-            method="GET"
-            class="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-        >
-            <div class="flex items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        {m.browse_filters()}
-                    </h2>
-                    <p class="mt-1 text-sm text-gray-500">
-                        {m.browse_filters_description()}
-                    </p>
-                </div>
-
-                <!-- Show or hide the filter inputs. -->
-                <button
-                    type="button"
-                    onclick={() => (filtersOpen = !filtersOpen)}
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                >
-                    {filtersOpen
-                        ? m.browse_hide_filters()
-                        : m.browse_show_filters()}
-                </button>
-            </div>
-
-            {#if filtersOpen}
-                <!-- Filter fields arranged in a responsive grid. -->
-                <div
-                    class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-                >
-                    <!-- Filter by location. -->
-                    <div>
-                        <label
-                            for="location"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_location()}
-                        </label>
-                        <input
-                            id="location"
-                            name="location"
-                            value={data.filters.location}
-                            placeholder={m.browse_location_placeholder()}
-                            class="w-full rounded-lg border-gray-300"
-                        />
-                    </div>
-
-                    <!-- Filter by car brand. -->
-                    <div>
-                        <label
-                            for="brand"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_brand()}
-                        </label>
-                        <!-- List the available car brands. -->
-                        <select
-                            id="brand"
-                            name="brand"
-                            class="w-full rounded-lg border-gray-300"
-                        >
-                            <option value="">{m.browse_all_brands()}</option>
-                            {#each data.brands as brand}
-                                <option
-                                    value={brand}
-                                    selected={data.filters.brand === brand}
-                                >
-                                    {brand}
-                                </option>
-                            {/each}
-                        </select>
-                    </div>
-
-                    <!-- Set the minimum daily rental price. -->
-                    <div>
-                        <label
-                            for="minPrice"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_min_price()}
-                        </label>
-                        <input
-                            id="minPrice"
-                            name="minPrice"
-                            type="number"
-                            min="0"
-                            step="0.01"
-                            value={data.filters.minPrice}
-                            placeholder={m.browse_no_minimum()}
-                            class="w-full rounded-lg border-gray-300"
-                        />
-                    </div>
-
-                    <!-- Set the maximum daily rental price. -->
-                    <div>
-                        <label
-                            for="maxPrice"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_max_price()}
-                        </label>
-                        <input
-                            id="maxPrice"
-                            name="maxPrice"
-                            type="number"
-                            min="0"
-                            step="0.01"
-                            value={data.filters.maxPrice}
-                            placeholder={m.browse_no_maximum()}
-                            class="w-full rounded-lg border-gray-300"
-                        />
-                    </div>
-
-                    <!-- Filter by minimum number of seats. -->
-                    <div>
-                        <label
-                            for="seats"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_min_seats()}
-                        </label>
-                        <!-- Offer common minimum seat-count filters. -->
-                        <select
-                            id="seats"
-                            name="seats"
-                            class="w-full rounded-lg border-gray-300"
-                        >
-                            <option value="">{m.browse_any_number()}</option>
-
-                            {#each [2, 4, 5, 7, 8] as seatCount}
-                                <option
-                                    value={seatCount}
-                                    selected={data.filters.seats ===
-                                        String(seatCount)}
-                                >
-                                    {seatCount}+ {m.browse_seats()}
-                                </option>
-                            {/each}
-                        </select>
-                    </div>
-
-                    <!-- Filter by production year. -->
-                    <div>
-                        <label
-                            for="year"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_from_year()}
-                        </label>
-                        <input
-                            id="year"
-                            name="year"
-                            type="number"
-                            min="1900"
-                            max="2155"
-                            value={data.filters.year}
-                            placeholder={m.browse_year_placeholder()}
-                            class="w-full rounded-lg border-gray-300"
-                        />
-                    </div>
-                    <!-- Filters vehicles by the pickup date. -->
-                    <div>
-                        <label
-                            for="startDate"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_pickup_date()}
-                        </label>
-                        <input
-                            id="startDate"
-                            name="startDate"
-                            type="date"
-                            value={data.filters.startDate}
-                            class="w-full rounded-lg border-gray-300"
-                        />
-                    </div>
-
-                    <!-- Filters vehicles by the return date. -->
-                    <div>
-                        <label
-                            for="endDate"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_return_date()}
-                        </label>
-                        <input
-                            id="endDate"
-                            name="endDate"
-                            type="date"
-                            value={data.filters.endDate}
-                            class="w-full rounded-lg border-gray-300"
-                        />
-                    </div>
-
-                    <!-- Choose how the results are sorted. -->
-                    <div>
-                        <label
-                            for="sort"
-                            class="mb-1 block text-sm font-medium text-gray-700"
-                        >
-                            {m.browse_sort_by()}
-                        </label>
-                        <select
-                            id="sort"
-                            name="sort"
-                            class="w-full rounded-lg border-gray-300"
-                        >
-                            <option
-                                value="recommended"
-                                selected={data.filters.sort === 'recommended'}
-                            >
-                                {m.browse_recommended()}
-                            </option>
-                            <option
-                                value="price_asc"
-                                selected={data.filters.sort === 'price_asc'}
-                            >
-                                {m.browse_price_asc()}
-                            </option>
-                            <option
-                                value="price_desc"
-                                selected={data.filters.sort === 'price_desc'}
-                            >
-                                {m.browse_price_desc()}
-                            </option>
-                            <option
-                                value="year_desc"
-                                selected={data.filters.sort === 'year_desc'}
-                            >
-                                {m.browse_newest_year()}
-                            </option>
-                        </select>
-                    </div>
-
-                    <!-- Keep the selected view when submitting the filters. -->
-                    <input
-                        type="hidden"
-                        name="view"
-                        value={data.filters.view}
-                    />
-                </div>
-
-                <!-- Apply the selected filters or reset the search. -->
-                <div class="mt-5 flex flex-wrap gap-3">
-                    <button
-                        type="submit"
-                        class="rounded-lg bg-red-700 px-5 py-2.5 font-semibold text-white hover:bg-red-800"
-                    >
-                        {m.browse_apply_filters()}
-                    </button>
-
-                    <a
-                        href="/browse"
-                        class="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-700 hover:bg-gray-50"
-                    >
-                        {m.browse_reset()}
-                    </a>
-                </div>
-            {/if}
-        </form>
-
-        <!-- Display the number of matching cars. -->
-        <div class="mt-7 flex items-center justify-between">
-            <h2 class="text-xl font-semibold text-gray-900">
-                {m.browse_available_cars()}
-            </h2>
-
-            <p class="text-sm text-gray-500">
-                {data.cars.length === 1
-                    ? m.browse_result_single()
-                    : m.browse_results({ count: data.cars.length })}
+            <p class="mt-2 text-gray-600">
+                {m.messages_subtitle()}
             </p>
-        </div>
 
-        <!-- Show a message when no cars match the filters. -->
-        {#if data.cars.length === 0}
-            <div
-                class="mt-5 rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-14 text-center"
-            >
-                <h3 class="text-lg font-semibold text-gray-900">
-                    {m.browse_no_cars()}
-                </h3>
+            <!-- Main chat layout with conversations and messages. -->
+            <div class="mt-8 grid min-h-[650px] grid-cols-1 overflow-hidden
+                rounded-2xl border border-gray-200 bg-white shadow-sm
+                lg:grid-cols-[320px_1fr]">
 
-                <p class="mt-2 text-gray-500">
-                    {m.browse_no_cars_description()}
-                </p>
+                <!-- Conversation list. -->
+                <section class="border-b border-gray-200 lg:border-b-0
+                    lg:border-r">
 
-                <a
-                    href="/browse"
-                    class="mt-5 inline-block rounded-lg bg-red-700 px-5 py-2.5 font-semibold text-white hover:bg-red-800"
-                >
-                    {m.browse_clear_filters()}
-                </a>
-            </div>
+                    <div class="border-b border-gray-200 p-5">
 
-            <!-- Map view: display Google Maps beside the matching cars. -->
-        {:else if data.filters.view === 'map'}
-            <div
-                class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]"
-            >
-                <div
-                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
-                >
-                    <!-- Embed the map centered on the selected location. -->
-                    <iframe
-                        title={m.browse_map_title()}
-                        src={mapUrl}
-                        class="h-[480px] w-full border-0"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                    ></iframe>
+                        <h2 class="text-lg font-semibold text-gray-900">
+                            {m.messages_conversations()}
+                        </h2>
 
-                    <div
-                        class="border-t border-gray-200 p-4 text-sm text-gray-500"
-                    >
-                        {m.browse_map_centered({ location: mapLocation })}
-                    </div>
-                </div>
-
-                <!-- Display matching cars next to the map. -->
-                <div class="space-y-3">
-                    {#each data.cars as car (car.id)}
-                        <article
-                            class="flex gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
+                        <!-- Form to start a conversation with another user. -->
+                        <form
+                            method="POST"
+                            action="?/startConversation"
+                            class="mt-4 space-y-3"
                         >
-                            <!-- Displays the first available car image or a placeholder. -->
-                            {#if imageSource(car)}
-                                <img
-                                    src={imageSource(car)}
-                                    onerror={(event) =>
-                                        markImageFailed(
-                                            event.currentTarget.getAttribute(
-                                                'src',
-                                            ),
-                                        )}
-                                    alt={`${car.brand_name} ${car.type}`}
-                                    class="h-24 w-28 rounded-lg object-cover"
-                                />
-                            {:else}
-                                <div
-                                    class="flex h-24 w-28 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs text-gray-400"
-                                >
-                                    {m.browse_no_image()}
-                                </div>
-                            {/if}
+                            <label
+                                for="receiverId"
+                                class="block text-sm font-medium text-gray-700"
+                            >
+                                {m.messages_new_chat()}
+                            </label>
 
-                            <!-- Display basic car details and a link to its location. -->
-                            <div class="min-w-0 flex-1">
-                                <h3 class="font-semibold text-gray-900">
-                                    {car.brand_name}
-                                    {car.type}
-                                </h3>
-
-                                <p class="mt-1 text-sm text-gray-500">
-                                    {car.location} · {car.production_year}
-                                </p>
-
-                                <p class="mt-2 font-bold text-red-700">
-                                    €{car.price_per_day}
-                                    {m.browse_per_day()}
-                                </p>
-
-                                <!-- Open the car's location in Google Maps. -->
-                                <a
-                                    class="mt-2 inline-block text-sm font-semibold text-red-700 hover:underline"
-                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(car.location + ', Albania')}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    {m.browse_open_location()} ↗
-                                </a>
-                                <a
-                                    href={`/booking?auto_id=${car.id}`}
-                                    class="mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
-                                >
-                                    {m.browse_book_now()}
-                                </a>
-                            </div>
-                        </article>
-                    {/each}
-                </div>
-            </div>
-
-            <!-- Grid view: display matching cars as individual cards. -->
-        {:else}
-            <div
-                class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
-                {#each data.cars as car (car.id)}
-                    <article
-                        class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                    >
-                        <!-- Displays the first available car image or a placeholder. -->
-                        {#if imageSource(car)}
-                            <img
-                                src={imageSource(car)}
-                                onerror={(event) =>
-                                    markImageFailed(
-                                        event.currentTarget.getAttribute('src'),
-                                    )}
-                                alt={`${car.brand_name} ${car.type}`}
-                                class="h-52 w-full object-cover"
+                            <!-- Selects the user who should receive the message. -->
+                            <input
+                                type="text"
+                                id="receiverUsername"
+                                list="eligibleUsers"
+                                bind:value={selectedUsername}
+                                placeholder="Search for a user..."
+                                autocomplete="off"
+                                required
+                                class="w-full rounded-lg border border-gray-300
+                                    px-3 py-2 text-sm focus:border-blue-500
+                                    focus:outline-none focus:ring-1 focus:ring-blue-500"
                             />
+
+                            <!-- Displays only users who have a booking relationship. -->
+                            <datalist id="eligibleUsers">
+                                {#each data.users as user}
+                                    <option value={user.username}></option>
+                                {/each}
+                            </datalist>
+
+                            <!-- Sends the selected user's ID to the backend. -->
+                            <input
+                                type="hidden"
+                                name="receiverId"
+                                value={selectedUser?.id ?? ''}
+                            />
+
+                            <!-- Starts or opens the conversation. -->
+                            <button
+                                type="submit"
+                                class="w-full rounded-lg bg-red-700 px-4 py-2
+                                    text-sm font-medium text-white
+                                    transition hover:bg-red-800"
+                            >
+                                {m.messages_start()}
+                            </button>
+                        </form>
+
+                        <!-- Displays an error if a conversation cannot be started. -->
+                        {#if form?.startError}
+                        <p class="mt-3 text-sm text-red-700">
+                            {form.startError === 'invalidUser'
+                                ? m.messages_error_user()
+                                : form.startError === 'userNotFound'
+                                    ? m.messages_error_not_found()
+                                    : m.messages_error_start()}
+                        </p>
+                    {/if}
+                    </div>
+
+                    <!-- Displays all existing conversations. -->
+                    <div class="divide-y divide-gray-100">
+
+                        {#if data.conversations.length === 0}
+                            <div class="p-6 text-center text-sm text-gray-500">
+                                {m.messages_empty()}
+                            </div>
                         {:else}
-                            <div
-                                class="flex h-52 items-center justify-center bg-gray-100 text-sm text-gray-400"
-                            >
-                                {m.browse_no_image_available()}
-                            </div>
+                            {#each data.conversations as conversation}
+                                <!-- Opens the selected conversation. -->
+                                <a
+                                    href={`/messages?conversation=${conversation.id}`}
+                                    class="flex items-center gap-3 p-4
+                                        transition hover:bg-gray-50"
+                                    class:bg-red-50={
+                                        data.selectedConversation?.id === conversation.id
+                                    }
+                                >
+
+                                    <!-- Displays the other user's profile image. -->
+                                    <div class="flex h-12 w-12 shrink-0
+                                        items-center justify-center
+                                        overflow-hidden rounded-full bg-red-100
+                                        text-red-700">
+
+                                        {#if conversation.other_profile_image}
+                                            <img
+                                                src={conversation.other_profile_image}
+                                                alt={conversation.other_username}
+                                                class="h-full w-full object-cover"
+                                            />
+                                        {:else}
+                                            <UserRound size={22} />
+                                        {/if}
+                                    </div>
+
+                                    <!-- Displays the username and latest message. -->
+                                    <div class="min-w-0 flex-1">
+
+                                        <p class="font-semibold text-gray-900">
+                                            {conversation.other_username}
+                                        </p>
+
+                                        <p class="mt-1 truncate text-sm text-gray-500">
+                                            {conversation.last_message
+                                                ?? m.messages_start_chatting()}
+                                        </p>
+                                    </div>
+                                </a>
+                            {/each}
                         {/if}
+                    </div>
+                </section>
 
-                        <!-- Car information displayed inside the card. -->
-                        <div class="p-5">
-                            <div class="flex items-start justify-between gap-3">
-                                <h3 class="text-xl font-semibold text-gray-900">
-                                    {car.brand_name}
-                                    {car.type}
-                                </h3>
+                <!-- Selected conversation area. -->
+                <section class="flex min-h-[600px] flex-col">
 
-                                <!-- Display the availability status. -->
-                                <span
-                                    class="shrink-0 rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700"
-                                >
-                                    {m.browse_available()}
-                                </span>
+                    {#if data.selectedConversation}
+
+                        <!-- Conversation header. -->
+                        <div class="flex items-center gap-3 border-b
+                            border-gray-200 p-5">
+
+                            <!-- Displays the conversation partner's profile image. -->
+                            <div class="flex h-11 w-11 items-center
+                                justify-center overflow-hidden rounded-full
+                                bg-red-100 text-red-700">
+
+                                {#if data.selectedConversation.participant?.profile_image}
+                                    <img
+                                        src={data.selectedConversation.participant.profile_image}
+                                        alt="Profile"
+                                        class="h-full w-full object-cover"
+                                    />
+                                {:else}
+                                    <UserRound size={20} />
+                                {/if}
                             </div>
 
-                            <p class="mt-2 text-sm text-gray-500">
-                                {car.location}
-                            </p>
+                            <div>
+                                <h2 class="font-semibold text-gray-900">
+                                    {data.selectedConversation.participant?.username}
+                                </h2>
 
-                            <!-- Display the car's year, seat count, and color. -->
-                            <div
-                                class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-600"
-                            >
-                                <span>{car.production_year}</span>
-                                <span
-                                    >{car.number_of_seats}
-                                    {m.browse_seats()}</span
-                                >
-                                <span>{car.color}</span>
-                            </div>
-
-                            <!-- Display the daily price and Google Maps link. -->
-                            <div
-                                class="mt-5 flex items-center justify-between border-t border-gray-100 pt-4"
-                            >
-                                <p class="text-lg font-bold text-red-700">
-                                    €{car.price_per_day}
-                                    <span
-                                        class="text-sm font-normal text-gray-500"
-                                    >
-                                        {m.browse_per_day()}
-                                    </span>
+                                <p class="text-sm text-gray-500">
+                                    {m.messages_conversation()}
                                 </p>
-
-                                <a
-                                    class="text-sm font-semibold text-red-700 hover:underline"
-                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(car.location + ', Albania')}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    {m.browse_view_location()} ↗
-                                </a>
-                                <a
-                                    href={`/booking?auto_id=${car.id}`}
-                                    class="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
-                                >
-                                    {m.browse_book_now()}
-                                </a>
                             </div>
                         </div>
-                    </article>
-                {/each}
+
+                        <!-- Displays the message history. -->
+                        <div class="flex-1 space-y-4 overflow-y-auto p-5">
+
+                            {#if data.chatMessages.length === 0}
+                                <div class="flex h-full flex-col items-center
+                                    justify-center text-center text-gray-500">
+
+                                    <MessageSquare size={40} />
+
+                                    <p class="mt-3">
+                                        {m.messages_no_messages()}
+                                    </p>
+
+                                    <p class="text-sm">
+                                        {m.messages_first()}
+                                    </p>
+                                </div>
+                            {:else}
+                                {#each data.chatMessages as message}
+                                    <!-- Aligns messages depending on the sender. -->
+                                    <div
+                                        class="flex"
+                                        class:justify-end={
+                                            message.sender_id === data.currentUserId
+                                        }
+                                        class:justify-start={
+                                            message.sender_id !== data.currentUserId
+                                        }
+                                    >
+
+                                        <!-- Message bubble. -->
+                                        <div
+                                            class="max-w-[80%] rounded-2xl px-4
+                                                py-3"
+                                            class:bg-red-700={
+                                                message.sender_id === data.currentUserId
+                                            }
+                                            class:text-white={
+                                                message.sender_id === data.currentUserId
+                                            }
+                                            class:bg-gray-100={
+                                                message.sender_id !== data.currentUserId
+                                            }
+                                            class:text-gray-900={
+                                                message.sender_id !== data.currentUserId
+                                            }
+                                        >
+
+                                            <!-- Displays the message text. -->
+                                            <p class="whitespace-pre-wrap
+                                                break-words text-sm">
+                                                {message.message_text}
+                                            </p>
+
+                                            <!-- Displays the message timestamp. -->
+                                            <p class="mt-2 text-xs opacity-70">
+                                                {new Date(message.created_at)
+                                                    .toLocaleString()}
+                                            </p>
+                                        </div>
+                                    </div>
+                                {/each}
+                            {/if}
+                        </div>
+
+                        <!-- Displays message validation errors. -->
+                        {#if form?.messageError}
+                            <p class="px-5 text-sm text-red-700">
+                                {form.messageError === 'emptyMessage'
+                                    ? m.messages_error_empty()
+                                    : form.messageError === 'messageTooLong'
+                                        ? m.messages_error_too_long()
+                                        : m.messages_error_no_access()}
+                            </p>
+                        {/if}
+
+                        <!-- Form for sending a message. -->
+                        <form
+                            method="POST"
+                            action="?/sendMessage"
+                            class="flex items-end gap-3 border-t
+                                border-gray-200 p-4"
+                        >
+
+                            <!-- Sends the conversation ID to the server. -->
+                            <input
+                                type="hidden"
+                                name="conversationId"
+                                value={data.selectedConversation.id}
+                            />
+
+                            <!-- Text field for the new message. -->
+                            <textarea
+                                name="message"
+                                bind:value={messageText}
+                                required
+                                maxlength="2000"
+                                rows="2"
+                                placeholder={m.messages_placeholder()}
+                                class="max-h-32 min-h-12 flex-1 resize-y
+                                    rounded-xl border border-gray-300
+                                    px-4 py-3 text-sm outline-none
+                                    focus:border-red-700 focus:ring-2
+                                    focus:ring-red-100"
+                            ></textarea>
+
+                            <!-- Sends the message. -->
+                            <button
+                                type="submit"
+                                class="flex h-12 w-12 shrink-0
+                                    items-center justify-center rounded-xl
+                                    bg-red-700 text-white transition
+                                    hover:bg-red-800"
+                                aria-label={m.messages_send()}
+                            >
+                                <Send size={20} />
+                            </button>
+                        </form>
+
+                    {:else}
+
+                        <!-- Empty state when no conversation is selected. -->
+                        <div class="flex flex-1 flex-col items-center
+                            justify-center p-8 text-center">
+
+                            <div class="flex h-20 w-20 items-center
+                                justify-center rounded-full bg-red-50
+                                text-red-700">
+                                <MessageSquare size={36} />
+                            </div>
+
+                            <h2 class="mt-5 text-xl font-semibold text-gray-900">
+                                {m.messages_empty_title()}
+                            </h2>
+
+                            <p class="mt-2 max-w-sm text-gray-500">
+                                {m.messages_empty_description()}
+                            </p>
+                        </div>
+
+                    {/if}
+                </section>
             </div>
-        {/if}
-    </div>
+        </div>
+    </main>
 </div>
