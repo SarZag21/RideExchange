@@ -84,8 +84,11 @@
         // Creates a marker for each matching vehicle.
         for (const car of cars) {
 
-            // Finds the coordinates of the vehicle's city.
-            const coordinates = getCityCoordinates(car.location);
+           // Uses the saved pickup coordinates when available.
+        const coordinates =
+            car.latitude != null && car.longitude != null
+                ? [Number(car.latitude), Number(car.longitude)]
+                : getCityCoordinates(car.location);
 
             // Skips vehicles with unknown locations.
             if (!coordinates) continue;

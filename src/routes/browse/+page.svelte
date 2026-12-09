@@ -402,7 +402,11 @@
                                 <!-- Open the car's location in Google Maps. -->
                                 <a
                                     class="mt-2 inline-block text-sm font-semibold text-red-700 hover:underline"
-                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(car.location + ', Albania')}`}
+                                    href={`https://www.google.com/maps/search/?api=1&query=${
+                                    car.latitude != null && car.longitude != null
+                                        ? `${car.latitude},${car.longitude}`
+                                        : encodeURIComponent(car.location + ', Albania')
+                                }`}
                                     target="_blank"
                                     rel="noreferrer"
                                 >
