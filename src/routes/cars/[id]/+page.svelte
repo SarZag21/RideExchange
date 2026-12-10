@@ -2,20 +2,55 @@
     import { resolve } from '$app/paths';
     // Importiert die Übersetzungen für die Fahrzeugdetailseite.
     import * as m from '$lib/paraglide/messages.js';
+    import { getLocale } from '$lib/paraglide/runtime.js';
     // Importiert die Symbole für die Fahrzeugdaten.
     import { Calendar, Armchair, Palette, MapPin, CalendarCheck,  ArrowRight  } from 'lucide-svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data } = $props();
-    // Formatiert das Datum für die Fahrzeugdetailseite.
-    function formatDate(date) {
-       if (!date) return m.vehicle_details_not_specified();
+    // Ordnet jeder Sprache das passende Gebietsschema zu.
+    const localeMap = {
+        en: 'en-GB',
+        de: 'de-AT',
+        sq: 'sq-AL'
+    };
+    // Albanische Monatsnamen für Browser ohne Albanisch-Unterstützung.
+    const albanianMonths = [
+        'janar', 'shkurt', 'mars', 'prill',
+        'maj', 'qershor', 'korrik', 'gusht',
+        'shtator', 'tetor', 'nëntor', 'dhjetor'
+    ];
+   // Formatiert das Datum entsprechend der ausgewählten Sprache.
+function formatDate(date) {
+    if (!date) return m.vehicle_details_not_specified();
 
-        return new Intl.DateTimeFormat('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-            timeZone: 'UTC'
-        }).format(new Date(date));
+    const parsedDate = new Date(date);
+    const locale = getLocale();
+
+    if (locale === 'sq') {
+        const day = parsedDate.getUTCDate();
+        const month = albanianMonths[parsedDate.getUTCMonth()];
+        const year = parsedDate.getUTCFullYear();
+
+        return `${day} ${month} ${year}`;
+    }
+
+    return new Intl.DateTimeFormat(localeMap[locale], {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+    }).format(parsedDate);
+}
+    // Formatiert den Mietpreis entsprechend der ausgewählten Sprache.
+    function formatPrice(price) {
+        const locale = getLocale() === 'sq'
+            ? 'de-DE'
+            : localeMap[getLocale()];
+
+        return new Intl.NumberFormat(locale, {
+            style: 'currency',
+            currency: 'EUR'
+        }).format(Number(price));
     }
     // Speichert die verfügbaren Fahrzeugbilder.
     let images = $derived(
@@ -133,9 +168,9 @@
             <!-- Zeigt den Mietpreis pro Tag an. -->
             <div class="mt-5 flex items-baseline gap-2">
                 <span class="text-3xl font-bold text-red-700">
-                    €{Number(data.car.price_per_day).toFixed(2)}
+                   {formatPrice(data.car.price_per_day)}
                 </span>
-                <span class="text-gray-500">/ {m.vehicle_details_per_day()}</span>
+                <span class="text-gray-500">{m.vehicle_details_per_day()}</span>
             </div>
 
             <!-- Zeigt den verfügbaren Mietzeitraum an. -->
