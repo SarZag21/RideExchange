@@ -1,7 +1,7 @@
 <script>
     import { resolve } from '$app/paths';
     // Importiert die Symbole für die Fahrzeugdaten.
-    import { Calendar, Armchair, Palette, MapPin, CalendarCheck } from 'lucide-svelte';
+    import { Calendar, Armchair, Palette, MapPin, CalendarCheck,  ArrowRight  } from 'lucide-svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data } = $props();
     // Formatiert das Datum für die Fahrzeugdetailseite.
@@ -156,6 +156,14 @@
                     </div>
                 </div>
             </div>
+            <!-- Leitet zur Buchungsseite des ausgewählten Fahrzeugs weiter. -->
+            <a
+                href={resolve(`/booking?auto_id=${data.car.id}`)}
+                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-red-800"
+            >
+                Book now
+                <ArrowRight class="h-5 w-5" />
+            </a>
         </aside>
         </div>
     </div>
