@@ -219,5 +219,23 @@
 "messages_error_length": "The message cannot exceed 2000 characters.",
 "messages_error_access": "You do not have access to this conversation.",
 "browse_pickup_date": "Pickup date",
-"browse_return_date": "Return date"
+"browse_return_date": "Return date",
+
+
+"vehicle_details_back": "Back to Browse Cars",
+"vehicle_details_specifications": "Vehicle specifications",
+"vehicle_details_production_year": "Production year",
+"vehicle_details_seats": "Seats",
+"vehicle_details_color": "Color",
+"vehicle_details_pickup_location": "Pickup location",
+"vehicle_details_rental_information": "Rental information",
+"vehicle_details_per_day": "/ day",
+"vehicle_details_availability": "Availability period",
+"vehicle_details_available_from": "Available from",
+"vehicle_details_available_until": "Available until",
+"vehicle_details_not_specified": "Not specified",
+"vehicle_details_no_image": "No image available",
+"vehicle_details_view_image": "View image {number}",
+"vehicle_details_image_alt": "Vehicle {number}",
+"vehicle_details_book_now": "Book now"
 }
