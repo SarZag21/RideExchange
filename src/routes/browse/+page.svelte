@@ -1,10 +1,10 @@
 <script>
+    // Importiert die Funktion zur Auflösung interner Routen.
+    import { resolve } from '$app/paths';
     // Imports the interactive vehicle map component.
     import VehicleMap from '$lib/components/VehicleMap.svelte';
     // Imports the localization messages and runtime functions.
     import * as m from '$lib/paraglide/messages.js';
-    // Importiert die Funktion zur Auflösung interner Routen.
-    import { resolve } from '$app/paths';
     // Importiert die reaktive Klasse für URL-Parameter.
     import { SvelteURLSearchParams } from 'svelte/reactivity';
     // Get cars, brands, and filters from the server.
@@ -62,7 +62,7 @@
             <!-- Switch between grid and map views while preserving filters. -->
             <div class="flex items-center gap-2 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gray-200">
                 <a
-                   href={`${resolve('/browse')}?${buildViewUrl('grid')}`}
+                  href={resolve(`/browse?${buildViewUrl('grid')}`)}
                     class={`rounded-lg px-4 py-2 text-sm font-semibold ${
                         data.filters.view === 'grid'
                             ? 'bg-red-700 text-white'
@@ -73,7 +73,7 @@
                 </a>
 
                 <a
-                  href={`${resolve('/browse')}?${buildViewUrl('map')}`}
+                    href={resolve(`/browse?${buildViewUrl('map')}`)}
                     class={`rounded-lg px-4 py-2 text-sm font-semibold ${
                         data.filters.view === 'map'
                             ? 'bg-red-700 text-white'
@@ -398,7 +398,7 @@
                                    {m.browse_open_location()} ↗
                                 </a>
                                 <a
-                                    href={`${resolve('/booking')}?auto_id=${car.id}`}
+                                   href={resolve(`/booking?auto_id=${car.id}`)}
                                     class="relative z-10 mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                 {m.browse_book_now()}
@@ -476,7 +476,7 @@
                                   	{m.browse_view_location()} ↗
                                 </a>
                                  <a
-                                 href={`${resolve('/booking')}?auto_id=${car.id}`}
+                                 href={resolve(`/booking?auto_id=${car.id}`)}
                                  class="relative z-10 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                      {m.browse_book_now()}
