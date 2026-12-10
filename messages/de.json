@@ -219,7 +219,24 @@
 "messages_error_length": "Die Nachricht darf maximal 2000 Zeichen enthalten.",
 "messages_error_access": "Du hast keinen Zugriff auf diese Unterhaltung.",
 "browse_pickup_date": "Abholdatum",
-"browse_return_date": "Rückgabedatum"
+"browse_return_date": "Rückgabedatum",
+
+"vehicle_details_back": "Zurück zur Fahrzeugübersicht",
+"vehicle_details_specifications": "Fahrzeugdaten",
+"vehicle_details_production_year": "Baujahr",
+"vehicle_details_seats": "Sitzplätze",
+"vehicle_details_color": "Farbe",
+"vehicle_details_pickup_location": "Abholort",
+"vehicle_details_rental_information": "Mietinformationen",
+"vehicle_details_per_day": "/ Tag",
+"vehicle_details_availability": "Verfügbarkeitszeitraum",
+"vehicle_details_available_from": "Verfügbar ab",
+"vehicle_details_available_until": "Verfügbar bis",
+"vehicle_details_not_specified": "Nicht angegeben",
+"vehicle_details_no_image": "Kein Bild verfügbar",
+"vehicle_details_view_image": "Bild {number} anzeigen",
+"vehicle_details_image_alt": "Fahrzeugbild {number}",
+"vehicle_details_book_now": "Jetzt buchen"
 }
 
 
