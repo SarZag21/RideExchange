@@ -231,6 +231,23 @@
 "messages_error_length": "Mesazhi nuk mund të jetë më i gjatë se 2000 karaktere.",
 "messages_error_access": "Nuk ke qasje në këtë bisedë.",
 "browse_pickup_date": "Data e marrjes",
-"browse_return_date": "Data e kthimit"
+"browse_return_date": "Data e kthimit",
+
+"vehicle_details_back": "Kthehu te lista e automjeteve",
+"vehicle_details_specifications": "Specifikimet e automjetit",
+"vehicle_details_production_year": "Viti i prodhimit",
+"vehicle_details_seats": "Vendet e uljes",
+"vehicle_details_color": "Ngjyra",
+"vehicle_details_pickup_location": "Vendndodhja e marrjes",
+"vehicle_details_rental_information": "Informacioni i qirasë",
+"vehicle_details_per_day": "/ ditë",
+"vehicle_details_availability": "Periudha e disponueshmërisë",
+"vehicle_details_available_from": "I disponueshëm nga",
+"vehicle_details_available_until": "I disponueshëm deri më",
+"vehicle_details_not_specified": "Nuk është përcaktuar",
+"vehicle_details_no_image": "Nuk ka fotografi",
+"vehicle_details_view_image": "Shfaq fotografinë {number}",
+"vehicle_details_image_alt": "Fotografia e automjetit {number}",
+"vehicle_details_book_now": "Rezervo tani"
 
 }
