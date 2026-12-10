@@ -52,6 +52,31 @@ function formatDate(date) {
             currency: 'EUR'
         }).format(Number(price));
     }
+
+    // Enthält die Übersetzungen der Fahrzeugfarben.
+    const colorTranslations = {
+        black: { en: 'Black', de: 'Schwarz', sq: 'E zezë' },
+        white: { en: 'White', de: 'Weiß', sq: 'E bardhë' },
+        red: { en: 'Red', de: 'Rot', sq: 'E kuqe' },
+        blue: { en: 'Blue', de: 'Blau', sq: 'Blu' },
+        green: { en: 'Green', de: 'Grün', sq: 'E gjelbër' },
+        gray: { en: 'Gray', de: 'Grau', sq: 'Gri' },
+        grey: { en: 'Grey', de: 'Grau', sq: 'Gri' },
+        silver: { en: 'Silver', de: 'Silber', sq: 'E argjendtë' },
+        yellow: { en: 'Yellow', de: 'Gelb', sq: 'E verdhë' },
+        brown: { en: 'Brown', de: 'Braun', sq: 'Kafe' },
+        orange: { en: 'Orange', de: 'Orange', sq: 'Portokalli' },
+        beige: { en: 'Beige', de: 'Beige', sq: 'Bezhë' }
+    };
+
+    // Übersetzt die Fahrzeugfarbe in die ausgewählte Sprache.
+    function formatColor(color) {
+        if (!color?.trim()) return '—';
+
+        const normalizedColor = color.trim().toLowerCase();
+
+        return colorTranslations[normalizedColor]?.[getLocale()] ?? color;
+    }
     // Speichert die verfügbaren Fahrzeugbilder.
     let images = $derived(
         data.images.length > 0
@@ -143,7 +168,7 @@ function formatDate(date) {
                         <Palette class="h-6 w-6 text-red-700" />
                         <div>
                             <p class="text-sm text-gray-500">{m.vehicle_details_color()}</p>
-                            <p class="font-semibold">{data.car.color || '—'}</p>
+                            <p class="font-semibold">{formatColor(data.car.color)}</p>
                         </div>
                     </div>
 
