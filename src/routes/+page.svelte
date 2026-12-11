@@ -1,6 +1,7 @@
 
 <script>
   let { data } = $props();
+  import * as m from '$lib/paraglide/messages.js';
 </script>
 
  
@@ -14,21 +15,19 @@
      <section class="grid items-center gap-8 md:grid-cols-2">
       <div>
         <p class="mb-4 font-medium text-red-700">
-          YOUR JOURNEY STARTS HERE
+            {m.home_intro_label()}
         </p>
 
         <h1 class="mb-6 text-5xl font-bold leading-tight">
-          Find your next ride.
-          Discover the freedom.
+          	{m.home_title()}
         </h1>
 
         <p class="mb-8 text-lg text-gray-500">
-          Rent cars directly from their owners and find the right
-          ride for your next journey.
+          {m.home_description()}
         </p>
 
-        <a href="/cars" class="inline-block rounded-lg bg-red-700 px-6 py-3 text-white hover:bg-red-800">
-          Explore cars →
+        <a href="/browse" class="inline-block rounded-lg bg-red-700 px-6 py-3 text-white hover:bg-red-800">
+          {m.home_explore()} →
         </a>
       </div>
 
@@ -55,15 +54,15 @@
 <section class="mx-auto mt-20 max-w-6xl px-8">
     <div class="text-center">
         <p class="mb-3 text-sm font-semibold tracking-widest text-red-700">
-            WHY RIDE EXCHANGE?
+            {m.home_why()}
         </p>
 
         <h2 class="text-3xl font-bold tracking-tight text-slate-900">
-            A better way to get around.
+            {m.home_benefits_title()}
         </h2>
 
         <p class="mx-auto mt-4 max-w-xl text-gray-500">
-            Everything you need for a simple, safe and flexible journey.
+            {m.home_benefits_description()}
         </p>
     </div>
 
@@ -74,11 +73,11 @@
             </div>
 
             <h3 class="mt-6 text-xl font-bold text-slate-900">
-                Affordable prices
+                {m.home_affordable()}
             </h3>
 
             <p class="mt-3 leading-relaxed text-gray-500">
-                Find cars at prices that fit your budget and your travel plans.
+                {m.home_affordable_description()}
             </p>
         </div>
 
@@ -88,11 +87,11 @@
             </div>
 
             <h3 class="mt-6 text-xl font-bold text-slate-900">
-                Trusted owners
+                {m.home_trusted()}
             </h3>
 
             <p class="mt-3 leading-relaxed text-gray-500">
-                Connect directly with local car owners and enjoy a simple booking experience.
+                {m.home_trusted_description()}
             </p>
         </div>
 
@@ -102,11 +101,11 @@
             </div>
 
             <h3 class="mt-6 text-xl font-bold text-slate-900">
-                Flexible journeys
+                {m.home_flexible()}
             </h3>
 
             <p class="mt-3 leading-relaxed text-gray-500">
-                Choose a car that suits your destination, schedule and needs.
+                {m.home_flexible_description()}
             </p>
         </div>
     </div>
@@ -115,12 +114,11 @@
 <section class="mx-auto mt-14 max-w-6xl px-8">
     <div class="rounded-2xl bg-red-700 px-8 py-12 text-center text-white">
         <h2 class="text-3xl font-bold">
-            Have a car? Let it earn.
+            {m.home_owner_title()}
         </h2>
 
         <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-red-100">
-            Share your car with others and earn money while helping
-            people find their perfect ride.
+            {m.home_owner_description()}
         </p>
 
         {#if data.user}
@@ -128,14 +126,14 @@
                 href="/cars/new"
                 class="mt-8 inline-block rounded-lg bg-white px-7 py-3 font-semibold text-red-700 transition hover:bg-gray-100"
             >
-                List your car →
+                {m.home_list_car()} →
             </a>
         {:else}
             <a
                 href="/register"
                 class="mt-8 inline-block rounded-lg bg-white px-7 py-3 font-semibold text-red-700 transition hover:bg-gray-100"
             >
-                Become an owner →
+                {m.home_become_owner()} →
             </a>
         {/if}
     </div>
@@ -153,20 +151,20 @@
 
         <nav class="flex flex-wrap justify-center gap-8 text-sm font-medium text-gray-600">
             <a href="/guide" class="transition hover:text-red-700">
-                Guide
+                {m.home_guide()}
             </a>
 
-            <a href="/cars" class="transition hover:text-red-700">
-                Explore cars
+            <a href="/browse" class="transition hover:text-red-700">
+                {m.home_explore()}
             </a>
 
             <a href="/login" class="transition hover:text-red-700">
-                Log in
+                {m.home_login()}
             </a>
         </nav>
 
         <p class="text-sm text-gray-400">
-            © 2026 RideExchange. All rights reserved.
+            {m.home_copyright()}
         </p>
 
     </div>

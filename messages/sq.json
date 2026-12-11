@@ -248,6 +248,26 @@
 "vehicle_details_no_image": "Nuk ka fotografi",
 "vehicle_details_view_image": "Shfaq fotografinë {number}",
 "vehicle_details_image_alt": "Fotografia e automjetit {number}",
-"vehicle_details_book_now": "Rezervo tani"
+"vehicle_details_book_now": "Rezervo tani",
+"home_intro_label": "UDHËTIMI YT FILLON KËTU",
+"home_title": "Gjej makinën tënde të radhës. Zbulo lirinë.",
+"home_description": "Merr makina me qira drejtpërdrejt nga pronarët dhe gjej makinën e duhur për udhëtimin tënd të radhës.",
+"home_explore": "Eksploro makinat",
+"home_why": "PSE RIDE EXCHANGE?",
+"home_benefits_title": "Një mënyrë më e mirë për të udhëtuar.",
+"home_benefits_description": "Gjithçka që të nevojitet për një udhëtim të thjeshtë, të sigurt dhe fleksibël.",
+"home_affordable": "Çmime të përballueshme",
+"home_affordable_description": "Gjej makina me çmime që përshtaten me buxhetin dhe planet e tua të udhëtimit.",
+"home_trusted": "Pronarë të besueshëm",
+"home_trusted_description": "Kontakto drejtpërdrejt pronarët lokalë të makinave dhe shijo një proces të thjeshtë rezervimi.",
+"home_flexible": "Udhëtime fleksibël",
+"home_flexible_description": "Zgjidh një makinë që përshtatet me destinacionin, orarin dhe nevojat e tua.",
+"home_owner_title": "Ke një makinë? Fito para prej saj.",
+"home_owner_description": "Ndaje makinën tënde me të tjerët dhe fito para duke i ndihmuar të gjejnë makinën e duhur.",
+"home_list_car": "Publiko makinën tënde",
+"home_become_owner": "Bëhu ofrues",
+"home_guide": "Udhëzues",
+"home_login": "Hyr",
+"home_copyright": "© 2026 RideExchange. Të gjitha të drejtat e rezervuara."
 
 }
