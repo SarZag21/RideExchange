@@ -1,5 +1,5 @@
 <script>
-    import { Globe } from 'lucide-svelte';
+    import { Globe, Bell } from 'lucide-svelte';
     import { setLocale, getLocale } from '$lib/paraglide/runtime.js';
     import './layout.css';
     import favicon from '$lib/assets/favicon.svg';
@@ -69,6 +69,21 @@
     {/each}
 </div>
         {#if data.user}
+        <!-- Displays the notification icon for logged-in users. -->
+<a
+    href="/notifications"
+    onclick={() => menuOpen = false}
+    class="relative rounded-full p-2 text-gray-600 transition hover:bg-red-50 hover:text-red-700"
+    aria-label="Notifications"
+>
+    <Bell size={23} />
+    <!-- Displays the number of unread notifications. -->
+{#if data.unreadCount > 0}
+    <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-700 px-1 text-xs font-bold text-white">
+        {data.unreadCount}
+    </span>
+{/if}
+</a>
             <form method="POST" action="/logout">
                 <button
                     type="submit"

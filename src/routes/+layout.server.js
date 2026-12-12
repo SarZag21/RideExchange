@@ -1,9 +1,26 @@
+import pool from '#lib/server/database.js';
 
-// Lädt den angemeldeten Benutzer.
-export function load({ locals }) {
+// Loads the logged-in user and unread notification count.
+export async function load({ locals }) {
 
-    // Übergibt den Benutzer an die Seiten.
+    // Stores the number of unread notifications.
+    let unreadCount = 0;
+
+    // Only retrieves notifications for logged-in users.
+    if (locals.user) {
+        const [rows] = await pool.execute(`
+            SELECT COUNT(*) AS unreadCount
+            FROM notifications
+            WHERE user_id = ?
+            AND is_read = FALSE
+        `, [locals.user.id]);
+
+        unreadCount = Number(rows[0].unreadCount);
+    }
+
+    // Passes the user and notification count to the pages.
     return {
-        user: locals.user
+        user: locals.user,
+        unreadCount
     };
 }
