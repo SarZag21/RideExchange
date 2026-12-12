@@ -22,7 +22,7 @@
             </p>
 
             <div class="mt-9 flex justify-center">
-                <a href="/cars"
+                <a href="/browse"
                     class="rounded-lg bg-red-700 px-8 py-4 font-semibold text-white shadow-lg shadow-red-700/20 transition hover:-translate-y-1 hover:bg-red-800">
                     {m.explore_cars()} →
                 </a>
