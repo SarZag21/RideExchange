@@ -41,6 +41,66 @@
                 <p class="mt-1 text-sm text-gray-600">
                     {notification.message}
                 </p>
+                <!-- Displays booking actions for active requests belonging to the owner. -->
+{#if notification.booking_status === 'pending'
+    && notification.is_active
+    && Number(notification.owner_id) === Number(data.user.id)}
+
+    <form
+        method="POST"
+        action="?/respondToBooking"
+        use:enhance
+        class="mt-4 flex gap-3"
+    >
+        <input
+            type="hidden"
+            name="booking_id"
+            value={notification.booking_id}
+        />
+
+        <button
+            type="submit"
+            name="decision"
+            value="accepted"
+            class="rounded-lg bg-red-700 px-5 py-2 text-sm font-medium text-white hover:bg-red-800"
+        >
+            Accept
+        </button>
+
+        <button
+            type="submit"
+            name="decision"
+            value="rejected"
+            class="rounded-lg border border-gray-300 px-5 py-2 text-sm font-medium hover:bg-gray-100"
+        >
+            Reject
+        </button>
+        </form>
+
+{:else if notification.booking_status === 'accepted' && notification.is_active}
+
+    <!-- Displays the accepted booking status. -->
+    <span class="mt-3 inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
+        Accepted – Awaiting payment
+    </span>
+
+{:else if notification.booking_status === 'rejected'}
+
+    <!-- Displays the rejected booking status. -->
+    <span class="mt-3 inline-block rounded-full bg-red-100 px-3 py-1 text-sm font-medium text-red-700">
+        Rejected
+    </span>
+
+{:else if notification.booking_status === 'expired'
+    || (['pending', 'accepted'].includes(notification.booking_status)
+        && !notification.is_active)}
+
+    <!-- Displays the expired booking status. -->
+    <span class="mt-3 inline-block rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
+        Expired
+    </span>
+
+{/if}
             </div>
 
             <!-- Indicates an unread notification. -->
