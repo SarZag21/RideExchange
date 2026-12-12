@@ -1,13 +1,11 @@
-
 <script>
     import { enhance } from '$app/forms';
 
     let { data, form } = $props();
 
-    let startDate = $state('');
-    let endDate = $state('');
-
-    const today = new Date().toISOString().slice(0, 10);
+    // Use the rental dates selected on the browse page.
+let startDate = $state(data.startDate ?? '');
+let endDate = $state(data.endDate ?? '');
 
     let days = $derived(
         startDate && endDate && endDate > startDate
@@ -144,36 +142,34 @@
                             value={data.auto.id}
                         />
 
-                        <label for="start_date"
-                            class="block font-medium text-gray-700">
-                            Start date
-                        </label>
+                        <!-- Pass the selected rental dates to the server. -->
+<input type="hidden" name="start_date" value={startDate} />
+<input type="hidden" name="end_date" value={endDate} />
 
-                        <input
-                            id="start_date"
-                            name="start_date"
-                            type="date"
-                            min={today}
-                            bind:value={startDate}
-                            required
-                            class="mt-2 w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-red-700"
-                        />
+<!-- Display the selected rental dates. -->
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-                        <label for="end_date"
-                            class="mt-6 block font-medium text-gray-700">
-                            End date
-                        </label>
+    <div class="rounded-xl bg-gray-50 p-4">
+        <p class="text-sm text-gray-500">Pick-up date</p>
+        <p class="mt-2 font-semibold text-gray-900">
+            {startDate || 'Not selected'}
+        </p>
+    </div>
 
-                        <input
-                            id="end_date"
-                            name="end_date"
-                            type="date"
-                            min={startDate || today}
-                            bind:value={endDate}
-                            required
-                            class="mt-2 w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-red-700"
-                        />
+    <div class="rounded-xl bg-gray-50 p-4">
+        <p class="text-sm text-gray-500">Return date</p>
+        <p class="mt-2 font-semibold text-gray-900">
+            {endDate || 'Not selected'}
+        </p>
+    </div>
 
+</div>
+
+<!-- Allow the user to change the rental dates. -->
+<a href="/browse?startDate={startDate}&endDate={endDate}"
+    class="mt-3 inline-block text-sm font-medium text-red-700 hover:underline">
+    {startDate && endDate ? 'Change dates' : 'Select rental dates'}
+</a>
                         {#if days > 0}
 
                             <div class="mt-8 rounded-xl bg-gray-50 p-5">
@@ -210,7 +206,7 @@
                             disabled={days <= 0}
                             class="mt-6 w-full rounded-lg bg-red-700 px-6 py-3 font-medium text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:bg-gray-400"
                         >
-                            Confirm booking
+                            Request booking
                         </button>
 
                     </form>

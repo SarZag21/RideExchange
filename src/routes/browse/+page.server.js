@@ -79,12 +79,20 @@ export async function load({ url }) {
             '(autos.available_until IS NULL OR autos.available_until >= ?)',
         );
         values.push(endDate);
-        conditions.push(`NOT EXISTS (
-            SELECT 1 FROM bookings
-            WHERE bookings.auto_id = autos.id
-            AND bookings.start_date < ?
-            AND bookings.end_date > ?
-        )`);
+        // Exclude cars with overlapping active reservations.
+conditions.push(`NOT EXISTS (
+    SELECT 1 FROM bookings
+    WHERE bookings.auto_id = autos.id
+    AND bookings.start_date < ?
+    AND bookings.end_date > ?
+    AND (
+        bookings.status = 'confirmed'
+        OR (
+            bookings.status IN ('pending', 'accepted')
+            AND bookings.expires_at > NOW()
+        )
+    )
+)`);
         values.push(endDate, startDate);
     }
 

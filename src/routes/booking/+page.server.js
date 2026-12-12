@@ -1,9 +1,11 @@
-
 import pool from '$lib/server/database.js';
 import { fail } from '@sveltejs/kit';
 
 export async function load({ url, locals }) {
     const autoId = url.searchParams.get('auto_id');
+    // Read the selected rental dates from the URL.
+const startDate = url.searchParams.get('startDate') ?? '';
+const endDate = url.searchParams.get('endDate') ?? '';
 
     if (!autoId || !/^\d+$/.test(autoId)) {
         return {
@@ -31,12 +33,14 @@ export async function load({ url, locals }) {
     const auto = autos[0] || null;
 
     return {
-        auto,
-        loggedIn: !!locals.user,
-        isOwner: auto && locals.user
-            ? Number(auto.owner_id) === Number(locals.user.id)
-            : false
-    };
+    auto,
+    startDate,
+    endDate,
+    loggedIn: !!locals.user,
+    isOwner: auto && locals.user
+        ? Number(auto.owner_id) === Number(locals.user.id)
+        : false
+};
 }
 
 export const actions = {
@@ -97,7 +101,13 @@ export const actions = {
 
             // Retrieve the car and lock it during booking.
             const [autos] = await connection.execute(`
-                SELECT id, user_id, price_per_day, status
+                SELECT
+                  id,
+                    user_id,
+                    price_per_day,
+                    status,
+                    DATE_FORMAT(available_from, '%Y-%m-%d') AS available_from,
+                    DATE_FORMAT(available_until, '%Y-%m-%d') AS available_until
                 FROM autos
                 WHERE id = ?
                 FOR UPDATE
@@ -129,16 +139,33 @@ export const actions = {
                     error: 'This car is currently unavailable.'
                 });
             }
+            // Check whether the requested dates are within the owner's availability period.
+if (
+    (auto.available_from && startDate < auto.available_from) ||
+    (auto.available_until && endDate > auto.available_until)
+) {
+    await connection.rollback();
 
-            // Check for overlapping reservations.
-            const [existingBookings] = await connection.execute(`
-                SELECT id
-                FROM bookings
-                WHERE auto_id = ?
-                AND start_date < ?
-                AND end_date > ?
-                LIMIT 1
-            `, [autoId, endDate, startDate]);
+    return fail(400, {
+        error: 'This car is not available for the selected rental dates.'
+    });
+}
+            // Check for overlapping active reservations.
+const [existingBookings] = await connection.execute(`
+    SELECT id
+    FROM bookings
+    WHERE auto_id = ?
+    AND start_date < ?
+    AND end_date > ?
+    AND (
+        status = 'confirmed'
+        OR (
+            status IN ('pending', 'accepted')
+            AND expires_at > NOW()
+        )
+    )
+    LIMIT 1
+`, [autoId, endDate, startDate]);
 
             if (existingBookings.length > 0) {
                 await connection.rollback();
