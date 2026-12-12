@@ -123,7 +123,7 @@
 
         {#if data.user}
             <a
-                href="/cars/new"
+                href="/cars"
                 class="mt-8 inline-block rounded-lg bg-white px-7 py-3 font-semibold text-red-700 transition hover:bg-gray-100"
             >
                 {m.home_list_car()} →
