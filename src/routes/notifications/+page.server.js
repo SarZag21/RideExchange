@@ -1,5 +1,5 @@
 import pool from '$lib/server/database.js';
-import { redirect } from '@sveltejs/kit';
+import { redirect, fail } from '@sveltejs/kit';
 
 export async function load({ locals }) {
 
@@ -27,3 +27,30 @@ export async function load({ locals }) {
         notifications
     };
 }
+export const actions = {
+    markAsRead: async ({ request, locals }) => {
+
+        // Checks whether the user is logged in.
+        if (!locals.user) {
+            return fail(401);
+        }
+
+        // Retrieves the notification ID.
+        const formData = await request.formData();
+        const notificationId = Number(formData.get('notification_id'));
+
+        // Validates the notification ID.
+        if (!Number.isSafeInteger(notificationId) || notificationId <= 0) {
+            return fail(400);
+        }
+
+        // Marks the user's notification as read.
+        await pool.execute(`
+            UPDATE notifications
+            SET is_read = TRUE
+            WHERE id = ? AND user_id = ?
+        `, [notificationId, locals.user.id]);
+
+        return { success: true };
+    }
+};

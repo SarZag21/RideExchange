@@ -1,5 +1,6 @@
 <script>
     import { Bell } from 'lucide-svelte';
+    import { enhance } from '$app/forms';
     // Receives notifications loaded by the server.
     let { data } = $props();
 </script>
@@ -44,8 +45,26 @@
 
             <!-- Indicates an unread notification. -->
             {#if !notification.is_read}
-                <span class="mt-2 h-2.5 w-2.5 rounded-full bg-red-700"></span>
-            {/if}
+
+    <!-- Allows the user to mark the notification as read. -->
+    <form method="POST" action="?/markAsRead" use:enhance>
+
+        <input
+            type="hidden"
+            name="notification_id"
+            value={notification.id}
+        />
+
+        <button
+            type="submit"
+            class="text-sm font-medium text-red-700 hover:underline"
+        >
+            Mark as read
+        </button>
+
+    </form>
+
+{/if}
 
         </div>
 
