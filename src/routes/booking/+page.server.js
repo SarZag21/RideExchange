@@ -183,31 +183,51 @@ const [existingBookings] = await connection.execute(`
 
             const totalPrice = days * Number(auto.price_per_day);
 
-            // Save the booking.
-            await connection.execute(`
-                INSERT INTO bookings (
-                    renter_id,
-                    auto_id,
-                    start_date,
-                    end_date,
-                    rentee_id,
-                    total_price
-                )
-                VALUES (?, ?, ?, ?, ?, ?)
-            `, [
-                locals.user.id,
-                autoId,
-                startDate,
-                endDate,
-                auto.user_id,
-                totalPrice
-            ]);
+            
+                // Save the booking as a pending request.
+const [result] = await connection.execute(`
+    INSERT INTO bookings (
+        renter_id,
+        auto_id,
+        start_date,
+        end_date,
+        rentee_id,
+        total_price,
+        status,
+        created_at,
+        expires_at
+    )
+    VALUES (?, ?, ?, ?, ?, ?, 'pending', NOW(),
+        DATE_ADD(NOW(), INTERVAL 24 HOUR))
+`, [
+    locals.user.id,
+    autoId,
+    startDate,
+    endDate,
+    auto.user_id,
+    totalPrice
+]);
+            // Notify the vehicle owner about the new booking request.
+await connection.execute(`
+    INSERT INTO notifications (
+        user_id,
+        booking_id,
+        title,
+        message
+    )
+    VALUES (?, ?, ?, ?)
+`, [
+    auto.user_id,
+    result.insertId,
+    'New booking request',
+    `Someone requested your vehicle from ${startDate} to ${endDate}.`
+]);
 
             await connection.commit();
 
             return {
                 success: true,
-                message: 'Your booking has been submitted successfully!'
+                message: 'Your booking request has been sent to the vehicle owner.'
             };
 
         } catch (error) {
