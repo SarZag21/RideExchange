@@ -1,4 +1,4 @@
-import pool from '#lib/server/database.js';
+import pool from '$lib/server/database.js';
 
 // Loads the logged-in user and unread notification count.
 export async function load({ locals }) {
