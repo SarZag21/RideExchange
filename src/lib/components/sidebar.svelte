@@ -7,12 +7,13 @@ import { resolve } from '$app/paths';
 //Lucide Svelte ist eine Bibliothek mit fertigen Icons für Svelte-Anwendungen.
 //Mit "import" werden die benötigten Icons aus dieser Bibliothek geladen.
     import {
-        User,
-        Car,
-        CalendarDays,
-        MessageSquare,
-        LogOut
-    } from 'lucide-svelte';
+    User,
+    Car,
+    CalendarDays,
+    MessageSquare,
+    ClipboardList,
+    LogOut
+} from 'lucide-svelte';
 </script>
 
 <!-- Erstellt die Sidebar mit den Navigationslinks für das Benutzerkonto. -->
@@ -72,7 +73,17 @@ import { resolve } from '$app/paths';
     <MessageSquare size={20} />
     Messages
 </a>
-
+    <!-- Highlights the active damage report page. -->
+<a
+    href={resolve('/damage-report')}
+    class="flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition hover:bg-gray-50"
+    class:bg-red-50={page.url.pathname === '/damage-report'}
+    class:text-red-700={page.url.pathname === '/damage-report'}
+    class:text-gray-600={page.url.pathname !== '/damage-report'}
+>
+    <ClipboardList size={20} />
+    Damage Report
+</a>
     </nav>
 
 
