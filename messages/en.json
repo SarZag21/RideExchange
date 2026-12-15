@@ -220,6 +220,8 @@
 "messages_error_access": "You do not have access to this conversation.",
 "browse_pickup_date": "Pickup date",
 "browse_return_date": "Return date",
+"messages_error_too_long": "The message is too long.",
+"messages_error_no_access": "You do not have access to this conversation.",
 
 
 "vehicle_details_back": "Back to Browse Cars",

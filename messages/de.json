@@ -256,7 +256,10 @@
 "home_become_owner": "Anbieter werden",
 "home_guide": "Anleitung",
 "home_login": "Anmelden",
-"home_copyright": "© 2026 RideExchange. Alle Rechte vorbehalten."
+"home_copyright": "© 2026 RideExchange. Alle Rechte vorbehalten.",
+
+"messages_error_too_long": "Die Nachricht ist zu lang.",
+"messages_error_no_access": "Du hast keinen Zugriff auf diese Unterhaltung."
 }
 
 

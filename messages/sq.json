@@ -268,6 +268,8 @@
 "home_become_owner": "Bëhu ofrues",
 "home_guide": "Udhëzues",
 "home_login": "Hyr",
-"home_copyright": "© 2026 RideExchange. Të gjitha të drejtat e rezervuara."
+"home_copyright": "© 2026 RideExchange. Të gjitha të drejtat e rezervuara.",
+"messages_error_too_long": "Mesazhi është shumë i gjatë.",
+"messages_error_no_access": "Nuk ke qasje në këtë bisedë."
 
 }
