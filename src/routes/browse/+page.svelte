@@ -28,15 +28,15 @@
         params.set('view', view);
         return params.toString();
     }
-        // Builds the booking URL with the selected rental dates.
+// Builds the booking URL with the selected rental dates.
 function buildBookingUrl(carId) {
-    const params = new URLSearchParams();
+    const params = new SvelteURLSearchParams();
 
     params.set('auto_id', String(carId));
     params.set('startDate', data.filters.startDate);
     params.set('endDate', data.filters.endDate);
 
-    return resolve(`/booking?${params.toString()}`);
+    return `/booking?${params.toString()}`;
 }
 </script>
 
@@ -408,7 +408,7 @@ function buildBookingUrl(carId) {
                                    {m.browse_open_location()} ↗
                                 </a>
                                 <a
-                                   href={buildBookingUrl(car.id)}
+                                  href={resolve(buildBookingUrl(car.id))}
                                     class="relative z-10 mt-2 inline-block rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                 {m.browse_book_now()}
@@ -486,7 +486,7 @@ function buildBookingUrl(carId) {
                                   	{m.browse_view_location()} ↗
                                 </a>
                                  <a
-                                 href={buildBookingUrl(car.id)}
+                                href={resolve(buildBookingUrl(car.id))}
                                  class="relative z-10 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                                 >
                                      {m.browse_book_now()}

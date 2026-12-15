@@ -32,6 +32,18 @@
                 maxZoom: 19
             }).addTo(map);
 
+            // Zeigt den bereits gespeicherten Abholstandort an.
+            if (latitude != null && longitude != null) {
+                map.setView([latitude, longitude], 14);
+
+                marker = L.circleMarker([latitude, longitude], {
+                    radius: 9,
+                    color: '#b91c1c',
+                    fillColor: '#b91c1c',
+                    fillOpacity: 1
+                }).addTo(map);
+            }
+
             // Allows the owner to select a pickup location.
             map.on('click', (event) => {
                 // Stores the selected coordinates.
@@ -66,5 +78,5 @@
 <!-- Displays the interactive location picker. -->
 <div
     bind:this={mapContainer}
-    class="h-[350px] w-full rounded-xl border border-gray-300"
+    class="h-87.5 w-full rounded-xl border border-gray-300"
 ></div>
