@@ -47,9 +47,19 @@ export const actions = {
         const email = String(formData.get('email') ?? '').trim().toLowerCase();
         const phoneNumber = String(formData.get('phone_number') ?? '').trim();
     
-        // Prüft den Benutzernamen.
-        if (username.length < 3 || username.includes(' ')) {
-            return fail(400, { error: 'Invalid username.' });
+        // Prüft, ob die Pflichtfelder ausgefüllt sind.
+        if (!username || !email) {
+            return fail(400, { error: 'Username and email are required.' });
+        }
+
+        // Prüft die Mindestlänge des Benutzernamens.
+        if (username.length < 3) {
+            return fail(400, { error: 'Username must have at least 3 characters.' });
+        }
+
+        // Prüft, ob der Benutzername Leerzeichen enthält.
+        if (username.includes(' ')) {
+            return fail(400, { error: 'Username must not contain spaces.' });
         }
 
         // Prüft die E-Mail-Adresse.
@@ -61,16 +71,6 @@ export const actions = {
         if (phoneNumber.length > 25) {
             return fail(400, { error: 'Phone number is too long.' });
         }
-
-        // Prüft, ob Benutzername oder E-Mail fehlen.
-        // fail(400, {...}) sendet einen HTTP-Fehlercode 400 (Bad Request, client side error) und eine Fehlermeldung zurück.
-        if (!username || !email) {
-            return fail(400, {
-            error: 'Username and email are required.'
-            });
-        }
-
-
         // Prüft, ob Benutzername oder E-Mail schon existieren.
         const [existingUsers] = await pool.execute(
             `SELECT id FROM users
