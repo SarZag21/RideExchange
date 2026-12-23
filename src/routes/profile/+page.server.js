@@ -62,15 +62,40 @@ export const actions = {
             return fail(400, { error: 'Username must not contain spaces.' });
         }
 
-        // Prüft die E-Mail-Adresse.
-        if (!email.includes('@') || !email.includes('.')) {
+        // Teilt die E-Mail-Adresse am @-Zeichen.
+        const emailParts = email.split('@');
+
+        // Prüft den Aufbau der E-Mail-Adresse.
+        if (
+            emailParts.length !== 2 ||
+            !emailParts[0] ||
+            !emailParts[1].includes('.') ||
+            emailParts[1].startsWith('.') ||
+            emailParts[1].endsWith('.') ||
+            email.includes(' ')
+        ) {
             return fail(400, { error: 'Invalid email.' });
         }
 
-        // Prüft die Telefonnummer.
+         // Prüft die maximale Länge der Telefonnummer.
         if (phoneNumber.length > 25) {
             return fail(400, { error: 'Phone number is too long.' });
         }
+
+        // Erlaubt nur Zahlen und typische Telefonzeichen.
+        const allowedCharacters = '0123456789+()- ';
+
+        for (const character of phoneNumber) {
+            if (!allowedCharacters.includes(character)) {
+                return fail(400, { error: 'Invalid phone number.' });
+            }
+        }
+
+        // Prüft, ob die Telefonnummer mindestens eine Ziffer enthält.
+        if (phoneNumber && !Array.from(phoneNumber).some(character => '0123456789'.includes(character))) {
+            return fail(400, { error: 'Invalid phone number.' });
+        }
+        
         // Prüft, ob Benutzername oder E-Mail schon existieren.
         const [existingUsers] = await pool.execute(
             `SELECT id FROM users
