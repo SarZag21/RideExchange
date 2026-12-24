@@ -20,33 +20,30 @@
     // Speichert eine Fehlermeldung für das Foto.
     let photoError = $state('');
 
-    // Prüft das ausgewählte Foto.
     function validatePhoto() {
+        // Überprüft das ausgewählte Foto auf Dateiformat und Dateigröße.
+        const file = photoInput?.files?.[0];
 
-    // Liest die ausgewählte Datei.
-    const file = photoInput?.files?.[0];
+        // Setzt die vorherige Fehlermeldung zurück.
+        photoError = '';
 
-    // Zeigt die Datei in der Konsole.
-    console.log('Selected photo:', file);
+        // Prüft, ob eine Datei ausgewählt wurde.
+        if (!file) return;
 
-    // Entfernt die alte Fehlermeldung.
-    photoError = '';
+        // Prüft das Dateiformat.
+        if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+            photoError = m.profile_error_photo_type();
+            photoInput.value = '';
+            return;
+        }
 
-    // Prüft, ob eine Datei ausgewählt wurde.
-    if (!file) return;
-
-    // Erlaubt nur JPG- und PNG-Dateien.
-    if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
-       photoError = m.profile_error_photo_type();
-        return;
+        // Prüft die maximale Dateigröße.
+        if (file.size > 2 * 1024 * 1024) {
+            photoError = m.profile_error_photo_size();
+            photoInput.value = '';
+            return;
+        }
     }
-
-    // Erlaubt maximal 2 MB.
-    if (file.size > 2 * 1024 * 1024) {
-       photoError = m.profile_error_photo_size();
-        return;
-    }
-}
 
 // Prüft das Foto und sendet das Formular automatisch.
 function handlePhotoChange() {
