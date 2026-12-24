@@ -60,7 +60,7 @@ function handlePhotoChange() {
 
 <!-- Legt den Titel des Browser-Tabs fest. -->
 <svelte:head>
-    <title>My Profile</title>
+    <title>{m.profile_title()}</title>
 </svelte:head>
 
 <!-- Erstellt das Layout für die Profilseite mit Sidebar und Hauptinhalt. -->
@@ -96,7 +96,7 @@ function handlePhotoChange() {
                 <!-- Zeigt das gespeicherte Profilbild. -->
                 <img
                     src={data.user.profile_image}
-                    alt="Profile"
+                    alt={m.profile_photo_alt()}
                     class="h-full w-full object-cover"
                 />
             {:else}

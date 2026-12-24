@@ -1,6 +1,8 @@
  // Importiert fail für Fehlermeldungen und redirect für Weiterleitungen.
 import { fail, redirect } from '@sveltejs/kit';
 import pool from '$lib/server/database.js';
+// Importiert die Übersetzungen für Fehlermeldungen.
+import * as m from '$lib/paraglide/messages.js';
 // Importiert put zum Hochladen von Bildern.
 import { put } from '@vercel/blob';
 // Liest den Blob-Token auf dem Server.
@@ -49,17 +51,17 @@ export const actions = {
     
         // Prüft, ob die Pflichtfelder ausgefüllt sind.
         if (!username || !email) {
-            return fail(400, { error: 'Username and email are required.' });
+           return fail(400, { error: m.profile_error_required() });
         }
 
         // Prüft die Mindestlänge des Benutzernamens.
         if (username.length < 3) {
-            return fail(400, { error: 'Username must have at least 3 characters.' });
+            return fail(400, { error: m.profile_error_username_length() });
         }
 
         // Prüft, ob der Benutzername Leerzeichen enthält.
         if (username.includes(' ')) {
-            return fail(400, { error: 'Username must not contain spaces.' });
+           return fail(400, { error: m.profile_error_username_spaces() });
         }
 
         // Teilt die E-Mail-Adresse am @-Zeichen.
@@ -74,12 +76,12 @@ export const actions = {
             emailParts[1].endsWith('.') ||
             email.includes(' ')
         ) {
-            return fail(400, { error: 'Invalid email.' });
+            return fail(400, { error: m.profile_error_email() });
         }
 
          // Prüft die maximale Länge der Telefonnummer.
         if (phoneNumber.length > 25) {
-            return fail(400, { error: 'Phone number is too long.' });
+          return fail(400, { error: m.profile_error_phone_length() });
         }
 
         // Erlaubt nur Zahlen und typische Telefonzeichen.
@@ -87,13 +89,13 @@ export const actions = {
 
         for (const character of phoneNumber) {
             if (!allowedCharacters.includes(character)) {
-                return fail(400, { error: 'Invalid phone number.' });
+               return fail(400, { error: m.profile_error_phone() });
             }
         }
 
         // Prüft, ob die Telefonnummer mindestens eine Ziffer enthält.
         if (phoneNumber && !Array.from(phoneNumber).some(character => '0123456789'.includes(character))) {
-            return fail(400, { error: 'Invalid phone number.' });
+           return fail(400, { error: m.profile_error_phone() });
         }
 
         try {
@@ -106,7 +108,7 @@ export const actions = {
 
             // Verhindert doppelte Daten.
             if (existingUsers.length > 0) {
-                return fail(400, { error: 'Username or email already exists.' });
+                return fail(400, { error: m.profile_error_duplicate() });
             }
 
             // Aktualisiert die Benutzerdaten in der Datenbank.
@@ -123,11 +125,11 @@ export const actions = {
         } catch (error) {
             // Prüft, ob ein doppelter Eintrag vorliegt.
             if (error.code === 'ER_DUP_ENTRY') {
-                return fail(400, { error: 'Username or email already exists.' });
+              return fail(400, { error: m.profile_error_duplicate() });
             }
 
             // Gibt bei einem Datenbankfehler eine Fehlermeldung zurück.
-            return fail(500, { error: 'Could not update profile.' });
+            return fail(500, { error: m.profile_error_update() });
         }
     },
 
@@ -146,17 +148,17 @@ export const actions = {
 
         // Prüft, ob eine Datei ausgewählt wurde.
         if (!(photo instanceof File) || photo.size === 0) {
-            return fail(400, { photoError: 'Please select a photo.' });
+            return fail(400, { photoError: m.profile_error_photo_empty() });
         }
 
         // Erlaubt nur JPG und PNG.
         if (!['image/jpeg', 'image/png'].includes(photo.type)) {
-            return fail(400, { photoError: 'Only JPG and PNG are allowed.' });
+          return fail(400, { photoError: m.profile_error_photo_type() });
         }
 
         // Prüft die maximale Größe von 2 MB.
         if (photo.size > 2 * 1024 * 1024) {
-            return fail(400, { photoError: 'Maximum photo size is 2 MB.' });
+           return fail(400, { photoError: m.profile_error_photo_size() });
         }
 
         // Bestimmt die Dateiendung.
@@ -181,7 +183,7 @@ export const actions = {
 
         } catch {
             // Gibt bei einem Fehler eine Fehlermeldung zurück.
-            return fail(500, { photoError: 'Could not upload profile photo.' });
+            return fail(500, { photoError: m.profile_error_photo_upload() });
         }
     }
 };

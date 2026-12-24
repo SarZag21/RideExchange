@@ -58,6 +58,7 @@
   "profile_error_update": "Das Profil konnte nicht aktualisiert werden.",
   "profile_error_photo_empty": "Bitte wähle ein Foto aus.",
   "profile_error_photo_upload": "Das Profilbild konnte nicht hochgeladen werden.",
+  "profile_photo_alt": "Profilbild",
 
   "browse_page_title": "Auto finden | RideExchange",
   "browse_meta_description": "Suche verfügbare Mietwagen in ganz Albanien.",

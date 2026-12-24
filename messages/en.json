@@ -58,6 +58,7 @@
   "profile_error_update": "Could not update profile.",
   "profile_error_photo_empty": "Please select a photo.",
   "profile_error_photo_upload": "Could not upload profile photo.",
+  "profile_photo_alt": "Profile photo",
 
   "browse_page_title": "Find a car | RideExchange",
   "browse_meta_description": "Search available rental cars across Albania.",
