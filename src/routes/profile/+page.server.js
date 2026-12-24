@@ -95,32 +95,40 @@ export const actions = {
         if (phoneNumber && !Array.from(phoneNumber).some(character => '0123456789'.includes(character))) {
             return fail(400, { error: 'Invalid phone number.' });
         }
-        
-        // Prüft, ob Benutzername oder E-Mail schon existieren.
-        const [existingUsers] = await pool.execute(
-            `SELECT id FROM users
-            WHERE (username = ? OR email = ?) AND id != ?`,
-            [username, email, locals.user.id]
-        );
 
-        // Verhindert doppelte Daten.
-        if (existingUsers.length > 0) {
-            return fail(400, { error: 'Username or email already exists.' });
+        try {
+            // Prüft, ob Benutzername oder E-Mail schon existieren.
+            const [existingUsers] = await pool.execute(
+                `SELECT id FROM users
+                WHERE (username = ? OR email = ?) AND id != ?`,
+                [username, email, locals.user.id]
+            );
+
+            // Verhindert doppelte Daten.
+            if (existingUsers.length > 0) {
+                return fail(400, { error: 'Username or email already exists.' });
+            }
+
+            // Aktualisiert die Benutzerdaten in der Datenbank.
+            await pool.execute(
+                `UPDATE users
+                SET username = ?, email = ?, phone_number = ?
+                WHERE id = ?`,
+                [username, email, phoneNumber, locals.user.id]
+            );
+
+            // Gibt eine Erfolgsmeldung zurück.
+            return { success: true };
+
+        } catch (error) {
+            // Prüft, ob ein doppelter Eintrag vorliegt.
+            if (error.code === 'ER_DUP_ENTRY') {
+                return fail(400, { error: 'Username or email already exists.' });
+            }
+
+            // Gibt bei einem Datenbankfehler eine Fehlermeldung zurück.
+            return fail(500, { error: 'Could not update profile.' });
         }
-
-
-        // Aktualisiert die Benutzerdaten in der Datenbank.
-        // SET legt fest, welche Spalten geändert werden.
-        // WHERE id = ? sorgt dafür, dass nur der angemeldete Benutzer aktualisiert wird.
-        await pool.execute(
-        `UPDATE users
-        SET username = ?, email = ?, phone_number = ?
-        WHERE id = ?`,
-        [username, email, phoneNumber, locals.user.id]
-        );
-
-        // Gibt eine Erfolgsmeldung nach dem Speichern zurück.
-        return { success: true };
     },
 
 
