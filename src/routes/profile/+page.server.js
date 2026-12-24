@@ -162,20 +162,26 @@ export const actions = {
         // Bestimmt die Dateiendung.
         const extension = photo.type === 'image/png' ? 'png' : 'jpg';
 
-        // Speichert das Foto in Vercel Blob.
-        const blob = await put(`profiles/${locals.user.id}.${extension}`, photo, {
-            access: 'public',
-            addRandomSuffix: true,
-            token: BLOB_READ_WRITE_TOKEN
-        });
+            try {
+            // Speichert das Foto in Vercel Blob.
+            const blob = await put(`profiles/${locals.user.id}.${extension}`, photo, {
+                access: 'public',
+                addRandomSuffix: true,
+                token: BLOB_READ_WRITE_TOKEN
+            });
 
-        // Speichert die Foto-URL in der Datenbank.
-        await pool.execute(
-            'UPDATE users SET profile_image = ? WHERE id = ?',
-            [blob.url, locals.user.id]
-        );
+            // Speichert die Foto-URL in der Datenbank.
+            await pool.execute(
+                'UPDATE users SET profile_image = ? WHERE id = ?',
+                [blob.url, locals.user.id]
+            );
 
-        // Gibt die URL des Fotos zurück.
-        return { photoUrl: blob.url };
+            // Gibt die URL des Fotos zurück.
+            return { photoUrl: blob.url };
+
+        } catch {
+            // Gibt bei einem Fehler eine Fehlermeldung zurück.
+            return fail(500, { photoError: 'Could not upload profile photo.' });
+        }
     }
 };
