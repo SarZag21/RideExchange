@@ -20,6 +20,7 @@
   "register_error_password_length": "Password must be at least 8 characters long.",
   "register_error_password_spaces": "Password must not contain spaces.",
   "register_error_exists": "Username or email already exists.",
+
   "login_title": "Login",
   "login_welcome": "Welcome back",
   "login_subtitle": "Log in to your account",
@@ -32,6 +33,7 @@
   "login_create_account": "Create an account",
   "login_error_required": "Please fill all the required fields.",
   "login_error_invalid": "Invalid email, username or password.",
+
   "profile_title": "My Profile",
   "profile_subtitle": "Manage your personal information",
   "profile_change_photo": "Change Photo",
@@ -46,6 +48,17 @@
   "profile_save": "Save Changes",
   "profile_error_photo_type": "Only JPG and PNG images are allowed.",
   "profile_error_photo_size": "The image must be smaller than 2 MB.",
+  "profile_error_required": "Username and email are required.",
+  "profile_error_username_length": "Username must have at least 3 characters.",
+  "profile_error_username_spaces": "Username must not contain spaces.",
+  "profile_error_email": "Invalid email.",
+  "profile_error_phone_length": "Phone number is too long.",
+  "profile_error_phone": "Invalid phone number.",
+  "profile_error_duplicate": "Username or email already exists.",
+  "profile_error_update": "Could not update profile.",
+  "profile_error_photo_empty": "Please select a photo.",
+  "profile_error_photo_upload": "Could not upload profile photo.",
+
   "browse_page_title": "Find a car | RideExchange",
   "browse_meta_description": "Search available rental cars across Albania.",
   "browse_title": "Find your car",
@@ -91,6 +104,7 @@
   "browse_view_location": "View location",
   "browse_book_now": "Book now",
   "browse_available": "Available",
+
   "cars_title": "My Cars",
   "cars_subtitle": "Manage your listed vehicles",
   "cars_add": "Add Car",
@@ -104,12 +118,15 @@
   "cars_seats": "Seats",
   "cars_per_day": "/ day",
   "cars_edit": "Edit Car",
+
   "guide_intro_label": "YOUR JOURNEY STARTS HERE",
   "guide_title": "How RideExchange works",
   "guide_subtitle": "Renting a car has never been easier. Find the perfect vehicle, book your trip and explore Albania at your own pace.",
+
   "renters": "FOR RENTERS",
   "renters_title": "Rent a car in 5 easy steps",
   "renters_description": "Follow these simple steps to get started.",
+
   "step_01": "STEP 01",
   "create_account": "Create an account",
   "create_account_description": "Register for free and create your personal RideExchange account.",
@@ -123,6 +140,7 @@
   "complete_booking": "Complete your booking",
   "complete_booking_description": "Review your booking details and complete your reservation.",
   "step_05": "STEP 05",
+
   "enjoy_journey": "Enjoy your journey",
   "enjoy_journey_description": "Pick up your car and enjoy your trip around Albania.",
   "after_trip": "AFTER YOUR TRIP",
@@ -198,7 +216,7 @@
   "edit_car_delete_confirmation": "Are you sure you want to delete this vehicle?",
   "edit_car_confirm_delete": "Confirm Delete",
 
-  "messages_title": "Messages",
+"messages_title": "Messages",
 "messages_subtitle": "Communicate with car owners and renters.",
 "messages_conversations": "Your conversations",
 "messages_new_chat": "Start a new chat",
@@ -241,6 +259,7 @@
 "vehicle_details_view_image": "View image {number}",
 "vehicle_details_image_alt": "Vehicle {number}",
 "vehicle_details_book_now": "Book now",
+
 "home_intro_label": "YOUR JOURNEY STARTS HERE",
 "home_title": "Find your next ride. Discover the freedom.",
 "home_description": "Rent cars directly from their owners and find the right ride for your next journey.",

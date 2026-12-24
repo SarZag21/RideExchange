@@ -51,6 +51,16 @@
   "profile_save": "Ruaj ndryshimet",
   "profile_error_photo_type": "Lejohen vetëm fotografitë JPG dhe PNG.",
   "profile_error_photo_size": "Fotografia duhet të jetë më e vogël se 2 MB.",
+  "profile_error_required": "Emri i përdoruesit dhe email-i janë të detyrueshëm.",
+  "profile_error_username_length": "Emri i përdoruesit duhet të ketë të paktën 3 karaktere.",
+  "profile_error_username_spaces": "Emri i përdoruesit nuk duhet të përmbajë hapësira.",
+  "profile_error_email": "Adresa e email-it është e pavlefshme.",
+  "profile_error_phone_length": "Numri i telefonit është shumë i gjatë.",
+  "profile_error_phone": "Numri i telefonit është i pavlefshëm.",
+  "profile_error_duplicate": "Emri i përdoruesit ose email-i ekziston tashmë.",
+  "profile_error_update": "Profili nuk mund të përditësohej.",
+  "profile_error_photo_empty": "Ju lutemi zgjidhni një fotografi.",
+  "profile_error_photo_upload": "Fotografia e profilit nuk mund të ngarkohej.",
 
 
   "browse_page_title": "Gjej një makinë | RideExchange",
