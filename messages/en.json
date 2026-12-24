@@ -36,6 +36,7 @@
   "profile_subtitle": "Manage your personal information",
   "profile_change_photo": "Change Photo",
   "profile_photo_format": "JPG or PNG (max 2MB)",
+  "profile_photo_success": "Profile photo updated successfully.",
   "profile_information": "Personal Information",
   "profile_information_description": "View and update your account details",
   "profile_success": "Profile updated successfully!",

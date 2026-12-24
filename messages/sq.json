@@ -41,6 +41,7 @@
   "profile_subtitle": "Menaxho të dhënat e tua personale",
   "profile_change_photo": "Ndrysho foton",
   "profile_photo_format": "JPG ose PNG (maks. 2 MB)",
+  "profile_photo_success": "Fotografia e profilit u përditësua me sukses.",
   "profile_information": "Informacionet personale",
   "profile_information_description": "Shiko dhe përditëso të dhënat e llogarisë",
   "profile_success": "Profili u përditësua me sukses!",
@@ -271,5 +272,4 @@
 "home_copyright": "© 2026 RideExchange. Të gjitha të drejtat e rezervuara.",
 "messages_error_too_long": "Mesazhi është shumë i gjatë.",
 "messages_error_no_access": "Nuk ke qasje në këtë bisedë."
-
 }

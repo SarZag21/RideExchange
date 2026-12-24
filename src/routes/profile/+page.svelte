@@ -138,12 +138,17 @@ function handlePhotoChange() {
            	{m.profile_photo_format()}
             </p>
 
-            <!-- Zeigt einen Fehler bei einem ungültigen Foto. -->
-            {#if photoError}
-                <p class="mt-2 text-xs text-red-700">
-                    {photoError}
-                </p>
-            {/if}
+        <!-- Zeigt Fehler bei der Auswahl oder beim Hochladen des Fotos. -->
+        {#if photoError || form?.photoError}
+            <p role="alert" class="mt-2 text-xs text-red-700">
+                {photoError || form.photoError}
+            </p>
+        {:else if form?.photoUrl}
+            <!-- Zeigt eine Meldung nach erfolgreichem Hochladen. -->
+            <p role="status" class="mt-2 text-xs text-green-700">
+                {m.profile_photo_success()}
+            </p>
+        {/if}
 
         </div>
 
@@ -171,15 +176,7 @@ function handlePhotoChange() {
             <p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {form.error}
             </p>
-        {/if}
-
-        <!-- Zeigt einen Fehler vom Server beim Hochladen. -->
-        {#if form?.photoError}
-            <p class="mt-2 text-xs text-red-700">
-                {form.photoError}
-            </p>
-        {/if}
-        
+        {/if}    
     <!--
     Erstellt das Formular zum Bearbeiten der Profildaten.
     POST sendet die Daten an den Server.
