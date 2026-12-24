@@ -166,14 +166,14 @@ function handlePhotoChange() {
 
         <!-- Zeigt eine Meldung nach erfolgreichem Speichern. -->
         {#if form?.success}
-            <p class="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
+            <p role="status" class="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
                	{m.profile_success()}
             </p>
         {/if}
 
         <!-- Zeigt eine Fehlermeldung beim Speichern. -->
         {#if form?.error}
-            <p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p role="alert" class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {form.error}
             </p>
         {/if}    
@@ -197,6 +197,8 @@ function handlePhotoChange() {
         id="username"
         name="username"
         type="text"
+        required
+        minlength="3"
         value={data.user.username}
         class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-red-700 focus:ring-2 focus:ring-red-100"
     />
@@ -212,6 +214,7 @@ function handlePhotoChange() {
         id="email"
         name="email"
         type="email"
+        required
         value={data.user.email}
         class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-red-700 focus:ring-2 focus:ring-red-100"
      />
@@ -233,6 +236,7 @@ function handlePhotoChange() {
         id="phone_number"
         name="phone_number"
         type="tel"
+        maxlength="25"
         value={data.user.phone_number ?? ''}
         class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-red-700 focus:ring-2 focus:ring-red-100"
     />
