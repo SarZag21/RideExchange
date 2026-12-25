@@ -25,7 +25,8 @@ export const actions = {
         const email = String(formData.get('email') ?? '').trim().toLowerCase();
 
         const password = formData.get('password');
-        const phoneNumber = formData.get('phone_number');
+        // Entfernt Leerzeichen am Anfang und Ende der Telefonnummer.
+        const phoneNumber = String(formData.get('phone_number') ?? '').trim();
 
         // Prüft, ob Benutzername, E-Mail oder Passwort fehlen.
         // fail(400, {...}) sendet einen HTTP-Fehlercode 400 (Bad Request, client side error) und eine Fehlermeldung zurück.
@@ -47,11 +48,39 @@ export const actions = {
             });
         }
 
-        // Prüft, ob die E-Mail-Adresse ein gültiges Format hat.
-        if (!email.includes('@') || !email.includes('.')) {
-        return fail(400, {
-            error: 'Please enter a valid email.'
-        });
+        // Teilt die E-Mail-Adresse am @-Zeichen.
+        const emailParts = email.split('@');
+
+        // Prüft den Aufbau der E-Mail-Adresse.
+        if (
+            emailParts.length !== 2 ||
+            !emailParts[0] ||
+            !emailParts[1].includes('.') ||
+            emailParts[1].startsWith('.') ||
+            emailParts[1].endsWith('.') ||
+            email.includes(' ')
+        ) {
+            return fail(400, { error: 'Please enter a valid email.' });
+        }
+
+
+        // Prüft die maximale Länge der Telefonnummer.
+        if (phoneNumber.length > 25) {
+            return fail(400, { error: 'Phone number is too long.' });
+        }
+
+        // Erlaubt nur Zahlen und typische Telefonzeichen.
+        const allowedCharacters = '0123456789+()- ';
+
+        for (const character of phoneNumber) {
+            if (!allowedCharacters.includes(character)) {
+                return fail(400, { error: 'Invalid phone number.' });
+            }
+        }
+
+        // Prüft, ob die Telefonnummer mindestens eine Ziffer enthält.
+        if (phoneNumber && !Array.from(phoneNumber).some(character => '0123456789'.includes(character))) {
+            return fail(400, { error: 'Invalid phone number.' });
         }
 
         // Prüft, ob das Passwort mindestens 8 Zeichen lang ist.
