@@ -73,10 +73,12 @@ function handlePhotoChange() {
     <title>{m.profile_title()}</title>
 </svelte:head>
 
-<!-- Erstellt das Layout für die Profilseite mit Sidebar und Hauptinhalt. -->
-<div class="flex min-h-screen bg-gray-50">
- <!-- Zeigt die Sidebar mit den Navigationslinks an. -->
-    <Sidebar />
+<!-- Ordnet Sidebar und Hauptinhalt responsiv an. -->
+<div class="flex min-h-screen flex-col bg-gray-50 lg:flex-row">
+    <!-- Passt die Sidebar an kleine Bildschirme an. -->
+    <div class="w-full lg:w-64 lg:shrink-0 [&>aside]:min-h-0 [&>aside]:w-full lg:[&>aside]:min-h-screen">
+        <Sidebar />
+    </div>
   <!-- Erstellt den Hauptbereich neben der Sidebar. -->
    <main class="relative min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
 
