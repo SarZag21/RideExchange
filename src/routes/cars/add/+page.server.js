@@ -4,6 +4,14 @@ import pool from '$lib/server/database.js';
 import { put, del } from '@vercel/blob';
 // Liest den Blob-Token auf dem Server.
 import { BLOB_READ_WRITE_TOKEN } from '$env/static/private';
+
+// Prüft beim Laden der Seite, ob der Benutzer angemeldet ist.
+export function load({ locals }) {
+    if (!locals.user) {
+        redirect(303, '/login');
+    }
+}
+
 // Verarbeitet das Formular zum Hinzufügen eines Autos.
 export const actions = {
     default: async ({ request, locals }) => {
