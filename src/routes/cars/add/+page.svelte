@@ -55,10 +55,14 @@
 </svelte:head>
 
 <!-- Erstellt das Layout mit Sidebar und Hauptbereich. -->
-<div class="flex min-h-screen bg-gray-50">
-    <Sidebar />
+<div class="flex min-h-screen flex-col bg-gray-50 lg:flex-row">
 
-    <main class="flex-1 px-8 py-10">
+    <!-- Passt die Sidebar an kleine Bildschirme an. -->
+    <div class="w-full lg:w-64 lg:shrink-0 [&>aside]:min-h-0 [&>aside]:w-full lg:[&>aside]:min-h-screen">
+        <Sidebar />
+    </div>
+
+    <main class="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <div class="mx-auto max-w-4xl">
 
             <!-- Zeigt die Überschrift der Seite an. -->
@@ -77,7 +81,7 @@
 <form
     method="POST"
     enctype="multipart/form-data"
-    class="mt-10 space-y-6 rounded-2xl bg-white p-8 shadow-sm"
+    class="mt-10 space-y-6 rounded-2xl bg-white p-4 shadow-sm sm:p-8"
 >
 
     <!-- Ordnet Automarke und Modell nebeneinander an. -->
@@ -213,7 +217,7 @@
 </div>
 
     <!-- Zeigt den Verfügbarkeitszeitraum des Autos an. -->
-    <div class="rounded-2xl bg-orange-50 p-5">
+   <div class="rounded-2xl bg-orange-50 p-3 sm:p-5">
         <div class="mb-4 flex items-center gap-3">
             <CalendarDays class="h-6 w-6 text-red-700" />
             <div>
@@ -249,7 +253,7 @@
                             }
                         }}
                         required
-                        class="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3"
+                       class="mt-2 min-w-0 w-full rounded-xl border border-gray-300 bg-white p-3"
                     />
                 </div>
             {/each}

@@ -14,17 +14,19 @@
 </svelte:head>
 
 <!-- Erstellt das Layout mit Sidebar und Hauptbereich. -->
-<div class="flex min-h-screen bg-gray-50">
+<div class="flex min-h-screen flex-col bg-gray-50 lg:flex-row">
 
-    <!-- Zeigt die Sidebar an. -->
-    <Sidebar />
+    <!-- Passt die Sidebar an kleine Bildschirme an. -->
+    <div class="w-full lg:w-64 lg:shrink-0 [&>aside]:min-h-0 [&>aside]:w-full lg:[&>aside]:min-h-screen">
+        <Sidebar />
+    </div>
 
-    <!-- Erstellt den Hauptbereich der Seite. -->
-    <main class="flex-1 px-8 py-10">
+    <!-- Erstellt den responsiven Hauptbereich. -->
+    <main class="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
 
         <div class="mx-auto max-w-6xl">
             <!-- Zeigt die Überschrift und den Button nebeneinander an. -->
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
                     <h1 class="text-3xl font-bold text-gray-900">
@@ -49,7 +51,7 @@
         <!-- Prüft, ob der Benutzer bereits Autos hat. -->
         {#if data.cars.length === 0}
             <!-- Zeigt eine Nachricht, wenn noch keine Autos vorhanden sind. -->
-            <div class="mt-10 rounded-2xl bg-white p-10 text-center shadow-sm">
+           <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 <h2 class="text-xl font-semibold text-gray-900">
                     {m.cars_empty_title()}
                 </h2>
