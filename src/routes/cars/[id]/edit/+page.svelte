@@ -6,8 +6,17 @@
     import { Trash2, MapPin, Upload, CalendarDays } from 'lucide-svelte';
     // Importiert die Komponente zur Standortauswahl.
     import LocationPicker from '$lib/components/LocationPicker.svelte';
+    // Importiert untrack für die Initialisierung der Formulardaten.
+    import { untrack } from 'svelte';
     // Empfängt die Fahrzeugdaten vom Server.
     let { data, form } = $props();
+    // Erstellt eine bearbeitbare Kopie der Fahrzeugdaten.
+    const carForm = $state(untrack(() => ({ ...data.car })));
+
+    // Aktualisiert die Formulardaten beim Laden eines Fahrzeugs.
+    $effect(() => {
+        Object.assign(carForm, data.car);
+    });
     // Speichert die Koordinaten des Abholstandorts.
     let latitude = $state(null);
     let longitude = $state(null);
@@ -166,14 +175,14 @@
         <div>
             <label for="brand">	{m.add_car_brand()}</label>
             <input id="brand" name="brand"
-                value={data.car.brand_name}
+                bind:value={carForm.brand_name}
                 class="w-full rounded-lg border p-3" />
         </div>
         <!-- Zeigt das aktuelle Fahrzeugmodell an. -->
         <div>
             <label for="type">{m.add_car_model()}</label>
             <input id="type" name="type"
-                value={data.car.type}
+                bind:value={carForm.type}
                 class="w-full rounded-lg border p-3" />
         </div>
 
@@ -181,14 +190,15 @@
         <div>
             <label for="production_year">{m.add_car_year()}</label>
             <input id="production_year" name="production_year"
-                type="number" value={data.car.production_year}
+                type="number" 
+                bind:value={carForm.production_year}
                 class="w-full rounded-lg border p-3" />
         </div>
         <!-- Zeigt die aktuelle Fahrzeugfarbe an. -->
         <div>
             <label for="color">{m.add_car_color()}</label>
             <input id="color" name="color"
-                value={data.car.color}
+                bind:value={carForm.color}
                 class="w-full rounded-lg border p-3" />
         </div>
 
@@ -197,14 +207,14 @@
             <label for="number_of_seats">{m.add_car_seats()}</label>
             <input id="number_of_seats" name="number_of_seats"
                 type="number" min="1"
-                value={data.car.number_of_seats}
+                bind:value={carForm.number_of_seats}
                 class="w-full rounded-lg border p-3" />
         </div>
         <!-- Zeigt den aktuellen Standort des Fahrzeugs an. -->
         <div>
             <label for="location">{m.add_car_location()}</label>
             <input id="location" name="location"
-                value={data.car.location}
+                bind:value={carForm.location}
                 class="w-full rounded-lg border p-3" />
         </div>
 
@@ -222,7 +232,7 @@
             <label for="price_per_day">	{m.add_car_price()}</label>
             <input id="price_per_day" name="price_per_day"
                 type="number" min="0.01" step="0.01"
-                value={data.car.price_per_day}
+                bind:value={carForm.price_per_day}
                 class="w-full rounded-lg border p-3" />
         </div>
 
