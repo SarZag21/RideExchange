@@ -48,20 +48,23 @@ export const actions = {
         const username = String(formData.get('username') ?? '').trim();
         const email = String(formData.get('email') ?? '').trim().toLowerCase();
         const phoneNumber = String(formData.get('phone_number') ?? '').trim();
+
+        // Speichert die eingegebenen Daten für den Fehlerfall.
+        const values = { username, email, phoneNumber };
     
         // Prüft, ob die Pflichtfelder ausgefüllt sind.
         if (!username || !email) {
-           return fail(400, { error: m.profile_error_required() });
+           return fail(400, { error: m.profile_error_required(), values });
         }
 
         // Prüft die Mindestlänge des Benutzernamens.
         if (username.length < 3) {
-            return fail(400, { error: m.profile_error_username_length() });
+            return fail(400, { error: m.profile_error_username_length(), values });
         }
 
         // Prüft, ob der Benutzername Leerzeichen enthält.
         if (username.includes(' ')) {
-           return fail(400, { error: m.profile_error_username_spaces() });
+           return fail(400, { error: m.profile_error_username_spaces(), values });
         }
 
         // Teilt die E-Mail-Adresse am @-Zeichen.
@@ -76,12 +79,12 @@ export const actions = {
             emailParts[1].endsWith('.') ||
             email.includes(' ')
         ) {
-            return fail(400, { error: m.profile_error_email() });
+            return fail(400, { error: m.profile_error_email(), values });
         }
 
          // Prüft die maximale Länge der Telefonnummer.
         if (phoneNumber.length > 25) {
-          return fail(400, { error: m.profile_error_phone_length() });
+          return fail(400, { error: m.profile_error_phone_length(), values });
         }
 
         // Erlaubt nur Zahlen und typische Telefonzeichen.
@@ -89,13 +92,13 @@ export const actions = {
 
         for (const character of phoneNumber) {
             if (!allowedCharacters.includes(character)) {
-               return fail(400, { error: m.profile_error_phone() });
+               return fail(400, { error: m.profile_error_phone(), values });
             }
         }
 
         // Prüft, ob die Telefonnummer mindestens eine Ziffer enthält.
         if (phoneNumber && !Array.from(phoneNumber).some(character => '0123456789'.includes(character))) {
-           return fail(400, { error: m.profile_error_phone() });
+           return fail(400, { error: m.profile_error_phone(), values });
         }
 
         try {
@@ -108,7 +111,7 @@ export const actions = {
 
             // Verhindert doppelte Daten.
             if (existingUsers.length > 0) {
-                return fail(400, { error: m.profile_error_duplicate() });
+                return fail(400, { error: m.profile_error_duplicate(), values });
             }
 
             // Aktualisiert die Benutzerdaten in der Datenbank.
@@ -125,11 +128,11 @@ export const actions = {
         } catch (error) {
             // Prüft, ob ein doppelter Eintrag vorliegt.
             if (error.code === 'ER_DUP_ENTRY') {
-              return fail(400, { error: m.profile_error_duplicate() });
+              return fail(400, { error: m.profile_error_duplicate(), values });
             }
 
             // Gibt bei einem Datenbankfehler eine Fehlermeldung zurück.
-            return fail(500, { error: m.profile_error_update() });
+            return fail(500, { error: m.profile_error_update(), values });
         }
     },
 
