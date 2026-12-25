@@ -28,9 +28,8 @@ export const actions = {
         // Entfernt Leerzeichen am Anfang und Ende der Telefonnummer.
         const phoneNumber = String(formData.get('phone_number') ?? '').trim();
 
-        // Prüft, ob Benutzername, E-Mail oder Passwort fehlen.
-        // fail(400, {...}) sendet einen HTTP-Fehlercode 400 (Bad Request, client side error) und eine Fehlermeldung zurück.
-        if (!username || !email || !password) {
+        // Prüft die Pflichtfelder und den Datentyp des Passworts.
+        if (!username || !email || typeof password !== 'string' || !password) {
             return fail(400, {
                 error: 'Please fill all the required fields.'
             });
@@ -58,6 +57,7 @@ export const actions = {
             !emailParts[1].includes('.') ||
             emailParts[1].startsWith('.') ||
             emailParts[1].endsWith('.') ||
+            emailParts[1].includes('..') ||  
             email.includes(' ')
         ) {
             return fail(400, { error: 'Please enter a valid email.' });

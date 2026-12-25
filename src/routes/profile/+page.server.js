@@ -77,6 +77,7 @@ export const actions = {
             !emailParts[1].includes('.') ||
             emailParts[1].startsWith('.') ||
             emailParts[1].endsWith('.') ||
+            emailParts[1].includes('..') ||
             email.includes(' ')
         ) {
             return fail(400, { error: m.profile_error_email(), values });
