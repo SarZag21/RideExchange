@@ -68,11 +68,11 @@ function handlePhotoChange() {
  <!-- Zeigt die Sidebar mit den Navigationslinks an. -->
     <Sidebar />
   <!-- Erstellt den Hauptbereich neben der Sidebar. -->
-    <main class="relative flex-1 px-8 py-10">
+   <main class="relative min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
 
         <div class="mx-auto max-w-4xl">
 
-        <h1 class="text-3xl font-bold text-gray-900">
+        <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">
         	{m.profile_title()}
         </h1>
 
@@ -82,12 +82,12 @@ function handlePhotoChange() {
 
 
     <!-- Erstellt eine weiße Karte mit abgerundeten Ecken und Schatten. -->
-    <div class="mt-8 rounded-2xl bg-white p-8 shadow-lg">
+    <div class="mt-6 rounded-2xl bg-white p-4 shadow-lg sm:mt-8 sm:p-6 lg:p-8">
     
-        <!-- Ordnet den Profilbildbereich und die Benutzerdaten nebeneinander an. -->    
-        <div class="flex gap-8">
+        <!-- Ordnet das Profilbild und die Benutzerdaten responsiv an. -->
+        <div class="flex flex-col gap-6 lg:flex-row lg:gap-8">
         <!-- Erstellt den Bereich für das Profilbild. --> 
-        <div class="w-48  pr-8 text-center">
+        <div class="mx-auto w-full max-w-48 text-center lg:mx-0 lg:w-48 lg:shrink-0 lg:pr-8">
            
        <!-- Zeigt das Profilbild oder den Anfangsbuchstaben des Benutzernamens an. -->
            <div class="mx-auto flex h-24 w-24 items-center justify-center
@@ -126,7 +126,7 @@ function handlePhotoChange() {
     <button
         type="button"
         onclick={selectPhoto}
-        class="mt-4 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-red-700 px-3 py-2.5 text-sm font-medium text-white transition hover:bg-red-800"
+        class="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-red-700 px-3 py-2.5 text-sm font-medium text-white transition hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
     >
         <Pencil size={16} />
        	{m.profile_change_photo()}
@@ -153,7 +153,7 @@ function handlePhotoChange() {
         </div>
 
     <!-- Erstellt den Bereich für die persönlichen Informationen. -->
-        <div class="flex-1">
+    <div class="min-w-0 flex-1">
 
         <h2 class="text-xl font-semibold text-gray-900">
       {m.profile_information()}
@@ -244,7 +244,7 @@ function handlePhotoChange() {
 
 <button
     type="submit"
-    class="mt-6 rounded-lg bg-red-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-red-800"
+    class="mt-6 w-full rounded-lg bg-red-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 sm:w-auto"
 >
     {m.profile_save()}
 </button>
