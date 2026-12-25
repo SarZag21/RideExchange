@@ -275,17 +275,34 @@ deleteCar: async ({ locals, params }) => {
         // Liest den bearbeiteten Verfügbarkeitszeitraum.
         const availableFrom = formData.get('available_from');
         const availableUntil = formData.get('available_until');
+        // Prüft die Gültigkeit der numerischen Fahrzeugdaten.
+        const validYear = Number.isInteger(productionYear) &&
+            productionYear >= 1901 && productionYear <= 2155;
 
+        const validSeats = Number.isInteger(seats) &&
+            seats >= 1 && seats <= 100;
 
-        // Prüft, ob alle Eingaben gültig sind.
-        if (!brand || !type || !color || !location ||
-            !Number.isInteger(productionYear) ||
-            productionYear < 1900 ||
-            !Number.isInteger(seats) || seats < 1 ||
-            !Number.isFinite(price) || price <= 0) {
-            return fail(400, { message: 'Invalid car details' });
+        const validPrice = Number.isFinite(price) &&
+            price >= 5.01 && price <= 999999.99;
+
+        // Verhindert ungültige numerische Eingaben.
+        if (!validYear || !validSeats || !validPrice) {
+            return fail(400, {
+                message: 'Please enter valid car details.'
+            });
         }
 
+        // Prüft die Länge der Texte.
+        if (
+            brand.length < 1 || brand.length > 100 ||
+            type.length < 1 || type.length > 50 ||
+            color.length < 1 || color.length > 30 ||
+            location.length < 1 || location.length > 100
+        ) {
+            return fail(400, {
+                message: 'Please enter valid text details.'
+            });
+        }
 
         // Prüft, ob beide Koordinaten fehlen oder gültig sind.
         if (
