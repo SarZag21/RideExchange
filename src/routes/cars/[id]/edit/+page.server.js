@@ -349,6 +349,7 @@ deleteCar: async ({ locals, params }) => {
             error(404, 'Car not found');
         }
 
+        try {
         // Sucht die Fahrzeugmarke oder erstellt sie bei Bedarf.
         const [brandResult] = await pool.execute(
             `INSERT INTO brands (name) VALUES (?)
@@ -375,6 +376,14 @@ deleteCar: async ({ locals, params }) => {
             ]
         );
         
+        } catch (error) {
+        // Behandelt Fehler beim Aktualisieren des Fahrzeugs.
+        console.error('Vehicle update failed:', error);
+        return fail(500, {
+            message: 'Vehicle could not be updated.'
+        });
+    }
+
         // Leitet nach dem Speichern zur Fahrzeugübersicht weiter.
         redirect(303, '/cars');
 

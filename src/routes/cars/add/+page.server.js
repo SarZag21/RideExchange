@@ -150,6 +150,9 @@ export const actions = {
             });
         }
 
+        // Speichert die ID des neuen Fahrzeugs.
+        let carId;
+        try {
         // Fügt die Automarke hinzu oder verwendet die vorhandene Marke.
         const [result] = await pool.execute(
             `INSERT INTO brands (name)
@@ -184,7 +187,14 @@ export const actions = {
             ]
         );
         // Speichert die ID des neu hinzugefügten Autos.
-        const carId = carResult.insertId;
+       carId = carResult.insertId;
+        } catch (error) {
+            // Behandelt Fehler beim Speichern des Fahrzeugs.
+            console.error('Vehicle creation failed:', error);
+            return fail(500, {
+                error: 'Vehicle could not be saved.'
+            });
+        }
 
 
         // Speichert die URLs der hochgeladenen Bilder.
