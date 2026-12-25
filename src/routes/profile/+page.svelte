@@ -9,6 +9,9 @@
     // form enthält mögliche Fehlermeldungen nach dem Speichern
     let { data, form } = $props();
 
+    // Verwendet nach dem Hochladen das neue Profilbild.
+    let profileImage = $derived(form?.photoUrl ?? data.user.profile_image);
+
     // Speichert das ausgewählte Foto.
     let photoInput = $state(null);
 
@@ -29,6 +32,13 @@
 
         // Prüft, ob eine Datei ausgewählt wurde.
         if (!file) return;
+
+        // Verhindert das Hochladen einer leeren Datei.
+        if (file.size === 0) {
+            photoError = m.profile_error_photo_empty();
+            photoInput.value = '';
+            return;
+        }
 
         // Prüft das Dateiformat.
         if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
@@ -92,13 +102,13 @@ function handlePhotoChange() {
        <!-- Zeigt das Profilbild oder den Anfangsbuchstaben des Benutzernamens an. -->
            <div class="mx-auto flex h-24 w-24 items-center justify-center
              overflow-hidden rounded-full bg-red-100 text-3xl font-medium text-red-800">
-            {#if data.user.profile_image}
-                <!-- Zeigt das gespeicherte Profilbild. -->
-                <img
-                    src={data.user.profile_image}
-                    alt={m.profile_photo_alt()}
-                    class="h-full w-full object-cover"
-                />
+          {#if profileImage}
+            <!-- Zeigt das aktuelle Profilbild. -->
+            <img
+                src={profileImage}
+                alt={m.profile_photo_alt()}
+                class="h-full w-full object-cover"
+            />
             {:else}
                 <!-- Zeigt den Anfangsbuchstaben ohne Profilbild. -->
                 {data.user.username?.charAt(0).toUpperCase()}
