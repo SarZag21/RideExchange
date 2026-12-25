@@ -51,7 +51,7 @@
         <!-- Prüft, ob der Benutzer bereits Autos hat. -->
         {#if data.cars.length === 0}
             <!-- Zeigt eine Nachricht, wenn noch keine Autos vorhanden sind. -->
-           <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+           <div class="mt-10 rounded-2xl bg-white p-10 text-center shadow-sm">
                 <h2 class="text-xl font-semibold text-gray-900">
                     {m.cars_empty_title()}
                 </h2>
@@ -61,7 +61,7 @@
             </div>
         {:else}
             <!-- Zeigt alle Autos des angemeldeten Benutzers an. -->
-            <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 <!-- Erstellt eine Karte für jedes Auto. -->
                 {#each data.cars as car (car.id)}
                     <div class="overflow-hidden rounded-2xl bg-white shadow-sm">
