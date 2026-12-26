@@ -1,4 +1,5 @@
 import { validateSession } from '$lib/server/auth.js';
+import { redirect, error } from '@sveltejs/kit';
 
 // Diese Funktion wird bei jeder Anfrage an den Server ausgeführt.
 // event enthält die Daten der Anfrage.
@@ -14,6 +15,21 @@ export async function handle({ event, resolve }) {
     // Speichert die Benutzerdaten in event.locals.user.
     // Andere Server-Dateien können diese Daten dann verwenden.
     event.locals.user = user;
+    // Schützt alle Routen des Adminbereichs.
+    if (
+        event.route.id === '/admin' ||
+        event.route.id?.startsWith('/admin/')
+    ) {
+        // Leitet nicht angemeldete Benutzer zum Login weiter.
+        if (!user) {
+            redirect(303, '/login');
+        }
+
+        // Erlaubt nur Administratoren den Zugriff.
+        if (user.role !== 'admin') {
+            error(403, 'Access denied.');
+        }
+    }
     // Lässt den Server die Anfrage weiterbearbeiten.
     // return gibt die Antwort zurück.
     return resolve(event);
